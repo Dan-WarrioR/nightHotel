@@ -56,7 +56,7 @@ MonoBehaviour:
     IconType: 2620
     SmallIcon: {fileID: 0}
     LargeIcon: {fileID: 0}
-    IsIconRecursive: 1
+    IsIconRecursive: 0
     BackgroundType: 140
     BackgroundTexture: {fileID: 0}
     IsBackgroundRecursive: 1

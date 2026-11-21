@@ -68,13 +68,17 @@ resharper_int_align_comments = false
 resharper_csharp_align_multiline_parameter = false
 resharper_csharp_align_multiline_argument = false
 
+# Rider/ReSharper: keep field attributes on the field's line ([SerializeField] private int speed;)
+resharper_csharp_place_field_attribute_on_same_line = true
+
 # ---------------------------------------------------------------------------
 # Usings / namespaces
 # ---------------------------------------------------------------------------
 dotnet_sort_system_directives_first = true
 dotnet_separate_import_directive_groups = false
 csharp_using_directive_placement = outside_namespace:warning
-csharp_style_namespace_declarations = file_scoped:suggestion
+# Block-scoped: Unity can't find MonoBehaviour/ScriptableObject classes in file-scoped namespace files
+csharp_style_namespace_declarations = block_scoped:warning
 dotnet_style_namespace_match_folder = false
 resharper_check_namespace_highlighting = none
 

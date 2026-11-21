@@ -5,6 +5,7 @@
     "NightHotel.Core",
     "NightHotel.Core.HSM",
     "NightHotel.GameData",
+    "NightHotel.Input",
     "VContainer",
     "UniTask",
     "UniTask.Linq",
@@ -19,6 +20,7 @@
     "Unity.Behavior",
     "Unity.Animation.Rigging",
     "UniGLTF",
+    "UniGLTF.Utils",
     "UniHumanoid",
     "VRM10"
   ],

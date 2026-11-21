@@ -30,6 +30,7 @@ Empty folders are tracked only through their `.meta`; Unity 6.3 recreates a miss
 - Plain C# classes use constructor injection. MonoBehaviours use `[Inject]` methods (never constructors) and are registered via `RegisterComponent*` or spawned with `IObjectResolver.Instantiate` so they get injected.
 - Prefer VContainer entry points (`IStartable`, `ITickable`, `IAsyncStartable`, `IDisposable`) over MonoBehaviour `Update` for non-visual systems.
 - Depend on interfaces declared in `Core`; register implementations with `.As<IInterface>()`. Default lifetime is `Singleton` within its scope; use `Transient` only for stateless or per-use objects.
+- VContainer overwrites any newly created `*LifetimeScope.cs` with its own template (its `DisableScriptModifier` setting is only read in Play Mode). After creating such a file, write its content again once the `.meta` exists, and force-reimport it.
 - Async startup work uses UniTask (`IAsyncStartable.StartAsync(CancellationToken)`) and honors the cancellation token.
 
 ## Assemblies
@@ -58,9 +59,13 @@ Empty folders are tracked only through their `.meta`; Unity 6.3 recreates a miss
 - Git packages are pinned by tag; Rainbow Folders 2 has no tags (pinned only by `packages-lock.json`). Its icons are CC BY-NC.
 - Planned: FMOD.
 
+## Rendering
+
+- The player is first person with a visible VRM body (UniVRM first-person setup, run by `CharacterFirstPersonView`): Face/Hair/full Body go on layer 10 `VRMThirdPersonOnly`, a headless body copy on layer 9 `VRMFirstPersonOnly`. The player camera excludes layer 10; every other camera (mirrors, cutscenes, security cams) must exclude layer 9, or it renders the body twice.
+
 ## Code style
 
-`.editorconfig` is the source of truth: file-scoped namespaces, `_camelCase` private fields, PascalCase members/constants, `I`-prefixed interfaces, braces always, no column alignment. Do not use `?.` / `??` on `UnityEngine.Object` (bypasses Unity's null check). One MonoBehaviour per file, file named after the class.
+`.editorconfig` is the source of truth: block-scoped namespaces (Unity can't find MonoBehaviour/ScriptableObject classes in file-scoped namespace files, even though C# 10 is enabled via Player Settings `-langversion:10`), `_camelCase` private fields, PascalCase members/constants, `I`-prefixed interfaces, braces always, no column alignment. Serialized private fields are the exception to `_camelCase`: plain `camelCase`, with the attribute on the same line (`[SerializeField] private List<Component> registeredComponents = new();`). Member order: nested types > static / const > `[SerializeField] private` fields > public properties > private fields > `OnValidate` > public methods > private methods (other Unity messages included). Own-GameObject component references are serialized fields filled in an editor-only `OnValidate` placed right after the fields (`#if UNITY_EDITOR`, `field ??= GetComponent<T>();`), not fetched in `Awake` and not guarded with runtime asserts. Apart from that `OnValidate` `??=`, do not use `?.` / `??` on `UnityEngine.Object` (bypasses Unity's null check). One MonoBehaviour per file, file named after the class.
 
 ## Version control
 
