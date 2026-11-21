@@ -1,0 +1,15 @@
+{
+  "name": "com.edwardbrave.htags",
+  "displayName": "EB Hierarchical Tags",
+  "version": "0.6.1",
+  "unity": "2022.3",
+  "description": "Hierarchical Tag system with fast comparison, and hierarchical event bus system",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.2"
+  },
+  "author": {
+    "name": "Edward Brave",
+    "url": "https://www.youtube.com/@EdwardBrave",
+    "email": "edward.brave45@gmail.com"
+  }
+}

@@ -1,0 +1,313 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using HTags;
+using UnityEngine;
+
+$BeginNamespace$
+[Serializable]
+public class $FileName$So : BaseHTagSo
+{
+    private $FileName$ _tag;
+
+    public $FileName$ Tag => _tag.IsValid ? _tag : _tag = $FileName$.RegisteredTags[tagID];
+
+    public override string ToString()
+    {
+        return Tag.ToString();
+    }
+
+    public static implicit operator $FileName$($FileName$So tagSo)
+    {
+        return tagSo.Tag;
+    }
+}
+
+[Serializable]
+public class $FileName$SetField : BaseHTagSetField
+{
+    [SerializeField]
+    private $FileName$So[] tags;
+
+    private $FileName$Set _tagSet;
+
+    public $FileName$Set TagSet => _tagSet.IsValid
+        ? _tagSet
+        : _tagSet = new $FileName$Set(tags.Where(tag => tag && tag.Tag.IsValid).Select(tag => tag.Tag).Distinct().ToArray());
+
+    public override Type HTagFieldType => typeof($FileName$So);
+
+    public override string ToString()
+    {
+        return TagSet.ToString();
+    }
+}
+
+[Serializable]
+public struct $FileName$ : IEquatable<$FileName$>
+{
+    //--------------------------------------------------------------------------------------------------------------
+
+    #region Registered Tags
+
+    $PopulateRegisteredTags:public static readonly {0} {1} = new ({2});$
+
+    public static readonly IReadOnlyList<$FileName$> RegisteredTags = new $FileName$[]
+        { $PopulateTagsInline$ };
+
+    public static readonly string[] RegisteredTagsNames = new string[]
+        { $PopulateTagsNamesInline$ };
+
+
+    #endregion // Registered Tags
+
+    //--------------------------------------------------------------------------------------------------------------
+
+    #region Data
+
+    public const int RegisteredTagsCount = $TagsCount$;
+    private int _id;
+    private int[] _hierarchyIDs;
+
+    public int ID => _id;
+    public ReadOnlySpan<int> HierarchyIDs => _hierarchyIDs;
+    public bool IsValid => _hierarchyIDs != null;
+
+    #endregion // Data
+
+    //--------------------------------------------------------------------------------------------------------------
+
+    #region Constructors and overrides
+
+    public $FileName$(params int[] hierarchyIDs)
+    {
+        _id = hierarchyIDs[0];
+        _hierarchyIDs = hierarchyIDs;
+    }
+
+    public override string ToString()
+    {
+        return IsValid ? RegisteredTagsNames[_id] : "Null";
+    }
+
+    #endregion // Constructors and overrides
+
+    //--------------------------------------------------------------------------------------------------------------
+
+    #region IEquatable implementation
+
+    public bool Equals($FileName$ other)
+    {
+        return IsValid == other.IsValid && _id == other._id;
+    }
+
+    public override bool Equals(object obj)
+    {
+        return obj is $FileName$ other && Equals(other);
+    }
+
+    public override int GetHashCode()
+    {
+        return IsValid ? _id : -1;
+    }
+
+    public static bool operator ==($FileName$ a, $FileName$ b)
+    {
+        return a.Equals(b);
+    }
+
+    public static bool operator !=($FileName$ a, $FileName$ b)
+    {
+        return !a.Equals(b);
+    }
+
+    #endregion // IEquatable implementation
+
+    //--------------------------------------------------------------------------------------------------------------
+}
+
+[Serializable]
+public struct $FileName$Set
+{
+    //--------------------------------------------------------------------------------------------------------------
+
+    #region Data
+
+    public struct TagCounter
+    {
+        public int ChildrenCount;
+        public int ExactTagCount;
+    }
+
+    private TagCounter[] _tagSet;
+
+    public bool IsValid => _tagSet != null;
+
+    #endregion // Data
+
+    //--------------------------------------------------------------------------------------------------------------
+
+    #region Constructors and overrides
+
+    public static $FileName$Set NewEmpty()
+    {
+        var tagSet = new $FileName$Set();
+        tagSet._tagSet = new TagCounter[$FileName$.RegisteredTagsCount];
+        return tagSet;
+    }
+
+    public $FileName$Set(params $FileName$[] tags)
+    {
+        _tagSet = new TagCounter[$FileName$.RegisteredTagsCount];
+        for (int i = tags.Length-1; i >= 0; --i)
+        {
+            Add(tags[i]);
+        }
+    }
+
+    public $FileName$Set($FileName$Set other)
+    {
+        _tagSet = (TagCounter[])other._tagSet.Clone();
+    }
+
+    public override string ToString()
+    {
+        var builder = new StringBuilder("$FileName$Set{");
+        bool hasTags = false;
+        for (int i = 0; i < $FileName$.RegisteredTagsCount; ++i)
+        {
+            int tagCount = _tagSet[i].ExactTagCount;
+            if (tagCount > 0)
+            {
+                builder.Append($FileName$.RegisteredTagsNames[i]);
+                builder.Append(":");
+                builder.Append(tagCount);
+                builder.Append(", ");
+                hasTags = true;
+            }
+        }
+
+        if (hasTags)
+        {
+            builder.Length -= 2;
+        }
+
+        builder.Append("}");
+        return builder.ToString();
+    }
+
+    #endregion // Constructors and overrides
+
+    //--------------------------------------------------------------------------------------------------------------
+
+    #region $FileName$ Operations
+
+    public void Add($FileName$ tag)
+    {
+        // add exact tag
+        int index = tag.ID;
+        var tagCounter = _tagSet[index];
+        tagCounter.ChildrenCount++;
+        tagCounter.ExactTagCount++;
+        _tagSet[index] = tagCounter;
+
+        // add hierarchy
+        for (int i = tag.HierarchyIDs.Length-1; i > 0; --i)
+        {
+            index = tag.HierarchyIDs[i];
+            tagCounter = _tagSet[index];
+            tagCounter.ChildrenCount++;
+            _tagSet[index] = tagCounter;
+        }
+    }
+
+    public void Remove($FileName$ tag)
+    {
+        // remove exact tag
+        int index = tag.ID;
+        var tagCounter = _tagSet[index];
+        tagCounter.ChildrenCount = tagCounter.ChildrenCount > 1 ? tagCounter.ChildrenCount - 1 : 0;
+        tagCounter.ExactTagCount = tagCounter.ExactTagCount > 1 ? tagCounter.ExactTagCount - 1 : 0;
+        _tagSet[index] = tagCounter;
+
+        // remove hierarchy
+        for (int i = tag.HierarchyIDs.Length-1; i > 0; --i)
+        {
+            index = tag.HierarchyIDs[i];
+            tagCounter = _tagSet[index];
+            tagCounter.ChildrenCount = tagCounter.ChildrenCount > 1 ? tagCounter.ChildrenCount - 1 : 0;
+            _tagSet[index] = tagCounter;
+        }
+    }
+
+    public bool Has($FileName$ tag)
+    {
+        return _tagSet[tag.ID].ChildrenCount > 0;
+    }
+
+    public bool HasExact($FileName$ tag)
+    {
+        return _tagSet[tag.ID].ExactTagCount > 0;
+    }
+
+    #endregion // $FileName$ Operations
+
+    //--------------------------------------------------------------------------------------------------------------
+
+    #region $FileName$Set Operations
+
+    public void Add($FileName$Set other)
+    {
+        for(int i = $FileName$.RegisteredTagsCount-1; i >= 0; --i)
+        {
+            var tagCounter = _tagSet[i];
+            tagCounter.ChildrenCount += other._tagSet[i].ChildrenCount;
+            tagCounter.ExactTagCount += other._tagSet[i].ExactTagCount;
+            _tagSet[i] = tagCounter;
+        }
+    }
+
+    public void Remove($FileName$Set other)
+    {
+        for(int i = $FileName$.RegisteredTagsCount-1; i >= 0; --i)
+        {
+            var tagCounter = _tagSet[i];
+            var otherTagCounter = other._tagSet[i];
+            tagCounter.ChildrenCount = tagCounter.ChildrenCount > otherTagCounter.ChildrenCount ? tagCounter.ChildrenCount - otherTagCounter.ChildrenCount : 0;
+            tagCounter.ExactTagCount = tagCounter.ExactTagCount > otherTagCounter.ExactTagCount ? tagCounter.ExactTagCount - otherTagCounter.ExactTagCount : 0;
+            _tagSet[i] = tagCounter;
+        }
+    }
+
+    public bool Has($FileName$Set other)
+    {
+        for(int i = $FileName$.RegisteredTagsCount-1; i >= 0; --i)
+        {
+            if (other._tagSet[i].ChildrenCount > 0 && _tagSet[i].ChildrenCount == 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public bool HasExact($FileName$Set other)
+    {
+        for(int i = $FileName$.RegisteredTagsCount-1; i >= 0; --i)
+        {
+            if (other._tagSet[i].ExactTagCount > 0 && _tagSet[i].ExactTagCount == 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    #endregion // $FileName$Set Operations
+
+    //--------------------------------------------------------------------------------------------------------------
+}
+$EndNamespace$

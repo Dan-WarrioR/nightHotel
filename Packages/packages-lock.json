@@ -22,6 +22,14 @@
         "com.unity.modules.uielements": "1.0.0"
       }
     },
+    "com.edwardbrave.htags": {
+      "version": "file:com.edwardbrave.htags",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.2.2"
+      }
+    },
     "com.kybernetik.ultevents": {
       "version": "file:com.kybernetik.ultevents",
       "depth": 0,
