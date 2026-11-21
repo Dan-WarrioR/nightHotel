@@ -22,7 +22,8 @@
     "UniGLTF",
     "UniGLTF.Utils",
     "UniHumanoid",
-    "VRM10"
+    "VRM10",
+    "DanWRTools.DevConsole"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

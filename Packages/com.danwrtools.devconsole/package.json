@@ -1,0 +1,14 @@
+{
+  "name": "com.danwrtools.devconsole",
+  "displayName": "DanWR Tools - Dev Console",
+  "version": "1.0.0",
+  "unity": "6000.3",
+  "description": "UI Toolkit developer console. Commands are classes deriving from ConsoleCommand with typed arguments.",
+  "author": {
+    "name": "Danylo Norkin"
+  },
+  "dependencies": {
+    "com.unity.modules.uielements": "1.0.0"
+  },
+  "hideInEditor": false
+}

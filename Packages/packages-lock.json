@@ -14,6 +14,14 @@
       "dependencies": {},
       "hash": "2e993ff18f28c931602a07292df0b0804eebef99"
     },
+    "com.danwrtools.devconsole": {
+      "version": "file:com.danwrtools.devconsole",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.modules.uielements": "1.0.0"
+      }
+    },
     "com.kybernetik.ultevents": {
       "version": "file:com.kybernetik.ultevents",
       "depth": 0,

@@ -1,0 +1,129 @@
+.dev-console {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 0;
+    height: 42%;
+    padding: 4px 4px 0 4px;
+    background-color: rgba(30, 9, 13, 0.97);
+    border-top-width: 2px;
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-color: rgb(201, 162, 90);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    -unity-font: url("Fonts/CascadiaMono.ttf");
+    -unity-font-definition: initial;
+    translate: 0 100%;
+    opacity: 0;
+    transition-property: translate, opacity;
+    transition-duration: 0.22s, 0.22s;
+    transition-timing-function: ease-out-cubic, ease-out-cubic;
+}
+
+.dev-console--open {
+    translate: 0 0;
+    opacity: 1;
+}
+
+.dev-console__frame {
+    flex-grow: 1;
+    background-color: rgba(18, 5, 8, 0.85);
+    border-top-width: 1px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-color: rgba(201, 162, 90, 0.45);
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+}
+
+.dev-console__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 14px;
+    background-color: rgba(201, 162, 90, 0.08);
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(201, 162, 90, 0.45);
+}
+
+.dev-console__title {
+    font-size: 13px;
+    letter-spacing: 4px;
+    -unity-font-style: bold;
+    color: rgb(222, 184, 110);
+}
+
+.dev-console__clock {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgb(168, 132, 78);
+}
+
+.dev-console__output {
+    flex-grow: 1;
+    padding: 4px 6px;
+}
+
+.dev-console__line {
+    flex-direction: row;
+    padding: 3px 8px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(201, 162, 90, 0.09);
+}
+
+.dev-console__line-time {
+    min-width: 76px;
+    margin-right: 10px;
+    padding-right: 10px;
+    font-size: 13px;
+    color: rgb(140, 108, 66);
+    border-right-width: 1px;
+    border-right-color: rgba(201, 162, 90, 0.3);
+}
+
+.dev-console__line-text {
+    flex-shrink: 1;
+    flex-grow: 1;
+    font-size: 14px;
+    white-space: normal;
+    color: rgb(232, 220, 196);
+}
+
+.dev-console__input-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 14px;
+    background-color: rgba(0, 0, 0, 0.35);
+    border-top-width: 1px;
+    border-top-color: rgba(201, 162, 90, 0.45);
+}
+
+.dev-console__prompt {
+    margin-right: 8px;
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: rgb(222, 184, 110);
+}
+
+.dev-console__input {
+    flex-grow: 1;
+    margin: 0;
+}
+
+.dev-console__input .unity-base-text-field__input {
+    padding: 8px 0;
+    font-size: 15px;
+    color: rgb(245, 235, 212);
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    --unity-cursor-color: rgb(222, 184, 110);
+    --unity-selection-color: rgba(201, 162, 90, 0.35);
+}
+
+.dev-console__hints {
+    padding: 4px 14px 8px 40px;
+    font-size: 13px;
+    color: rgb(190, 160, 110);
+    background-color: rgba(0, 0, 0, 0.35);
+}
