@@ -23,11 +23,16 @@ namespace NightHotel.Features.DevConsole
 #endif
 
         [Inject]
-        public void Construct(InputService inputService)
+        public void Construct(InputService inputService, IObjectResolver resolver)
         {
             if (!Debug.isDebugBuild)
             {
                 return;
+            }
+
+            foreach (ConsoleCommandBase command in view.Console.Commands)
+            {
+                resolver.Inject(command);
             }
 
             _inputService = inputService;

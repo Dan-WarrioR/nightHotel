@@ -1,15 +1,28 @@
 .dev-console {
+    --dev-console-background: rgba(14, 16, 20, 0.96);
+    --dev-console-surface: rgba(6, 7, 10, 0.8);
+    --dev-console-bar: rgba(255, 255, 255, 0.04);
+    --dev-console-field: rgba(0, 0, 0, 0.3);
+    --dev-console-border: rgba(255, 255, 255, 0.12);
+    --dev-console-divider: rgba(255, 255, 255, 0.05);
+    --dev-console-accent: rgb(110, 168, 254);
+    --dev-console-text: rgb(220, 224, 230);
+    --dev-console-text-strong: rgb(244, 246, 250);
+    --dev-console-muted: rgb(124, 132, 145);
+
     position: absolute;
     left: 16px;
     right: 16px;
     bottom: 0;
     height: 42%;
     padding: 4px 4px 0 4px;
-    background-color: rgba(30, 9, 13, 0.97);
-    border-top-width: 2px;
-    border-left-width: 2px;
-    border-right-width: 2px;
-    border-color: rgb(201, 162, 90);
+    background-color: var(--dev-console-background);
+    border-top-width: 1px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-color: var(--dev-console-border);
+    border-left-color: var(--dev-console-border);
+    border-right-color: var(--dev-console-border);
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
     -unity-font: url("Fonts/CascadiaMono.ttf");
@@ -28,11 +41,7 @@
 
 .dev-console__frame {
     flex-grow: 1;
-    background-color: rgba(18, 5, 8, 0.85);
-    border-top-width: 1px;
-    border-left-width: 1px;
-    border-right-width: 1px;
-    border-color: rgba(201, 162, 90, 0.45);
+    background-color: var(--dev-console-surface);
     border-top-left-radius: 3px;
     border-top-right-radius: 3px;
 }
@@ -42,22 +51,22 @@
     justify-content: space-between;
     align-items: center;
     padding: 7px 14px;
-    background-color: rgba(201, 162, 90, 0.08);
+    background-color: var(--dev-console-bar);
     border-bottom-width: 1px;
-    border-bottom-color: rgba(201, 162, 90, 0.45);
+    border-bottom-color: var(--dev-console-border);
 }
 
 .dev-console__title {
     font-size: 13px;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
     -unity-font-style: bold;
-    color: rgb(222, 184, 110);
+    color: var(--dev-console-accent);
 }
 
 .dev-console__clock {
     font-size: 13px;
-    letter-spacing: 2px;
-    color: rgb(168, 132, 78);
+    letter-spacing: 1px;
+    color: var(--dev-console-muted);
 }
 
 .dev-console__output {
@@ -69,7 +78,7 @@
     flex-direction: row;
     padding: 3px 8px;
     border-bottom-width: 1px;
-    border-bottom-color: rgba(201, 162, 90, 0.09);
+    border-bottom-color: var(--dev-console-divider);
 }
 
 .dev-console__line-time {
@@ -77,9 +86,9 @@
     margin-right: 10px;
     padding-right: 10px;
     font-size: 13px;
-    color: rgb(140, 108, 66);
+    color: var(--dev-console-muted);
     border-right-width: 1px;
-    border-right-color: rgba(201, 162, 90, 0.3);
+    border-right-color: var(--dev-console-border);
 }
 
 .dev-console__line-text {
@@ -87,23 +96,23 @@
     flex-grow: 1;
     font-size: 14px;
     white-space: normal;
-    color: rgb(232, 220, 196);
+    color: var(--dev-console-text);
 }
 
 .dev-console__input-row {
     flex-direction: row;
     align-items: center;
     padding: 4px 14px;
-    background-color: rgba(0, 0, 0, 0.35);
+    background-color: var(--dev-console-field);
     border-top-width: 1px;
-    border-top-color: rgba(201, 162, 90, 0.45);
+    border-top-color: var(--dev-console-border);
 }
 
 .dev-console__prompt {
     margin-right: 8px;
     font-size: 18px;
     -unity-font-style: bold;
-    color: rgb(222, 184, 110);
+    color: var(--dev-console-accent);
 }
 
 .dev-console__input {
@@ -114,16 +123,16 @@
 .dev-console__input .unity-base-text-field__input {
     padding: 8px 0;
     font-size: 15px;
-    color: rgb(245, 235, 212);
+    color: var(--dev-console-text-strong);
     background-color: rgba(0, 0, 0, 0);
     border-width: 0;
-    --unity-cursor-color: rgb(222, 184, 110);
-    --unity-selection-color: rgba(201, 162, 90, 0.35);
+    --unity-cursor-color: rgb(110, 168, 254);
+    --unity-selection-color: rgba(110, 168, 254, 0.3);
 }
 
 .dev-console__hints {
     padding: 4px 14px 8px 40px;
     font-size: 13px;
-    color: rgb(190, 160, 110);
-    background-color: rgba(0, 0, 0, 0.35);
+    color: var(--dev-console-muted);
+    background-color: var(--dev-console-field);
 }

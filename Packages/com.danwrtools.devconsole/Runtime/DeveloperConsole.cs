@@ -1,53 +1,54 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
+using System.Text;
 using UnityEngine;
 
 namespace DanWRTools.DevConsole
 {
     public sealed class DeveloperConsole : IDisposable
     {
-        private const char WordSeparator = ' ';
-        private const string WarningColor = "#E8B450";
-        private const string ErrorColor = "#E5604F";
-        private const string InputColor = "#DEB86E";
+        private const string InputPrefix = "> ";
+        private const string WarningColor = "#EEBE5C";
+        private const string ErrorColor = "#F0685C";
+        private const string InputColor = "#6EA8FE";
 
         public DeveloperConsole()
         {
+            _parsers = new ConsoleParsers();
+            Register(new HelpCommand(this));
+
+            foreach (Type commandType in ConsoleTypeScanner.FindConcreteTypes(typeof(ConsoleCommandBase)))
+            {
+                if (commandType != typeof(HelpCommand) && ConsoleTypeScanner.TryCreate(commandType, out ConsoleCommandBase command))
+                {
+                    Register(command);
+                }
+            }
+
             Application.logMessageReceived += OnLogMessageReceived;
         }
 
-        public static IReadOnlyList<IConsoleCommand> Commands => _commands ??= CreateCommands();
-
         public event Action<string> LineAdded;
 
-        private static IReadOnlyList<IConsoleCommand> _commands;
+        public IReadOnlyList<ConsoleCommandBase> Commands => _commands;
+
+        private readonly ConsoleParsers _parsers;
+        private readonly List<ConsoleCommandBase> _commands = new();
+        private readonly Dictionary<string, ConsoleCommandBase> _commandsByName = new(StringComparer.OrdinalIgnoreCase);
 
         public void Submit(string input)
         {
-            string[] words = input.Split(WordSeparator, StringSplitOptions.RemoveEmptyEntries);
-            if (words.Length == 0)
+            string trimmedInput = input.Trim();
+            if (trimmedInput.Length == 0)
             {
                 return;
             }
 
-            LineAdded?.Invoke(Format("> " + string.Join(WordSeparator, words), InputColor));
+            LineAdded?.Invoke(Format(InputPrefix + trimmedInput, InputColor));
 
-            string commandName = words[0];
-            IConsoleCommand command = FindCommand(Commands, commandName);
-            if (command == null)
+            foreach (List<string> words in ConsoleInputSplitter.Split(trimmedInput))
             {
-                Debug.LogWarning($"Unknown command '{commandName}'.");
-                return;
-            }
-
-            try
-            {
-                command.Execute(words[1..]);
-            }
-            catch (Exception exception)
-            {
-                Debug.LogError($"'{command.Name}' failed: {exception.Message}\nUsage: {command.Usage}");
+                Execute(words);
             }
         }
 
@@ -56,10 +57,68 @@ namespace DanWRTools.DevConsole
             Application.logMessageReceived -= OnLogMessageReceived;
         }
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetCommands()
+        private void Register(ConsoleCommandBase command)
         {
-            _commands = null;
+            string commandTypeName = command.GetType().Name;
+            if (!ConsoleInputSplitter.IsValidCommandName(command.Name))
+            {
+                Debug.LogError($"Console command {commandTypeName} has an invalid name '{command.Name}' (it must be non-empty, without spaces, quotes, ';' or '|').");
+                return;
+            }
+
+            if (_commandsByName.TryGetValue(command.Name, out ConsoleCommandBase registeredCommand))
+            {
+                Debug.LogError($"Console command '{command.Name}' from {commandTypeName} is ignored: {registeredCommand.GetType().Name} already uses that name.");
+                return;
+            }
+
+            StringBuilder generatedUsage = new(command.Name);
+            foreach (Type parameterType in command.ParameterTypes)
+            {
+                if (!_parsers.TryGet(parameterType, out ConsoleParameterParser parser))
+                {
+                    Debug.LogError($"Console command '{command.Name}' from {commandTypeName} is ignored: no parser for {parameterType.Name}.");
+                    return;
+                }
+
+                generatedUsage.Append(" <").Append(parser.TypeName).Append('>');
+            }
+
+            command.GeneratedUsage = generatedUsage.ToString();
+            _commandsByName.Add(command.Name, command);
+
+            int insertIndex = _commands.FindIndex(existingCommand => string.Compare(existingCommand.Name, command.Name, StringComparison.OrdinalIgnoreCase) > 0);
+            _commands.Insert(insertIndex < 0 ? _commands.Count : insertIndex, command);
+        }
+
+        private void Execute(IReadOnlyList<string> words)
+        {
+            string commandName = words[0];
+            if (!_commandsByName.TryGetValue(commandName, out ConsoleCommandBase command))
+            {
+                Debug.LogWarning($"Unknown command '{commandName}'.");
+                return;
+            }
+
+            int argumentCount = words.Count - 1;
+            if (argumentCount != command.ParameterTypes.Count)
+            {
+                Debug.LogWarning($"'{command.Name}' expects {command.ParameterTypes.Count} argument(s), got {argumentCount}.\nUsage: {command.Usage}");
+                return;
+            }
+
+            try
+            {
+                command.Invoke(new ConsoleArguments(words, 1, _parsers));
+            }
+            catch (ConsoleArgumentException exception)
+            {
+                Debug.LogWarning($"{exception.Message}\nUsage: {command.Usage}");
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError($"'{command.Name}' failed: {exception.Message}");
+            }
         }
 
         private void OnLogMessageReceived(string message, string stackTrace, LogType logType)
@@ -82,85 +141,6 @@ namespace DanWRTools.DevConsole
         {
             string literalText = $"<noparse>{text}</noparse>";
             return color == null ? literalText : $"<color={color}>{literalText}</color>";
-        }
-
-        private static IConsoleCommand FindCommand(IReadOnlyList<IConsoleCommand> commands, string commandName)
-        {
-            foreach (IConsoleCommand command in commands)
-            {
-                if (string.Equals(command.Name, commandName, StringComparison.OrdinalIgnoreCase))
-                {
-                    return command;
-                }
-            }
-
-            return null;
-        }
-
-        private static IReadOnlyList<IConsoleCommand> CreateCommands()
-        {
-            List<IConsoleCommand> commands = new();
-
-            foreach (Type commandType in FindCommandTypes())
-            {
-                IConsoleCommand command;
-                try
-                {
-                    command = (IConsoleCommand)Activator.CreateInstance(commandType);
-                }
-                catch (Exception exception)
-                {
-                    Debug.LogError($"Console command {commandType.Name} could not be created (it needs a public parameterless constructor): {(exception.InnerException ?? exception).Message}");
-                    continue;
-                }
-
-                if (FindCommand(commands, command.Name) != null)
-                {
-                    Debug.LogError($"Console command '{command.Name}' from {commandType.Name} is already registered.");
-                    continue;
-                }
-
-                commands.Add(command);
-            }
-
-            commands.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
-            return commands;
-        }
-
-        private static IEnumerable<Type> FindCommandTypes()
-        {
-            Type commandInterface = typeof(IConsoleCommand);
-            Assembly packageAssembly = commandInterface.Assembly;
-            string packageAssemblyName = packageAssembly.GetName().Name;
-
-            foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
-            {
-                if (assembly != packageAssembly && !ReferencesAssembly(assembly, packageAssemblyName))
-                {
-                    continue;
-                }
-
-                foreach (Type type in assembly.GetTypes())
-                {
-                    if (type.IsClass && !type.IsAbstract && commandInterface.IsAssignableFrom(type))
-                    {
-                        yield return type;
-                    }
-                }
-            }
-        }
-
-        private static bool ReferencesAssembly(Assembly assembly, string assemblyName)
-        {
-            foreach (AssemblyName reference in assembly.GetReferencedAssemblies())
-            {
-                if (reference.Name == assemblyName)
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
     }
 }

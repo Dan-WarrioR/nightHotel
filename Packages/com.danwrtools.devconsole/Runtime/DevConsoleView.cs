@@ -18,6 +18,7 @@ namespace DanWRTools.DevConsole
         private const string InputName = "dev-console-input";
         private const string HintsName = "dev-console-hints";
         private const string ClockName = "dev-console-clock";
+        private const string TitleName = "dev-console-title";
         private const string LineClassName = "dev-console__line";
         private const string LineTimeClassName = "dev-console__line-time";
         private const string LineTextClassName = "dev-console__line-text";
@@ -27,12 +28,15 @@ namespace DanWRTools.DevConsole
         private const long ClockIntervalMilliseconds = 1000;
 
         [SerializeField] private UIDocument document;
+        [SerializeField] private string title = "Console";
 
         public event Action Opened;
 
         public event Action Closed;
 
         public bool IsOpen { get; private set; }
+
+        public DeveloperConsole Console => _console ??= new DeveloperConsole();
 
         private readonly StringBuilder _hintText = new();
         private string _completion;
@@ -97,10 +101,7 @@ namespace DanWRTools.DevConsole
             {
                 gameObject.SetActive(false);
                 Destroy(gameObject);
-                return;
             }
-
-            _console = new DeveloperConsole();
         }
 
         private void OnEnable()
@@ -112,6 +113,7 @@ namespace DanWRTools.DevConsole
             _input = root.Q<TextField>(InputName);
             _hints = root.Q<Label>(HintsName);
             _clock = root.Q<Label>(ClockName);
+            root.Q<Label>(TitleName).text = title;
             _panel.EnableInClassList(OpenClassName, IsOpen);
             UpdateHints(_input.value);
             UpdateClock();
@@ -120,7 +122,7 @@ namespace DanWRTools.DevConsole
             _input.RegisterCallback<KeyDownEvent>(OnInputKeyDown, TrickleDown.TrickleDown);
             _input.RegisterCallback<NavigationMoveEvent>(OnInputNavigationMove, TrickleDown.TrickleDown);
             _input.RegisterValueChangedCallback(OnInputChanged);
-            _console.LineAdded += AddLine;
+            Console.LineAdded += AddLine;
         }
 
         private void OnDisable()
@@ -128,7 +130,7 @@ namespace DanWRTools.DevConsole
             _input.UnregisterCallback<KeyDownEvent>(OnInputKeyDown, TrickleDown.TrickleDown);
             _input.UnregisterCallback<NavigationMoveEvent>(OnInputNavigationMove, TrickleDown.TrickleDown);
             _input.UnregisterValueChangedCallback(OnInputChanged);
-            _console.LineAdded -= AddLine;
+            Console.LineAdded -= AddLine;
             _clockUpdate.Pause();
         }
 
@@ -143,7 +145,7 @@ namespace DanWRTools.DevConsole
             {
                 string input = _input.value;
                 SetInputText(string.Empty);
-                _console.Submit(input);
+                Console.Submit(input);
                 _input.schedule.Execute(_input.Focus);
                 keyDownEvent.StopPropagation();
             }
@@ -185,13 +187,15 @@ namespace DanWRTools.DevConsole
             _hintText.Clear();
             _completion = null;
 
-            string trimmedInput = input.TrimStart();
+            int commandStart = ConsoleInputSplitter.GetLastCommandStart(input);
+            string trimmedInput = input.Substring(commandStart).TrimStart();
+            string completionPrefix = input.Substring(0, input.Length - trimmedInput.Length);
             int separatorIndex = trimmedInput.IndexOf(WordSeparator);
             bool isTypingArguments = separatorIndex >= 0;
             string typedName = isTypingArguments ? trimmedInput.Substring(0, separatorIndex) : trimmedInput;
             int hintCount = 0;
 
-            foreach (IConsoleCommand command in DeveloperConsole.Commands)
+            foreach (ConsoleCommandBase command in Console.Commands)
             {
                 if (typedName.Length == 0 || hintCount == MaxHints)
                 {
@@ -212,7 +216,7 @@ namespace DanWRTools.DevConsole
                 }
 
                 _hintText.Append($"↳ {command.Usage}  {command.Description}");
-                _completion ??= command.Name;
+                _completion ??= completionPrefix + command.Name;
                 hintCount++;
             }
 

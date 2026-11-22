@@ -3,13 +3,14 @@
     <ui:VisualElement name="dev-console" class="dev-console">
         <ui:VisualElement class="dev-console__frame">
             <ui:VisualElement class="dev-console__header">
-                <ui:Label text="◆  FRONT DESK REGISTER  ◆" class="dev-console__title" />
+                <ui:Label name="dev-console-title" text="Console" class="dev-console__title" />
                 <ui:Label name="dev-console-clock" class="dev-console__clock" />
             </ui:VisualElement>
             <ui:ScrollView name="dev-console-output" class="dev-console__output" horizontal-scroller-visibility="Hidden" />
             <ui:VisualElement class="dev-console__input-row">
                 <ui:Label text="»" class="dev-console__prompt" />
-                <ui:TextField name="dev-console-input" class="dev-console__input" />            </ui:VisualElement>
+                <ui:TextField name="dev-console-input" class="dev-console__input" />
+            </ui:VisualElement>
             <ui:Label name="dev-console-hints" class="dev-console__hints" enable-rich-text="false" />
         </ui:VisualElement>
     </ui:VisualElement>

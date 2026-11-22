@@ -3,18 +3,23 @@ using UnityEngine;
 
 namespace DanWRTools.DevConsole
 {
-    public sealed class HelpCommand : IConsoleCommand
+    internal sealed class HelpCommand : ConsoleCommand
     {
-        public string Name => "help";
+        public HelpCommand(DeveloperConsole console)
+        {
+            _console = console;
+        }
 
-        public string Description => "Lists all commands.";
+        public override string Name => "help";
 
-        public string Usage => "help";
+        public override string Description => "Lists all commands.";
 
-        public void Execute(string[] arguments)
+        private readonly DeveloperConsole _console;
+
+        protected override void Execute()
         {
             StringBuilder helpText = new();
-            foreach (IConsoleCommand command in DeveloperConsole.Commands)
+            foreach (ConsoleCommandBase command in _console.Commands)
             {
                 helpText.AppendLine($"{command.Usage}  -  {command.Description}");
             }
