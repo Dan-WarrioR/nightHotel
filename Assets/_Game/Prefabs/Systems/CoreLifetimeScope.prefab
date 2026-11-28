@@ -10,8 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 4689447155377795108}
   - component: {fileID: 373124516070889210}
+  - component: {fileID: 3879610716524104664}
   m_Layer: 0
-  m_Name: ProjectLifetimeScope
+  m_Name: CoreLifetimeScope
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -51,6 +52,20 @@ MonoBehaviour:
   autoInjectGameObjects: []
   registeredComponents:
   - {fileID: 8358204887236139669}
+  - {fileID: 3879610716524104664}
+  scenesConfig: {fileID: 11400000, guid: 402c71be857119b4ab93d0daec019cbb, type: 2}
+--- !u!114 &3879610716524104664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1937061629629291766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57bf2c35a29702947910b9e475c45087, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Core.HSM::NightHotel.Core.HSM.StateMachine
 --- !u!1001 &8066247070535968153
 PrefabInstance:
   m_ObjectHideFlags: 0

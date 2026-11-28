@@ -1,0 +1,48 @@
+using System.Collections.Generic;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using NightHotel.Core;
+using NightHotel.GameData;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace NightHotel.Features.SceneManagement
+{
+    public sealed class SceneLoader
+    {
+        private readonly GameScenesConfig _scenesConfig;
+
+        public SceneLoader(GameScenesConfig scenesConfig)
+        {
+            _scenesConfig = scenesConfig;
+        }
+
+        public async UniTask LoadAsync(SceneReference scene, CancellationToken cancellationToken)
+        {
+            await SceneManager.LoadSceneAsync(scene.ScenePath, LoadSceneMode.Additive).ToUniTask(cancellationToken: cancellationToken);
+            SceneManager.SetActiveScene(SceneManager.GetSceneByPath(scene.ScenePath));
+        }
+
+        public async UniTask UnloadAllExceptCoreAsync(CancellationToken cancellationToken)
+        {
+            var scenesToUnload = new List<Scene>();
+
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
+                Scene scene = SceneManager.GetSceneAt(i);
+
+                if (scene.isLoaded && scene.path != _scenesConfig.CoreScene.ScenePath)
+                {
+                    scenesToUnload.Add(scene);
+                }
+            }
+
+            foreach (Scene scene in scenesToUnload)
+            {
+                await SceneManager.UnloadSceneAsync(scene).ToUniTask(cancellationToken: cancellationToken);
+            }
+
+            await Resources.UnloadUnusedAssets().ToUniTask(cancellationToken: cancellationToken);
+        }
+    }
+}

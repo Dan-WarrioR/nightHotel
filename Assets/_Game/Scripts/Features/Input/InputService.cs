@@ -22,6 +22,13 @@ namespace NightHotel.Features.Input
             SetCursorLocked(false);
         }
 
+        public void DisableGameplayAndUI()
+        {
+            Actions.Player.Disable();
+            Actions.UI.Disable();
+            SetCursorLocked(true);
+        }
+
         public void Dispose()
         {
             Actions.Disable();

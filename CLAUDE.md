@@ -25,7 +25,8 @@ Empty folders are tracked only through their `.meta`; Unity 6.3 recreates a miss
 ## Dependency injection (VContainer)
 
 - All services are registered in VContainer `LifetimeScope`s; no static singletons, no `FindObjectOfType`, no service locator calls in gameplay code.
-- Scope hierarchy: a project-wide root scope (persistent services: saves, settings, audio, scene loading, game state machine) and child scopes per scene (`Core`, `MainMenu`, levels) for scene-local services. Scope prefabs live in `Prefabs/Systems`.
+- Scope hierarchy: `CoreLifetimeScope` (prefab in `Prefabs/Systems`, placed in the persistent `Core` scene) is the root for global services and the `StateMachine`; VContainerSettings has no root scope. Every other scene's scope derives from `SceneLifetimeScope<TEntryState>`: it sets `CoreLifetimeScope` as parent, loads `Core` additively if missing, and enters `TEntryState` once built. Scene loading goes through `SceneLoader` (Core scope).
+- Game states (`Features/GameStates`) are registered in the scope of the scene they belong to (Boot, MainMenu, Gameplay; `SceneLoadingState` in Core). Child states derive from `State<TParent>` and get the parent through the constructor. `ChangeState` switches the exclusive chain; a parent adds parallel children with `AddSubState`/`RemoveSubState`. Levels are scenes, not states.
 - Each assembly exposes its registrations through installers (`IInstaller`) so a scope composes them instead of registering types one by one.
 - Plain C# classes use constructor injection. MonoBehaviours use `[Inject]` methods (never constructors) and are registered via `RegisterComponent*` or spawned with `IObjectResolver.Instantiate` so they get injected.
 - Prefer VContainer entry points (`IStartable`, `ITickable`, `IAsyncStartable`, `IDisposable`) over MonoBehaviour `Update` for non-visual systems.
@@ -37,8 +38,9 @@ Empty folders are tracked only through their `.meta`; Unity 6.3 recreates a miss
 
 | asmdef | Folder | May reference |
 |---|---|---|
-| `NightHotel.Core.HSM` | `Scripts/Core/HSM` | nothing game-specific |
-| `NightHotel.Core` | `Scripts/Core` (incl. `States/`) | HSM, VContainer, UniTask |
+| `NightHotel.Core.HSM` | `Scripts/Core/HSM` | UniTask only, nothing game-specific |
+| `NightHotel.Core.HSM.Editor` | `Scripts/Core/HSM/Editor` | Editor-only, HSM |
+| `NightHotel.Core` | `Scripts/Core` | HSM, VContainer, UniTask |
 | `NightHotel.GameData` | `Scripts/GameData` (ScriptableObject definitions) | Core, Localization, Addressables |
 | `NightHotel.Features` | `Scripts/Features/<Feature>/` (AI, Saves, Dialogues...) | Core, HSM, GameData, gameplay packages |
 | `NightHotel.ProjectTools` | `Scripts/ProjectTools` | Editor-only, anything |

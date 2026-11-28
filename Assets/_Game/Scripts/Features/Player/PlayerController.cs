@@ -35,7 +35,6 @@ namespace NightHotel.Features.Player
             playerActions.Sprint.performed += OnSprint;
             playerActions.Sprint.canceled += OnSprint;
             playerActions.Crouch.performed += OnCrouch;
-            _inputService.EnableGameplay();
         }
 
         public void Tick()
