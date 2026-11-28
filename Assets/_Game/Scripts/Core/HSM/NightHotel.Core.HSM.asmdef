@@ -1,7 +1,9 @@
 {
   "name": "NightHotel.Core.HSM",
   "rootNamespace": "NightHotel.Core.HSM",
-  "references": [],
+  "references": [
+    "UniTask"
+  ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
