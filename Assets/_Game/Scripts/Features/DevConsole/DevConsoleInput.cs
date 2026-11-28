@@ -62,12 +62,12 @@ namespace NightHotel.Features.DevConsole
 
         private void OnOpened()
         {
-            _inputService.EnableUI();
+            _inputService.SetOverlayOpen(true);
         }
 
         private void OnClosed()
         {
-            _inputService.EnableGameplay();
+            _inputService.SetOverlayOpen(false);
         }
     }
 }

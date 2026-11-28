@@ -57,6 +57,11 @@ namespace NightHotel.Features.GameStates
 
         private void OnCancelPerformed(InputAction.CallbackContext context)
         {
+            if (_inputService.IsOverlayOpen)
+            {
+                return;
+            }
+
             _stateMachine.ChangeState(_resumeState);
         }
     }
