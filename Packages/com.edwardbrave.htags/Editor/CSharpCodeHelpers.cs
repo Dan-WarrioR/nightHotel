@@ -56,8 +56,8 @@ namespace HTags.Editor
             options.namespaceName = MakeNamespaceName(options.namespaceName);
             options.tagName = MakeTypeName(Path.GetFileNameWithoutExtension(string.IsNullOrWhiteSpace(options.tagName) ? parent.name : options.tagName));
 
-            var typeName = string.IsNullOrWhiteSpace(options.namespaceName) ? options.tagName : $"{options.namespaceName}.{options.tagName}EventBusAsset";
-            Type hTagType = Type.GetType($"{typeName}EventBusAsset, Assembly-CSharp");
+            var typeName = string.IsNullOrWhiteSpace(options.namespaceName) ? options.tagName : $"{options.namespaceName}.{options.tagName}";
+            Type hTagType = FindGeneratedType<BaseHTagEventBusAsset>($"{typeName}EventBusAsset");
             
             var eventBusAsset = ScriptableObject.CreateInstance(hTagType) as BaseHTagEventBusAsset;
             eventBusAsset.name = $"{options.tagName}EventBusAsset";
@@ -77,7 +77,7 @@ namespace HTags.Editor
             options.tagName = MakeTypeName(Path.GetFileNameWithoutExtension(string.IsNullOrWhiteSpace(options.tagName) ? parent.name : options.tagName));
 
             var typeName = string.IsNullOrWhiteSpace(options.namespaceName) ? options.tagName : $"{options.namespaceName}.{options.tagName}";
-            Type hTagType = Type.GetType($"{typeName}So, Assembly-CSharp");
+            Type hTagType = FindGeneratedType<BaseHTagSo>($"{typeName}So");
             
             var child = ScriptableObject.CreateInstance(hTagType) as BaseHTagSo;
             child.name = tagName;
@@ -87,6 +87,17 @@ namespace HTags.Editor
             
             EditorUtility.SetDirty(parent);
             return child;
+        }
+
+        private static Type FindGeneratedType<TBase>(string fullTypeName)
+        {
+            Type generatedType = TypeCache.GetTypesDerivedFrom<TBase>().FirstOrDefault(type => type.FullName == fullTypeName);
+            if (generatedType == null)
+            {
+                throw new InvalidOperationException($"Generated type '{fullTypeName}' was not found. Generate the tag code first.");
+            }
+
+            return generatedType;
         }
 
         public static string ValidateFolderPath(string path, string defaultPath = null)

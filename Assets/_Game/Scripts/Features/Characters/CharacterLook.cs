@@ -15,6 +15,7 @@ namespace NightHotel.Features.Characters
         [SerializeField, BoxGroup("Eyes")] private float eyeSmoothTime = 0.04f;
 
         public Quaternion LookRotation => Quaternion.Euler(_pitch, _yaw, 0f);
+        public Transform CameraTarget => cameraTarget;
 
         private float _targetYaw;
         private float _yaw;

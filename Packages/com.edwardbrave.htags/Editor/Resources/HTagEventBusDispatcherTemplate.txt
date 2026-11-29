@@ -2,7 +2,7 @@
 using UnityEditor;
 #endif
 using UnityEngine;
-using UnityEngine.Events;
+using UltEvents;
 
 $BeginNamespace$
 public class $FileName$EventBusDispatcher : MonoBehaviour
@@ -13,8 +13,8 @@ public class $FileName$EventBusDispatcher : MonoBehaviour
     [SerializeField]
     private $FileName$So eventTag;
     
-    public UnityEvent onTagEvent = new ();
-    public UnityEvent<float> onFloatTagEvent = new ();
+    public UltEvent onTagEvent = new ();
+    public UltEvent<float> onFloatTagEvent = new ();
 
     public void RaiseTag()
     {

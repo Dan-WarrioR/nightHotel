@@ -16,7 +16,7 @@ TagManager:
   - Player
   - VRMFirstPersonOnly
   - VRMThirdPersonOnly
-  - 
+  - Interactable
   - 
   - 
   - 
@@ -50,3 +50,4 @@ TagManager:
   - Light Layer 5
   - Light Layer 6
   - Light Layer 7
+  - Interaction Outline

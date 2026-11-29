@@ -3,6 +3,8 @@
   "rootNamespace": "NightHotel.GameData",
   "references": [
     "NightHotel.Core",
+    "HTags",
+    "Kybernetik.UltEvents",
     "Unity.Localization",
     "Unity.Addressables",
     "Unity.ResourceManager"

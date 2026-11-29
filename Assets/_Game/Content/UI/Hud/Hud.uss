@@ -1,0 +1,28 @@
+.hud {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.crosshair {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    border-width: 1.5px;
+    border-color: rgba(190, 190, 190, 0.7);
+    background-color: rgba(0, 0, 0, 0);
+    transition-property: width, height, border-radius, border-width, border-color, background-color;
+    transition-duration: 0.12s;
+}
+
+.crosshair--focused {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    border-width: 0;
+    background-color: rgb(255, 255, 255);
+}

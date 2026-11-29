@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-3019218342394753592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bcb37225faa7ca48a98e136449f9335, type: 3}
+  m_Name: Interaction.Focus
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Tags.GameTagSo
+  tagID: 1
+--- !u!114 &-121132048631589645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bcb37225faa7ca48a98e136449f9335, type: 3}
+  m_Name: Interaction.Interacted
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Tags.GameTagSo
+  tagID: 4
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0de09fa2fc3fdc4282368e1528c311c, type: 3}
+  m_Name: GameTag
+  m_EditorClassIdentifier: HTags::HTags.HTagAsset
+  codeGenerationOptions:
+    tagFilesFolderPath: Assets/_Game/Scripts/GameData/Tags
+    tagName: GameTag
+    namespaceName: NightHotel.GameData.Tags
+    generateEventBus: 1
+  registeredTags:
+  - {fileID: 4646517560933288801}
+  - {fileID: -3019218342394753592}
+  - {fileID: 1134021391490695395}
+  - {fileID: 6769873810739468130}
+  - {fileID: -121132048631589645}
+  eventBusAsset: {fileID: 11400000, guid: b5ef4122041cee646b6e81bf6eed0449, type: 2}
+--- !u!114 &1134021391490695395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bcb37225faa7ca48a98e136449f9335, type: 3}
+  m_Name: Interaction.Focus.Ended
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Tags.GameTagSo
+  tagID: 2
+--- !u!114 &4646517560933288801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bcb37225faa7ca48a98e136449f9335, type: 3}
+  m_Name: Interaction
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Tags.GameTagSo
+  tagID: 0
+--- !u!114 &6769873810739468130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bcb37225faa7ca48a98e136449f9335, type: 3}
+  m_Name: Interaction.Focus.Started
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Tags.GameTagSo
+  tagID: 3

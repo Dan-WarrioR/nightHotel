@@ -35,6 +35,7 @@ namespace NightHotel.Features.Player
             playerActions.Sprint.performed += OnSprint;
             playerActions.Sprint.canceled += OnSprint;
             playerActions.Crouch.performed += OnCrouch;
+            playerActions.Interact.performed += OnInteract;
         }
 
         public void Tick()
@@ -53,6 +54,7 @@ namespace NightHotel.Features.Player
             playerActions.Sprint.performed -= OnSprint;
             playerActions.Sprint.canceled -= OnSprint;
             playerActions.Crouch.performed -= OnCrouch;
+            playerActions.Interact.performed -= OnInteract;
         }
 
         private void OnMove(InputAction.CallbackContext context)
@@ -74,6 +76,11 @@ namespace NightHotel.Features.Player
         private void OnCrouch(InputAction.CallbackContext context)
         {
             _character.Movement.ToggleCrouch();
+        }
+
+        private void OnInteract(InputAction.CallbackContext context)
+        {
+            _character.Interactor.TryInteract();
         }
 
         private void ApplyLook()
