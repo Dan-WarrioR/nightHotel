@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 4675637527543259109}
   - component: {fileID: 516208046721537725}
   - component: {fileID: 8498785446696206396}
+  - component: {fileID: 6799211005765534692}
   m_Layer: 8
   m_Name: PlayerCharacter
   m_TagString: Untagged
@@ -257,6 +258,7 @@ MonoBehaviour:
   movement: {fileID: 1509441576921022133}
   look: {fileID: 4675637527543259109}
   interactor: {fileID: 8498785446696206396}
+  inventory: {fileID: 6799211005765534692}
 --- !u!114 &8498785446696206396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276,6 +278,22 @@ MonoBehaviour:
   traceLayers:
     serializedVersion: 2
     m_Bits: 2049
+--- !u!114 &6799211005765534692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8356248487664870835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b68e4e0c7cdb7340b8e2fd8bcee7c08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Characters.CharacterInventory
+  eventBus: {fileID: 11400000, guid: b5ef4122041cee646b6e81bf6eed0449, type: 2}
+  defaultItems:
+  - item: {fileID: 11400000, guid: 982f675d079f95f41a667b406810195d, type: 2}
+    quantity: 1
 --- !u!1001 &1930195940049179770
 PrefabInstance:
   m_ObjectHideFlags: 0
