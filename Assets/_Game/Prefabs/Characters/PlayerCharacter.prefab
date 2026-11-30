@@ -274,10 +274,14 @@ MonoBehaviour:
   character: {fileID: 516208046721537725}
   look: {fileID: 4675637527543259109}
   eventBus: {fileID: 11400000, guid: b5ef4122041cee646b6e81bf6eed0449, type: 2}
-  traceDistance: 2.5
+  traceDistance: 1.5
+  traceRadius: 0.15
   traceLayers:
     serializedVersion: 2
     m_Bits: 2049
+  interactableLayers:
+    serializedVersion: 2
+    m_Bits: 2048
 --- !u!114 &6799211005765534692
 MonoBehaviour:
   m_ObjectHideFlags: 0
