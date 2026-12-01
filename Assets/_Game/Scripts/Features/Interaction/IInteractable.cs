@@ -6,6 +6,6 @@ namespace NightHotel.Features.Interaction
     {
         public bool CanInteract => true;
 
-        public void Interact(Character interactor);
+        public bool Interact(Character interactor);
     }
 }

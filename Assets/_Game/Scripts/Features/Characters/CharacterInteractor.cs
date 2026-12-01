@@ -36,12 +36,11 @@ namespace NightHotel.Features.Characters
 
         public bool TryInteract()
         {
-            if (!CanInteractWith(_focusedInteractable))
+            if (!CanInteractWith(_focusedInteractable) || !_focusedInteractable.Interact(character))
             {
                 return false;
             }
 
-            _focusedInteractable.Interact(character);
             eventBus.Raise(GameTag.Interaction_Interacted);
             return true;
         }

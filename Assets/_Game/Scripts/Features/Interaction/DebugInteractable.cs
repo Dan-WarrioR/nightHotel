@@ -5,9 +5,10 @@ namespace NightHotel.Features.Interaction
 {
     public sealed class DebugInteractable : MonoBehaviour, IInteractable
     {
-        public void Interact(Character interactor)
+        public bool Interact(Character interactor)
         {
             Debug.Log($"{name} interacted by {interactor.name}", this);
+            return true;
         }
     }
 }

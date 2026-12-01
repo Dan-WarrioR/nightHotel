@@ -259,6 +259,7 @@ MonoBehaviour:
   look: {fileID: 4675637527543259109}
   interactor: {fileID: 8498785446696206396}
   inventory: {fileID: 6799211005765534692}
+  ik: {fileID: 4604070248086773338}
 --- !u!114 &8498785446696206396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -936,6 +937,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -1728013695380148634, guid: 5fcba3186405d9d42ba6660129438c77, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4141869404336699596}
+    - targetCorrespondingSourceObject: {fileID: -1728013695380148634, guid: 5fcba3186405d9d42ba6660129438c77, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4604070248086773338}
   m_SourcePrefab: {fileID: -3956505258223990651, guid: 5fcba3186405d9d42ba6660129438c77, type: 3}
 --- !u!4 &53701777037588776 stripped
 Transform:
@@ -1006,3 +1010,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Characters.CharacterFirstPersonView
   vrmInstance: {fileID: 6815364113333290021}
+--- !u!114 &4604070248086773338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8272464113231428124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 365aa99017aec3840bc8b177763f3b15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Characters.IK.CharacterIK
+  animator: {fileID: 6439798965679057531}
+  leftHand:
+    hintOffset: {x: -0.15, y: -0.25, z: 0}
+    rotationLead: 0.7
+  rightHand:
+    hintOffset: {x: 0.15, y: -0.25, z: 0}
+    rotationLead: 0.7
+  leftFoot:
+    hintOffset: {x: 0, y: 0, z: 0.3}
+    rotationLead: 0.7
+  rightFoot:
+    hintOffset: {x: 0, y: 0, z: 0.3}
+    rotationLead: 0.7
+  fingerCurl: 0.8
