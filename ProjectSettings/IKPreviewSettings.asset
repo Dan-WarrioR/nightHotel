@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 53
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6be1401dbe5a4648b17bfd89d75ff58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.ProjectTools::NightHotel.ProjectTools.IK.IKPreviewSettings
+  character: {fileID: 8356248487664870835, guid: 9f3a3f79a3060b84085687443c6a0e2b, type: 3}

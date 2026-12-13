@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e9fa092e98a8fb49bc65d68d37d93d8, type: 3}
+  m_Name: Fist
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.IK.HandPose
+  thumb:
+    proximal: 35
+    intermediate: 35
+    distal: 30
+  index:
+    proximal: 95
+    intermediate: 100
+    distal: 75
+  middle:
+    proximal: 95
+    intermediate: 100
+    distal: 75
+  ring:
+    proximal: 95
+    intermediate: 100
+    distal: 75
+  little:
+    proximal: 95
+    intermediate: 100
+    distal: 75

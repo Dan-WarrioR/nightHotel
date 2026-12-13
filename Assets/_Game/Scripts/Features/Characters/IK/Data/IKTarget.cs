@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace NightHotel.Features.Characters.IK
+namespace NightHotel.Features.Characters.IK.Data
 {
     public readonly struct IKTarget
     {

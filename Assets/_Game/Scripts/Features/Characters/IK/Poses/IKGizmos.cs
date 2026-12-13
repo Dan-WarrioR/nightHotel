@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace NightHotel.Features.Characters.IK
+namespace NightHotel.Features.Characters.IK.Poses
 {
     public static class IKGizmos
     {

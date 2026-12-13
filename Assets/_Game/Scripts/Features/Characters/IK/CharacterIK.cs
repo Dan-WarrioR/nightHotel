@@ -1,4 +1,7 @@
-using System;
+using System.Collections.Generic;
+using NightHotel.Features.Characters.IK.Data;
+using NightHotel.Features.Characters.IK.Poses;
+using NightHotel.Features.Characters.IK.Solver;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -7,39 +10,19 @@ namespace NightHotel.Features.Characters.IK
     [RequireComponent(typeof(Animator))]
     public sealed class CharacterIK : MonoBehaviour
     {
-        [Serializable]
-        private sealed class LimbSettings
-        {
-            [SerializeField] private Vector3 hintOffset;
-            [SerializeField, Range(0.1f, 1f)] private float rotationLead = 0.7f;
-
-            public LimbSettings()
-            {
-            }
-
-            public LimbSettings(Vector3 hintOffset)
-            {
-                this.hintOffset = hintOffset;
-            }
-
-            public Vector3 HintOffset => hintOffset;
-            public float RotationLead => rotationLead;
-        }
-
         private const int LimbCount = 4;
-        private const float HintMidpointFraction = 0.5f;
-        private static readonly float[] FingerCurlAngles = { 55f, 70f, 45f };
-        private static readonly float[] ThumbCurlAngles = { 10f, 20f, 30f };
 
         [SerializeField, Required, FoldoutGroup("References")] private Animator animator;
-        [SerializeField, FoldoutGroup("Limbs")] private LimbSettings leftHand = new(new Vector3(-0.15f, -0.25f, 0f));
-        [SerializeField, FoldoutGroup("Limbs")] private LimbSettings rightHand = new(new Vector3(0.15f, -0.25f, 0f));
-        [SerializeField, FoldoutGroup("Limbs")] private LimbSettings leftFoot = new(new Vector3(0f, 0f, 0.3f));
-        [SerializeField, FoldoutGroup("Limbs")] private LimbSettings rightFoot = new(new Vector3(0f, 0f, 0.3f));
-        [SerializeField, BoxGroup("Hands"), Range(0f, 1f)] private float fingerCurl = 0.8f;
+        [SerializeField, BoxGroup("Default Hints")] private Vector3 leftHandHint = new(-0.15f, -0.25f, 0f);
+        [SerializeField, BoxGroup("Default Hints")] private Vector3 rightHandHint = new(0.15f, -0.25f, 0f);
+        [SerializeField, BoxGroup("Default Hints")] private Vector3 leftFootHint = new(0f, 0f, 0.3f);
+        [SerializeField, BoxGroup("Default Hints")] private Vector3 rightFootHint = new(0f, 0f, 0.3f);
 
-        private readonly IKLimb[] _limbs = new IKLimb[LimbCount];
-        private readonly LimbSettings[] _limbSettings = new LimbSettings[LimbCount];
+        public Transform Root => animator.transform;
+
+        private readonly LimbFrame[] _frames = new LimbFrame[LimbCount];
+        private readonly IKPoseHandle[] _owners = new IKPoseHandle[LimbCount];
+        private readonly int[] _entryIndices = new int[LimbCount];
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -48,58 +31,82 @@ namespace NightHotel.Features.Characters.IK
         }
 #endif
 
-        public IKLimb GetLimb(AvatarIKGoal goal)
+        public bool TryPlay(IKPose pose, IKPriority priority, out IKPoseHandle handle)
         {
-            IKLimb limb = _limbs[(int)goal];
-            Debug.Assert(limb != null, $"{goal} IK limb is unavailable.", this);
-            return limb;
+            Debug.Assert(pose != null, "IK pose is null.", this);
+            handle = null;
+            var entries = pose.Entries;
+            int usedLimbs = 0;
+            foreach (var entry in entries)
+            {
+                int limbIndex = (int)entry.Limb;
+                int limbBit = 1 << limbIndex;
+                Debug.Assert((usedLimbs & limbBit) == 0, $"{pose.name} drives {entry.Limb} more than once.", pose);
+                usedLimbs |= limbBit;
+
+                var owner = _owners[limbIndex];
+                if (entry.Target == null || _frames[limbIndex] == null || (owner != null && owner.Priority >= priority))
+                {
+                    return false;
+                }
+            }
+
+            foreach (var entry in entries)
+            {
+                _owners[(int)entry.Limb]?.Release();
+            }
+
+            handle = new IKPoseHandle(this, pose, priority);
+            for (int entryIndex = 0; entryIndex < entries.Count; entryIndex++)
+            {
+                int limbIndex = (int)entries[entryIndex].Limb;
+                _owners[limbIndex] = handle;
+                _entryIndices[limbIndex] = entryIndex;
+            }
+
+            return true;
         }
 
-        private void Awake()
+        public LimbFrame GetFrame(AvatarIKGoal limb)
         {
-            _limbSettings[(int)AvatarIKGoal.LeftHand] = leftHand;
-            _limbSettings[(int)AvatarIKGoal.RightHand] = rightHand;
-            _limbSettings[(int)AvatarIKGoal.LeftFoot] = leftFoot;
-            _limbSettings[(int)AvatarIKGoal.RightFoot] = rightFoot;
+            return _frames[(int)limb];
+        }
 
+        public Vector3 GetHintOffset(AvatarIKGoal limb)
+        {
+            return limb switch
+            {
+                AvatarIKGoal.LeftHand => leftHandHint,
+                AvatarIKGoal.RightHand => rightHandHint,
+                AvatarIKGoal.LeftFoot => leftFootHint,
+                _ => rightFootHint,
+            };
+        }
+
+        internal void Release(IKPoseHandle handle)
+        {
             for (int limbIndex = 0; limbIndex < LimbCount; limbIndex++)
             {
-                var goal = (AvatarIKGoal)limbIndex;
-                if (LimbFrame.TryCreate(animator, goal, out LimbFrame frame))
+                if (_owners[limbIndex] == handle)
                 {
-                    _limbs[limbIndex] = new IKLimb(frame);
-                }
-                else
-                {
-                    Debug.LogError($"{goal} bones are missing, its IK is disabled.", this);
+                    _owners[limbIndex] = null;
                 }
             }
         }
 
-        private void OnAnimatorIK(int layerIndex)
+        private void Awake()
         {
-            Transform root = animator.transform;
             for (int limbIndex = 0; limbIndex < LimbCount; limbIndex++)
             {
-                IKLimb limb = _limbs[limbIndex];
-                var goal = (AvatarIKGoal)limbIndex;
-                var hint = (AvatarIKHint)limbIndex;
-                if (limb == null || !limb.IsActive)
+                var limb = (AvatarIKGoal)limbIndex;
+                if (LimbFrame.TryCreate(animator, limb, out var frame))
                 {
-                    animator.SetIKPositionWeight(goal, 0f);
-                    animator.SetIKHintPositionWeight(hint, 0f);
-                    continue;
+                    _frames[limbIndex] = frame;
                 }
-
-                IKTarget target = limb.Target;
-                Quaternion boneRotation = limb.Frame.GetBoneRotation(target.Rotation);
-                Vector3 bonePosition = limb.Frame.GetBonePosition(target.Position + limb.Offset, boneRotation);
-                animator.SetIKPositionWeight(goal, limb.Weight);
-                animator.SetIKPosition(goal, bonePosition);
-
-                Vector3 hintPosition = Vector3.Lerp(limb.Frame.RootBone.position, bonePosition, HintMidpointFraction) + root.TransformDirection(_limbSettings[limbIndex].HintOffset);
-                animator.SetIKHintPositionWeight(hint, limb.Weight);
-                animator.SetIKHintPosition(hint, hintPosition);
+                else
+                {
+                    Debug.LogError($"{limb} bones are missing, its IK is disabled.", this);
+                }
             }
         }
 
@@ -107,63 +114,26 @@ namespace NightHotel.Features.Characters.IK
         {
             for (int limbIndex = 0; limbIndex < LimbCount; limbIndex++)
             {
-                IKLimb limb = _limbs[limbIndex];
-                if (limb == null)
+                var handle = _owners[limbIndex];
+                if (handle == null)
                 {
                     continue;
                 }
 
-                LimbSettings settings = _limbSettings[limbIndex];
-                if (limb.IsActive)
-                {
-                    float rotationWeight = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(limb.Weight / settings.RotationLead));
-                    Transform endBone = limb.Frame.EndBone;
-                    endBone.rotation = Quaternion.Slerp(endBone.rotation, limb.Frame.GetBoneRotation(limb.Target.Rotation), rotationWeight);
-                }
-
-                float curl = limb.Grip * fingerCurl;
-                if (curl > 0f && limb.Frame.HasFingers)
-                {
-                    ApplyFingerCurl(limb.Frame, curl);
-                }
+                int entryIndex = _entryIndices[limbIndex];
+                var frame = _frames[limbIndex];
+                var goal = handle.EvaluateGoal(entryIndex, frame, GetHintOffset((AvatarIKGoal)limbIndex));
+                var entry = handle.Pose.Entries[entryIndex];
+                IKLimbSolver.Solve(frame, goal, entry.HandPose, entry.WrapSurface);
             }
         }
 
-        private static void ApplyFingerCurl(LimbFrame frame, float curl)
+        private void OnDestroy()
         {
-            Vector3 palmNormal = -frame.Up;
-            Vector3 fingerHinge = Vector3.Cross(frame.Forward, palmNormal).normalized;
-            for (int fingerIndex = 0; fingerIndex < LimbFrame.FingerCount; fingerIndex++)
+            for (int limbIndex = 0; limbIndex < LimbCount; limbIndex++)
             {
-                bool isThumb = fingerIndex == LimbFrame.ThumbIndex;
-                Vector3 hinge = isThumb ? GetThumbHinge(frame, palmNormal) : fingerHinge;
-                if (hinge == Vector3.zero)
-                {
-                    continue;
-                }
-
-                float[] curlAngles = isThumb ? ThumbCurlAngles : FingerCurlAngles;
-                for (int jointIndex = 0; jointIndex < LimbFrame.JointsPerFinger; jointIndex++)
-                {
-                    Transform joint = frame.GetFingerJoint(fingerIndex, jointIndex);
-                    if (joint != null)
-                    {
-                        joint.rotation = Quaternion.AngleAxis(curlAngles[jointIndex] * curl, hinge) * joint.rotation;
-                    }
-                }
+                _owners[limbIndex]?.Release();
             }
-        }
-
-        private static Vector3 GetThumbHinge(LimbFrame frame, Vector3 palmNormal)
-        {
-            Transform thumbProximal = frame.GetFingerJoint(LimbFrame.ThumbIndex, 0);
-            Transform thumbIntermediate = frame.GetFingerJoint(LimbFrame.ThumbIndex, 1);
-            if (thumbProximal == null || thumbIntermediate == null)
-            {
-                return Vector3.zero;
-            }
-
-            return Vector3.Cross(thumbIntermediate.position - thumbProximal.position, palmNormal).normalized;
         }
     }
 }

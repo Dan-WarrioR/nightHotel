@@ -1,7 +1,11 @@
+using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using NightHotel.Features.Characters;
 using NightHotel.Features.Characters.IK;
+using NightHotel.Features.Characters.IK.Data;
+using NightHotel.Features.Characters.IK.Poses;
+using NightHotel.Features.Characters.IK.Solver;
 using PrimeTween;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -11,69 +15,107 @@ namespace NightHotel.Features.Interaction
     public sealed class PickableItem : MonoBehaviour, IInteractable
     {
         [SerializeField] private CharacterInventory.ItemStack item;
-        [SerializeField, Required, FoldoutGroup("References")] private Transform grabPoint;
-        [SerializeField, BoxGroup("Grab")] private AvatarIKGoal hand = AvatarIKGoal.RightHand;
-        [SerializeField, BoxGroup("Grab")] private IKReachSettings reach = new(0.2f, Ease.InOutQuad, 0.12f);
-        [SerializeField, BoxGroup("Grab")] private float gripDuration = 0.06f;
-        [SerializeField, BoxGroup("Grab")] private IKReachSettings retract = new(0.26f, Ease.InOutSine, 0.14f);
+        [SerializeField, Required, FoldoutGroup("References")] private IKPose grabPose;
+        [SerializeField, Required, FoldoutGroup("References")] private Collider[] colliders;
+        [SerializeField, FoldoutGroup("References")] private Rigidbody body;
+        [SerializeField, BoxGroup("Grab")] private IKBlendSettings grip = new(0.06f, Ease.OutQuad);
 
         public bool CanInteract => !_isPickedUp;
 
         private bool _isPickedUp;
+        private Transform _restParent;
+        private Vector3 _restScale;
+        private bool _restIsKinematic;
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            if (colliders == null || colliders.Length == 0)
+            {
+                colliders = GetComponentsInChildren<Collider>();
+            }
+
+            grabPose ??= GetComponentInChildren<IKPose>();
+            body ??= GetComponent<Rigidbody>();
+        }
+#endif
 
         public bool Interact(Character interactor)
         {
-            IKLimb handLimb = interactor.IK.GetLimb(hand);
-            if (handLimb == null || !handLimb.TryAcquire(this))
+            Debug.Assert(grabPose.Entries.Count == 1, $"{name}: grab pose must drive exactly one hand.", this);
+            if (!interactor.IK.TryPlay(grabPose, IKPriority.Interaction, out var handle))
             {
                 return false;
             }
 
             _isPickedUp = true;
+            _restParent = transform.parent;
+            _restScale = transform.localScale;
             DisablePhysics();
-            PickUpAsync(interactor, handLimb, destroyCancellationToken).Forget();
+            PickUpAsync(interactor, handle, destroyCancellationToken).Forget();
             return true;
         }
 
-        private async UniTaskVoid PickUpAsync(Character interactor, IKLimb handLimb, CancellationToken cancellationToken)
+        private async UniTaskVoid PickUpAsync(Character interactor, IKPoseHandle handle, CancellationToken cancellationToken)
         {
+            var grab = grabPose.Entries[0];
             try
             {
-                await handLimb.GrabAsync(grabPoint, transform, reach, gripDuration, cancellationToken);
-                UniTask shrink = Tween.Scale(transform, Vector3.zero, retract.Duration, Ease.InBack).ToUniTask().AttachExternalCancellation(cancellationToken);
-                await UniTask.WhenAll(handLimb.RetractAsync(retract, cancellationToken), shrink);
-                await handLimb.GripAsync(0f, gripDuration, cancellationToken);
+                await handle.BlendInAsync(cancellationToken);
+                handle.Pin();
+                var hand = interactor.IK.GetFrame(grab.Limb);
+                await UniTask.WhenAll(handle.GripAsync(1f, grip, cancellationToken), HandAttachment.AttachAsync(hand, grab.Target, transform, grip, cancellationToken));
+
+                UniTask shrink = Tween.Scale(transform, Vector3.zero, grabPose.BlendOut.Duration, Ease.InBack).ToUniTask().AttachExternalCancellation(cancellationToken).AttachExternalCancellation(handle.Token);
+                await UniTask.WhenAll(handle.BlendOutAsync(cancellationToken), shrink);
+                await handle.GripAsync(0f, grip, cancellationToken);
                 interactor.Inventory.Add(item.Item, item.Quantity);
                 Destroy(gameObject);
             }
+            catch (OperationCanceledException) when (handle.IsReleased && !cancellationToken.IsCancellationRequested)
+            {
+                Drop();
+            }
             finally
             {
-                handLimb.Release(this);
+                handle.Release();
             }
+        }
+
+        private void Drop()
+        {
+            Tween.StopAll(transform);
+            transform.SetParent(_restParent, true);
+            transform.localScale = _restScale;
+            RestorePhysics();
+            _isPickedUp = false;
         }
 
         private void DisablePhysics()
         {
-            foreach (Collider itemCollider in GetComponentsInChildren<Collider>())
+            SetCollidersEnabled(false);
+            if (body != null)
             {
-                itemCollider.enabled = false;
-            }
-
-            if (TryGetComponent(out Rigidbody itemBody))
-            {
-                itemBody.isKinematic = true;
+                _restIsKinematic = body.isKinematic;
+                body.isKinematic = true;
             }
         }
 
-#if UNITY_EDITOR
-        private void OnDrawGizmos()
+        private void RestorePhysics()
         {
-            Transform selected = UnityEditor.Selection.activeTransform;
-            if (grabPoint != null && selected != null && selected.IsChildOf(transform))
+            SetCollidersEnabled(true);
+            if (body != null)
             {
-                IKGizmos.DrawHandTarget(grabPoint);
+                body.isKinematic = _restIsKinematic;
             }
         }
-#endif
+
+        private void SetCollidersEnabled(bool isEnabled)
+        {
+            foreach (var itemCollider in colliders)
+            {
+                itemCollider.enabled = isEnabled;
+            }
+        }
     }
 }
