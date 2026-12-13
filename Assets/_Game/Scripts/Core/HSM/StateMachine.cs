@@ -58,7 +58,7 @@ namespace NightHotel.Core.HSM
         {
             CollectActiveStates();
 
-            foreach (State state in _activeStates)
+            foreach (var state in _activeStates)
             {
                 if (!state.IsActive)
                 {
@@ -80,7 +80,7 @@ namespace NightHotel.Core.HSM
         {
             CollectActiveStates();
 
-            foreach (State state in _activeStates)
+            foreach (var state in _activeStates)
             {
                 if (!state.IsActive)
                 {
@@ -116,7 +116,7 @@ namespace NightHotel.Core.HSM
             {
                 while (_pendingOperations.Count > 0)
                 {
-                    PendingOperation operation = _pendingOperations.Dequeue();
+                    var operation = _pendingOperations.Dequeue();
 
                     try
                     {
@@ -166,7 +166,7 @@ namespace NightHotel.Core.HSM
 
             while (CurrentState != null && !_targetPath.Contains(CurrentState))
             {
-                State exitingState = CurrentState;
+                var exitingState = CurrentState;
 
                 try
                 {
@@ -189,7 +189,7 @@ namespace NightHotel.Core.HSM
 
         private async UniTask EnterSubStateAsync(State subState, CancellationToken cancellationToken)
         {
-            State parentState = subState.ParentState;
+            var parentState = subState.ParentState;
 
             if (parentState.IsActive && parentState.HasSubState(subState) && !subState.IsActive)
             {
@@ -241,7 +241,7 @@ namespace NightHotel.Core.HSM
 
             _activeStates.Add(state);
 
-            IReadOnlyList<State> subStates = state.SubStates;
+            var subStates = state.SubStates;
 
             for (int i = 0; i < subStates.Count; i++)
             {

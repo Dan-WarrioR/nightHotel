@@ -32,7 +32,7 @@ namespace NightHotel.Features.Characters
 
         private void OnDestroy()
         {
-            foreach (Mesh headlessMesh in _headlessMeshes)
+            foreach (var headlessMesh in _headlessMeshes)
             {
                 Destroy(headlessMesh);
             }
@@ -42,12 +42,12 @@ namespace NightHotel.Features.Characters
         {
             int firstPersonOnlyLayer = Vrm10FirstPersonLayerSettings.GetFirstPersonOnlyLayer(null);
             int thirdPersonOnlyLayer = Vrm10FirstPersonLayerSettings.GetThirdPersonOnlyLayer(null);
-            Transform head = vrmInstance.Humanoid.Head;
+            var head = vrmInstance.Humanoid.Head;
             var awaitCaller = new ImmediateCaller();
 
             foreach (RendererFirstPersonFlags flags in vrmInstance.Vrm.FirstPerson.Renderers)
             {
-                Renderer targetRenderer = flags.GetRenderer(vrmInstance.transform);
+                var targetRenderer = flags.GetRenderer(vrmInstance.transform);
                 switch (flags.FirstPersonFlag)
                 {
                     case FirstPersonType.thirdPersonOnly:
@@ -57,7 +57,7 @@ namespace NightHotel.Features.Characters
                         targetRenderer.gameObject.layer = firstPersonOnlyLayer;
                         break;
                     case FirstPersonType.auto when targetRenderer is SkinnedMeshRenderer skinnedRenderer:
-                        SkinnedMeshRenderer headlessRenderer = await VRM10ObjectFirstPerson.CreateHeadlessMeshAsync(skinnedRenderer, head, awaitCaller);
+                        var headlessRenderer = await VRM10ObjectFirstPerson.CreateHeadlessMeshAsync(skinnedRenderer, head, awaitCaller);
                         if (headlessRenderer != null)
                         {
                             HideFromPlayerCamera(skinnedRenderer, thirdPersonOnlyLayer, firstPersonOnlyLayer);

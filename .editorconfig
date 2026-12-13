@@ -87,7 +87,13 @@ resharper_check_namespace_highlighting = none
 # ---------------------------------------------------------------------------
 csharp_style_var_for_built_in_types = false:suggestion
 csharp_style_var_when_type_is_apparent = true:suggestion
-csharp_style_var_elsewhere = false:suggestion
+csharp_style_var_elsewhere = true:suggestion
+# Rider/ReSharper: var for classes and project structs, explicit for built-in types.
+# Unity/third-party value types (Vector3, Quaternion, Tween, UniTask) stay explicit by convention;
+# Rider cannot tell them apart from classes ("simple types" = any non-generic type).
+resharper_csharp_for_built_in_types = use_explicit_type
+resharper_csharp_for_simple_types = use_var
+resharper_csharp_for_other_types = use_var
 csharp_prefer_braces = true:warning
 csharp_prefer_simple_using_statement = true:suggestion
 csharp_style_expression_bodied_methods = when_on_single_line:silent

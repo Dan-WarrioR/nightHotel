@@ -49,13 +49,13 @@ namespace NightHotel.Features.Rendering
 
         public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
         {
-            UniversalResourceData resourceData = frameData.Get<UniversalResourceData>();
+            var resourceData = frameData.Get<UniversalResourceData>();
             if (!resourceData.cameraDepthTexture.IsValid())
             {
                 return;
             }
 
-            UniversalCameraData cameraData = frameData.Get<UniversalCameraData>();
+            var cameraData = frameData.Get<UniversalCameraData>();
             RenderTextureDescriptor maskDescriptor = cameraData.cameraTargetDescriptor;
             maskDescriptor.graphicsFormat = GraphicsFormat.R8_UNorm;
             maskDescriptor.depthBufferBits = 0;
@@ -68,10 +68,10 @@ namespace NightHotel.Features.Rendering
 
         private void RecordMaskPass(RenderGraph renderGraph, ContextContainer frameData, UniversalResourceData resourceData, UniversalCameraData cameraData, TextureHandle mask)
         {
-            UniversalRenderingData renderingData = frameData.Get<UniversalRenderingData>();
-            UniversalLightData lightData = frameData.Get<UniversalLightData>();
+            var renderingData = frameData.Get<UniversalRenderingData>();
+            var lightData = frameData.Get<UniversalLightData>();
 
-            using IRasterRenderGraphBuilder builder = renderGraph.AddRasterRenderPass("Interaction Outline Mask", out MaskPassData passData, profilingSampler);
+            using var builder = renderGraph.AddRasterRenderPass("Interaction Outline Mask", out MaskPassData passData, profilingSampler);
 
             DrawingSettings drawingSettings = RenderingUtils.CreateDrawingSettings(ShaderTagIds, renderingData, cameraData, lightData, SortingCriteria.CommonOpaque);
             drawingSettings.overrideMaterial = _material;
@@ -91,7 +91,7 @@ namespace NightHotel.Features.Rendering
 
         private void RecordCompositePass(RenderGraph renderGraph, UniversalResourceData resourceData, TextureHandle mask)
         {
-            using IRasterRenderGraphBuilder builder = renderGraph.AddRasterRenderPass("Interaction Outline Composite", out CompositePassData passData, profilingSampler);
+            using var builder = renderGraph.AddRasterRenderPass("Interaction Outline Composite", out CompositePassData passData, profilingSampler);
 
             passData.Mask = mask;
             passData.Material = _material;

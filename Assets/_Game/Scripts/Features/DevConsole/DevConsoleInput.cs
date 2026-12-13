@@ -30,13 +30,13 @@ namespace NightHotel.Features.DevConsole
                 return;
             }
 
-            foreach (ConsoleCommandBase command in view.Console.Commands)
+            foreach (var command in view.Console.Commands)
             {
                 resolver.Inject(command);
             }
 
             _inputService = inputService;
-            MainInputMap.ConsoleActions consoleActions = _inputService.Actions.Console;
+            var consoleActions = _inputService.Actions.Console;
             consoleActions.Toggle.performed += OnTogglePerformed;
             consoleActions.Enable();
             view.Opened += OnOpened;

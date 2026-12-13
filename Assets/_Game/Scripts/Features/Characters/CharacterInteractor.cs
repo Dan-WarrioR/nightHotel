@@ -47,7 +47,7 @@ namespace NightHotel.Features.Characters
 
         private void Update()
         {
-            IInteractable tracedInteractable = TraceInteractable();
+            var tracedInteractable = TraceInteractable();
             if (tracedInteractable == _focusedInteractable)
             {
                 return;
@@ -72,7 +72,7 @@ namespace NightHotel.Features.Characters
                 return;
             }
 
-            Transform view = look.CameraTarget;
+            var view = look.CameraTarget;
             Gizmos.color = _focusedInteractable != null ? Color.green : Color.red;
             Vector3 traceEnd = view.position + view.forward * traceDistance;
             Gizmos.DrawLine(view.position, traceEnd);
@@ -82,9 +82,9 @@ namespace NightHotel.Features.Characters
 
         private IInteractable TraceInteractable()
         {
-            Transform view = look.CameraTarget;
+            var view = look.CameraTarget;
             bool isHit = Physics.Raycast(view.position, view.forward, out RaycastHit hit, traceDistance, traceLayers, QueryTriggerInteraction.Ignore);
-            Collider hitCollider = isHit ? hit.collider : null;
+            var hitCollider = isHit ? hit.collider : null;
 
             if (hitCollider != _tracedCollider)
             {
@@ -117,7 +117,7 @@ namespace NightHotel.Features.Characters
                     continue;
                 }
 
-                IInteractable candidate = sphereHit.collider.GetComponentInParent<IInteractable>();
+                var candidate = sphereHit.collider.GetComponentInParent<IInteractable>();
                 if (!CanInteractWith(candidate) || !HasLineOfSight(view.position, aimPoint, candidate))
                 {
                     continue;
@@ -153,7 +153,7 @@ namespace NightHotel.Features.Characters
             _focusedInteractable = interactable;
             interactableComponent.GetComponents(_focusListeners);
 
-            foreach (IInteractionFocusListener listener in _focusListeners)
+            foreach (var listener in _focusListeners)
             {
                 listener.OnFocusStarted();
             }
@@ -168,7 +168,7 @@ namespace NightHotel.Features.Characters
                 return;
             }
 
-            foreach (IInteractionFocusListener listener in _focusListeners)
+            foreach (var listener in _focusListeners)
             {
                 if (IsAlive(listener))
                 {

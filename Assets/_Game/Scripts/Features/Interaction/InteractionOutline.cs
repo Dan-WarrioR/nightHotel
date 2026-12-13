@@ -50,7 +50,7 @@ namespace NightHotel.Features.Interaction
             }
 
             _isOutlined = isOutlined;
-            foreach (Renderer outlinedRenderer in renderers)
+            foreach (var outlinedRenderer in renderers)
             {
                 if (outlinedRenderer == null)
                 {

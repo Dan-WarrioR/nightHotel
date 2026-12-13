@@ -27,7 +27,7 @@ namespace NightHotel.Features.Player
 
         public void Start()
         {
-            MainInputMap.PlayerActions playerActions = _inputService.Actions.Player;
+            var playerActions = _inputService.Actions.Player;
             playerActions.Move.performed += OnMove;
             playerActions.Move.canceled += OnMove;
             playerActions.Look.performed += OnLook;
@@ -46,7 +46,7 @@ namespace NightHotel.Features.Player
 
         public void Dispose()
         {
-            MainInputMap.PlayerActions playerActions = _inputService.Actions.Player;
+            var playerActions = _inputService.Actions.Player;
             playerActions.Move.performed -= OnMove;
             playerActions.Move.canceled -= OnMove;
             playerActions.Look.performed -= OnLook;
@@ -98,7 +98,7 @@ namespace NightHotel.Features.Player
 
         private void ApplyMoveDirection()
         {
-            Transform characterTransform = _character.transform;
+            var characterTransform = _character.transform;
             _character.Movement.SetMoveDirection(characterTransform.right * _moveInput.x + characterTransform.forward * _moveInput.y);
         }
     }

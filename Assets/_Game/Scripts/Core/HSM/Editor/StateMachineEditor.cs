@@ -67,7 +67,7 @@ namespace NightHotel.Core.HSM.Editor
             string suffix = isParallel ? ParallelSuffix : string.Empty;
             EditorGUILayout.LabelField($"<color={color}>●</color> {stateName}{suffix}", _rowStyle);
 
-            IReadOnlyList<State> subStates = state.SubStates;
+            var subStates = state.SubStates;
 
             for (int i = 0; i < subStates.Count; i++)
             {

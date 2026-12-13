@@ -76,7 +76,7 @@ namespace NightHotel.Features.Characters
 
         private void Awake()
         {
-            foreach (ItemStack defaultItem in defaultItems)
+            foreach (var defaultItem in defaultItems)
             {
                 Add(defaultItem.Item, defaultItem.Quantity);
             }
