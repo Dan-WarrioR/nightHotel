@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2370804649888493210
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7269532675445962767, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7269532675445962767, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7269532675445962767, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7269532675445962767, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7269532675445962767, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7269532675445962767, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7269532675445962767, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7269532675445962767, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7269532675445962767, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7269532675445962767, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9187999735332879586, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+      propertyPath: m_Name
+      value: LockedDoor
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9187999735332879586, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 187970479377978327}
+  m_SourcePrefab: {fileID: 100100000, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+--- !u!114 &4617834130907066916 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6985960330863140030, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+  m_PrefabInstance: {fileID: 2370804649888493210}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6873794100854035064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32d15ddd65751e4aa540bcff4fad624, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Doors.DoorSwing
+--- !u!1 &6873794100854035064 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9187999735332879586, guid: 22f80dc865bf3a748ad9c10453b3330d, type: 3}
+  m_PrefabInstance: {fileID: 2370804649888493210}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &187970479377978327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6873794100854035064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4b151242900dbd4185fc9bf8abd342d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Doors.DoorLock
+  key: {fileID: 11400000, guid: 82e4b3f54ff694a4d9605666166bb608, type: 2}
+  swing: {fileID: 4617834130907066916}
+  eventBus: {fileID: 11400000, guid: b5ef4122041cee646b6e81bf6eed0449, type: 2}

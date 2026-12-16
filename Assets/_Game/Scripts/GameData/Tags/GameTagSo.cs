@@ -62,23 +62,27 @@ namespace NightHotel.GameData.Tags
     
         #region Registered Tags
     
-        public static readonly GameTag Interaction = new (0);
-        public static readonly GameTag Interaction_Focus = new (1,0);
-        public static readonly GameTag Interaction_Focus_Ended = new (2,1,0);
-        public static readonly GameTag Interaction_Focus_Started = new (3,1,0);
-        public static readonly GameTag Interaction_Interacted = new (4,0);
-        public static readonly GameTag Inventory = new (5);
-        public static readonly GameTag Inventory_Events = new (6,5);
-        public static readonly GameTag Inventory_Events_Added = new (7,6,5);
-        public static readonly GameTag Inventory_Events_Removed = new (8,6,5);
-        public static readonly GameTag Inventory_Items = new (9,5);
-        public static readonly GameTag Inventory_Items_Phone = new (10,9,5);
+        public static readonly GameTag Door = new (0);
+        public static readonly GameTag Door_Locked = new (1,0);
+        public static readonly GameTag Door_Unlocked = new (2,0);
+        public static readonly GameTag Interaction = new (3);
+        public static readonly GameTag Interaction_Focus = new (4,3);
+        public static readonly GameTag Interaction_Focus_Ended = new (5,4,3);
+        public static readonly GameTag Interaction_Focus_Started = new (6,4,3);
+        public static readonly GameTag Interaction_Interacted = new (7,3);
+        public static readonly GameTag Inventory = new (8);
+        public static readonly GameTag Inventory_Events = new (9,8);
+        public static readonly GameTag Inventory_Events_Added = new (10,9,8);
+        public static readonly GameTag Inventory_Events_Removed = new (11,9,8);
+        public static readonly GameTag Inventory_Items = new (12,8);
+        public static readonly GameTag Inventory_Items_Key = new (13,12,8);
+        public static readonly GameTag Inventory_Items_Phone = new (14,12,8);
     
         public static readonly IReadOnlyList<GameTag> RegisteredTags = new GameTag[]
-            { Interaction,Interaction_Focus,Interaction_Focus_Ended,Interaction_Focus_Started,Interaction_Interacted,Inventory,Inventory_Events,Inventory_Events_Added,Inventory_Events_Removed,Inventory_Items,Inventory_Items_Phone };
+            { Door,Door_Locked,Door_Unlocked,Interaction,Interaction_Focus,Interaction_Focus_Ended,Interaction_Focus_Started,Interaction_Interacted,Inventory,Inventory_Events,Inventory_Events_Added,Inventory_Events_Removed,Inventory_Items,Inventory_Items_Key,Inventory_Items_Phone };
     
         public static readonly string[] RegisteredTagsNames = new string[]
-            { "Interaction","Interaction.Focus","Interaction.Focus.Ended","Interaction.Focus.Started","Interaction.Interacted","Inventory","Inventory.Events","Inventory.Events.Added","Inventory.Events.Removed","Inventory.Items","Inventory.Items.Phone" };
+            { "Door","Door.Locked","Door.Unlocked","Interaction","Interaction.Focus","Interaction.Focus.Ended","Interaction.Focus.Started","Interaction.Interacted","Inventory","Inventory.Events","Inventory.Events.Added","Inventory.Events.Removed","Inventory.Items","Inventory.Items.Key","Inventory.Items.Phone" };
     
     
         #endregion // Registered Tags
@@ -87,7 +91,7 @@ namespace NightHotel.GameData.Tags
     
         #region Data
     
-        public const int RegisteredTagsCount = 11;
+        public const int RegisteredTagsCount = 15;
         private int _id;
         private int[] _hierarchyIDs;
     

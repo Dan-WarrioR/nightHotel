@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e9fa092e98a8fb49bc65d68d37d93d8, type: 3}
   m_Name: OpenPalm
   m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.IK.HandPose
+  straighten: 1
   thumb:
     proximal: 0
     intermediate: 0

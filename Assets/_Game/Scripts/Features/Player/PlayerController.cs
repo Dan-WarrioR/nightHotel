@@ -41,7 +41,10 @@ namespace NightHotel.Features.Player
         public void Tick()
         {
             ApplyLook();
-            ApplyMoveDirection();
+            if (_inputService.Actions.Player.Move.enabled)
+            {
+                ApplyMoveDirection();
+            }
         }
 
         public void Dispose()

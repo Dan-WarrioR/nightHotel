@@ -29,6 +29,7 @@ namespace NightHotel.Features.Characters.IK.Solver
         private readonly Vector3 _localUp;
         private readonly Vector3 _localAnchor;
         private readonly Transform[] _fingerJoints;
+        private readonly Quaternion[] _fingerRestRotations;
         private readonly Vector3[] _localFingertips;
         private readonly Quaternion _inverseLocalFrame;
 
@@ -44,6 +45,14 @@ namespace NightHotel.Features.Characters.IK.Solver
             _fingerJoints = fingerJoints;
             _localFingertips = localFingertips;
             _inverseLocalFrame = Quaternion.Inverse(Quaternion.LookRotation(localForward, localUp));
+            if (fingerJoints != null)
+            {
+                _fingerRestRotations = new Quaternion[fingerJoints.Length];
+                for (int jointSlot = 0; jointSlot < fingerJoints.Length; jointSlot++)
+                {
+                    _fingerRestRotations[jointSlot] = fingerJoints[jointSlot] != null ? fingerJoints[jointSlot].localRotation : Quaternion.identity;
+                }
+            }
         }
 
         public static bool TryCreate(Animator animator, AvatarIKGoal goal, out LimbFrame frame)
@@ -64,6 +73,12 @@ namespace NightHotel.Features.Characters.IK.Solver
         {
             Debug.Assert(HasFingers, "Limb has no fingers.");
             return _fingerJoints[fingerIndex * HandPose.JointsPerFinger + jointIndex];
+        }
+
+        public Quaternion GetFingerRestRotation(int fingerIndex, int jointIndex)
+        {
+            Debug.Assert(HasFingers, "Limb has no fingers.");
+            return _fingerRestRotations[fingerIndex * HandPose.JointsPerFinger + jointIndex];
         }
 
         public bool TryGetFingerSegment(int fingerIndex, int jointIndex, out Vector3 start, out Vector3 end)

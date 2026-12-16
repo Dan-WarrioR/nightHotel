@@ -36,11 +36,14 @@ namespace NightHotel.GameData.IK
         private const float MinCurlAngle = -45f;
         private const float MaxCurlAngle = 120f;
 
+        [SerializeField, Range(0f, 1f)] private float straighten;
         [SerializeField] private FingerCurl thumb = new(8f, 16f, 24f);
         [SerializeField] private FingerCurl index = new(44f, 56f, 36f);
         [SerializeField] private FingerCurl middle = new(44f, 56f, 36f);
         [SerializeField] private FingerCurl ring = new(44f, 56f, 36f);
         [SerializeField] private FingerCurl little = new(44f, 56f, 36f);
+
+        public float Straighten => straighten;
 
         public float GetCurlAngle(int fingerIndex, int jointIndex)
         {

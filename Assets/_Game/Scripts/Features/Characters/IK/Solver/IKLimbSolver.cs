@@ -77,6 +77,7 @@ namespace NightHotel.Features.Characters.IK.Solver
         {
             Vector3 palmNormal = -frame.Up;
             Vector3 fingerHinge = Vector3.Cross(frame.Forward, palmNormal).normalized;
+            float straighten = handPose.Straighten * grip;
             for (int fingerIndex = 0; fingerIndex < HandPose.FingerCount; fingerIndex++)
             {
                 bool isThumb = fingerIndex == LimbFrame.ThumbIndex;
@@ -92,6 +93,11 @@ namespace NightHotel.Features.Characters.IK.Solver
                     if (joint == null)
                     {
                         continue;
+                    }
+
+                    if (straighten > 0f)
+                    {
+                        joint.localRotation = Quaternion.Slerp(joint.localRotation, frame.GetFingerRestRotation(fingerIndex, jointIndex), straighten);
                     }
 
                     float curlAngle = handPose.GetCurlAngle(fingerIndex, jointIndex) * grip;

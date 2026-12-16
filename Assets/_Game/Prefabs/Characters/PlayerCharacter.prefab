@@ -1023,16 +1023,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Characters.IK.CharacterIK
   animator: {fileID: 6439798965679057531}
-  leftHand:
-    hintOffset: {x: -0.15, y: -0.25, z: 0}
-    rotationLead: 0.7
-  rightHand:
-    hintOffset: {x: 0.15, y: -0.25, z: 0}
-    rotationLead: 0.7
-  leftFoot:
-    hintOffset: {x: 0, y: 0, z: 0.3}
-    rotationLead: 0.7
-  rightFoot:
-    hintOffset: {x: 0, y: 0, z: 0.3}
-    rotationLead: 0.7
-  fingerCurl: 0.8
+  leftHandHint: {x: -0.15, y: -0.25, z: 0}
+  rightHandHint: {x: 0.15, y: -0.25, z: 0}
+  leftFootHint: {x: 0, y: 0, z: 0.3}
+  rightFootHint: {x: 0, y: 0, z: 0.3}

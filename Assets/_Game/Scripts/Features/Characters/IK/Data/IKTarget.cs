@@ -25,6 +25,12 @@ namespace NightHotel.Features.Characters.IK.Data
             return new IKTarget(target, Vector3.zero, Quaternion.identity);
         }
 
+        public static IKTarget InSpace(Transform space, Vector3 localPosition, Quaternion localRotation)
+        {
+            Debug.Assert(space != null, "IK target space is null.");
+            return new IKTarget(space, localPosition, localRotation);
+        }
+
         public IKTarget RelativeTo(Transform space)
         {
             Debug.Assert(space != null && IsValid, "IK target space is null or the target is invalid.");
