@@ -13,6 +13,7 @@ namespace DanWRTools.DevConsole
         private const int MaxHints = 6;
         private const char WordSeparator = ' ';
         private const char TabCharacter = '\t';
+        private const char NoCharacter = '\0';
         private const string PanelName = "dev-console";
         private const string OutputName = "dev-console-output";
         private const string InputName = "dev-console-input";
@@ -40,6 +41,7 @@ namespace DanWRTools.DevConsole
 
         private readonly StringBuilder _hintText = new();
         private string _completion;
+        private bool _isOpeningKeyHeld;
         private DeveloperConsole _console;
         private VisualElement _panel;
         private ScrollView _output;
@@ -63,6 +65,7 @@ namespace DanWRTools.DevConsole
             }
 
             IsOpen = true;
+            _isOpeningKeyHeld = true;
             SetInputText(string.Empty);
             _panel.EnableInClassList(OpenClassName, true);
             _input.schedule.Execute(_input.Focus);
@@ -77,6 +80,7 @@ namespace DanWRTools.DevConsole
             }
 
             IsOpen = false;
+            _isOpeningKeyHeld = false;
             SetInputText(string.Empty);
             _input.Blur();
             _panel.EnableInClassList(OpenClassName, false);
@@ -120,6 +124,7 @@ namespace DanWRTools.DevConsole
             _clockUpdate = _clock.schedule.Execute(UpdateClock).Every(ClockIntervalMilliseconds);
 
             _input.RegisterCallback<KeyDownEvent>(OnInputKeyDown, TrickleDown.TrickleDown);
+            _input.RegisterCallback<KeyUpEvent>(OnInputKeyUp, TrickleDown.TrickleDown);
             _input.RegisterCallback<NavigationMoveEvent>(OnInputNavigationMove, TrickleDown.TrickleDown);
             _input.RegisterValueChangedCallback(OnInputChanged);
             Console.LineAdded += AddLine;
@@ -128,6 +133,7 @@ namespace DanWRTools.DevConsole
         private void OnDisable()
         {
             _input.UnregisterCallback<KeyDownEvent>(OnInputKeyDown, TrickleDown.TrickleDown);
+            _input.UnregisterCallback<KeyUpEvent>(OnInputKeyUp, TrickleDown.TrickleDown);
             _input.UnregisterCallback<NavigationMoveEvent>(OnInputNavigationMove, TrickleDown.TrickleDown);
             _input.UnregisterValueChangedCallback(OnInputChanged);
             Console.LineAdded -= AddLine;
@@ -141,7 +147,11 @@ namespace DanWRTools.DevConsole
 
         private void OnInputKeyDown(KeyDownEvent keyDownEvent)
         {
-            if (keyDownEvent.keyCode == KeyCode.Return || keyDownEvent.keyCode == KeyCode.KeypadEnter)
+            if (_isOpeningKeyHeld && keyDownEvent.character != NoCharacter)
+            {
+                keyDownEvent.StopPropagation();
+            }
+            else if (keyDownEvent.keyCode == KeyCode.Return || keyDownEvent.keyCode == KeyCode.KeypadEnter)
             {
                 string input = _input.value;
                 SetInputText(string.Empty);
@@ -163,6 +173,11 @@ namespace DanWRTools.DevConsole
                 Close();
                 keyDownEvent.StopPropagation();
             }
+        }
+
+        private void OnInputKeyUp(KeyUpEvent keyUpEvent)
+        {
+            _isOpeningKeyHeld = false;
         }
 
         private void OnInputNavigationMove(NavigationMoveEvent navigationMoveEvent)
