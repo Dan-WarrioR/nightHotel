@@ -1,10 +1,12 @@
 using NightHotel.Features.GameStates;
 using NightHotel.Features.Input;
+using NightHotel.Features.Rendering;
 using NightHotel.Features.SceneManagement;
 using NightHotel.GameData;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using VContainer;
+using VContainer.Unity;
 
 namespace NightHotel.Features.Composition
 {
@@ -18,6 +20,7 @@ namespace NightHotel.Features.Composition
             builder.Register<InputService>(Lifetime.Singleton);
             builder.Register<SceneLoader>(Lifetime.Singleton);
             builder.Register<SceneLoadingState>(Lifetime.Singleton);
+            builder.RegisterEntryPoint<DebugVolumeVisibility>().AsSelf();
         }
     }
 }
