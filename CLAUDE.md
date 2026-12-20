@@ -43,6 +43,7 @@ Empty folders are tracked only through their `.meta`; Unity 6.3 recreates a miss
 | `NightHotel.Core` | `Scripts/Core` | HSM, VContainer, UniTask |
 | `NightHotel.GameData` | `Scripts/GameData` (ScriptableObject definitions) | Core, Localization, Addressables |
 | `NightHotel.Features` | `Scripts/Features/<Feature>/` (AI, Saves, Dialogues...) | Core, HSM, GameData, gameplay packages |
+| `NightHotel.Features.<Feature>.Editor` | `Scripts/Features/<Feature>/Editor` (one small asmdef per feature that needs editor code) | Editor-only, Features, Odin |
 | `NightHotel.ProjectTools` | `Scripts/ProjectTools` | Editor-only, anything |
 | `NightHotel.Tests.EditMode` / `.PlayMode` | `Tests/` | everything under test |
 

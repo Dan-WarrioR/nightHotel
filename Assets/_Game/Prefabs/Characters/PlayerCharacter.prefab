@@ -260,6 +260,7 @@ MonoBehaviour:
   interactor: {fileID: 8498785446696206396}
   inventory: {fileID: 6799211005765534692}
   ik: {fileID: 4604070248086773338}
+  expressions: {fileID: 8303604764717611977}
 --- !u!114 &8498785446696206396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -940,6 +941,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -1728013695380148634, guid: 5fcba3186405d9d42ba6660129438c77, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4604070248086773338}
+    - targetCorrespondingSourceObject: {fileID: -1728013695380148634, guid: 5fcba3186405d9d42ba6660129438c77, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8303604764717611977}
   m_SourcePrefab: {fileID: -3956505258223990651, guid: 5fcba3186405d9d42ba6660129438c77, type: 3}
 --- !u!4 &53701777037588776 stripped
 Transform:
@@ -1027,3 +1031,46 @@ MonoBehaviour:
   rightHandHint: {x: 0.15, y: -0.25, z: 0}
   leftFootHint: {x: 0, y: 0, z: 0.3}
   rightFootHint: {x: 0, y: 0, z: 0.3}
+--- !u!114 &8303604764717611977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8272464113231428124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f24b347d8dfd0043a93f54767a383db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Characters.Expressions.CharacterExpressions
+  vrmInstance: {fileID: 6815364113333290021}
+  faceRenderer: {fileID: 8778051006633171123}
+  quickPresets:
+  - {fileID: 11400000, guid: 6f31af2f4670391428c50e24a43b5687, type: 2}
+  - {fileID: 11400000, guid: 9aaebf0bb0da9044a815fd13875941c7, type: 2}
+  - {fileID: 11400000, guid: 3c87d87e654e11843a050bfa4006f8c8, type: 2}
+  - {fileID: 11400000, guid: 5f0dffdd211f42e49a6d152b7eb5aad3, type: 2}
+  - {fileID: 11400000, guid: a7816092ac9542f4b8fecb90fc964ce3, type: 2}
+  - {fileID: 11400000, guid: 2e29d29fc95647c4a99c00dd1429e98e, type: 2}
+  - {fileID: 11400000, guid: a2117099f79c66a45ad8e7072dc081bb, type: 2}
+  - {fileID: 11400000, guid: 9e9ffbb07833b3d40a2488e736119ab8, type: 2}
+  - {fileID: 11400000, guid: 59ce4bf76a4d8f940992d323a7b12a11, type: 2}
+  - {fileID: 11400000, guid: dee04602f1bca774e9373a1195cbc9f0, type: 2}
+  - {fileID: 11400000, guid: e3dc712e09c7b074a8c4b4544476cbc9, type: 2}
+  - {fileID: 11400000, guid: 67453af32446a1143bf185ac0f434f2e, type: 2}
+  - {fileID: 11400000, guid: 87201f51c072a224e875f1b53e4edf6b, type: 2}
+  - {fileID: 11400000, guid: 54110e2719429d140bd58da9c635746e, type: 2}
+  - {fileID: 11400000, guid: f9ffdaeb3d6d56b4a9e0cf35676ee2c6, type: 2}
+  - {fileID: 11400000, guid: ff79e9af8a01a354da665a8a12145b25, type: 2}
+  - {fileID: 11400000, guid: 2b71688ed62fba14b80604c790938751, type: 2}
+  - {fileID: 11400000, guid: c0e42fde7d3399e499d4710d764f6b4d, type: 2}
+  - {fileID: 11400000, guid: 1f50e52c166115d4ca36bc47ac7c0938, type: 2}
+  - {fileID: 11400000, guid: 2dcfa1b299f16c84db3536daa131d0a9, type: 2}
+  - {fileID: 11400000, guid: 10a364a0da0d0dd44ab0769ec298fa25, type: 2}
+  - {fileID: 11400000, guid: 8678e8037c181c74290b789345f159a8, type: 2}
+  - {fileID: 11400000, guid: d895cb95efebe874e84699cc94e3e4e1, type: 2}
+--- !u!137 &8778051006633171123 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7140606858727328969, guid: 5fcba3186405d9d42ba6660129438c77, type: 3}
+  m_PrefabInstance: {fileID: 1930195940049179770}
+  m_PrefabAsset: {fileID: 0}
