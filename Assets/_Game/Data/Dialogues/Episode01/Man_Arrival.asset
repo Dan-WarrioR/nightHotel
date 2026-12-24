@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86ba54a73991dc14192cd16f319964f8, type: 3}
+  m_Name: Man_Arrival
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Dialogues.Dialogue
+  nodes:
+  - rid: 8966947796977713155
+  - rid: 8966947796977713156
+  - rid: 8966947796977713157
+  - rid: 8966947796977713158
+  - rid: 8966947796977713159
+  - rid: 8966947796977713160
+  groups: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8966947796977713155
+      type: {class: DialogueStartNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 623a060abb00445f8bec95359aea78ad
+        position: {x: 0, y: 200}
+        next: 2d3de43d881e4421bfa57a10714f92af
+    - rid: 8966947796977713156
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 2d3de43d881e4421bfa57a10714f92af
+        position: {x: 380, y: 200}
+        speaker: {fileID: 11400000, guid: 6c1a6668dd95596418b0dcedb60615ca, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1662869504
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: e0446b6142bc4ff4a65d57845240819d
+    - rid: 8966947796977713157
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: e0446b6142bc4ff4a65d57845240819d
+        position: {x: 760, y: 200}
+        speaker: {fileID: 11400000, guid: 2dbe34af3b81f9a4aa1ff4d97b0451b0, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1667063808
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: 694cad54d0244c08b84440b16326cf59
+    - rid: 8966947796977713158
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 694cad54d0244c08b84440b16326cf59
+        position: {x: 1140, y: 200}
+        speaker: {fileID: 11400000, guid: 6c1a6668dd95596418b0dcedb60615ca, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1667063809
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: 0e3741c3fc3e4981800ae35823e1a895
+    - rid: 8966947796977713159
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 0e3741c3fc3e4981800ae35823e1a895
+        position: {x: 1520, y: 200}
+        speaker: {fileID: 11400000, guid: 2dbe34af3b81f9a4aa1ff4d97b0451b0, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1667063810
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: 5ec8bc5a4b164ef3a3e52fb2d08ade0f
+    - rid: 8966947796977713160
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 5ec8bc5a4b164ef3a3e52fb2d08ade0f
+        position: {x: 1900, y: 200}
+        speaker: {fileID: 11400000, guid: 6c1a6668dd95596418b0dcedb60615ca, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1667063811
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: 

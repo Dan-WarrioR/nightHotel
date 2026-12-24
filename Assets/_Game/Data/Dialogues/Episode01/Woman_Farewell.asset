@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86ba54a73991dc14192cd16f319964f8, type: 3}
+  m_Name: Woman_Farewell
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Dialogues.Dialogue
+  nodes:
+  - rid: 8966947796977713184
+  - rid: 8966947796977713185
+  groups: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8966947796977713184
+      type: {class: DialogueStartNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: a5256dbc9a49427498bbd6584ee6afd2
+        position: {x: 0, y: 200}
+        next: 4e9ce41651b8473496564a3ff033de89
+    - rid: 8966947796977713185
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 4e9ce41651b8473496564a3ff033de89
+        position: {x: 380, y: 200}
+        speaker: {fileID: 11400000, guid: 85c1596fea51b2840b4741b2e54a9c8b, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1696423936
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: 

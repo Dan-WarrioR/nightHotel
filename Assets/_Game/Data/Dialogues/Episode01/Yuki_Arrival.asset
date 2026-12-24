@@ -1,0 +1,166 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86ba54a73991dc14192cd16f319964f8, type: 3}
+  m_Name: Yuki_Arrival
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Dialogues.Dialogue
+  nodes:
+  - rid: 8966947796977713194
+  - rid: 8966947796977713195
+  - rid: 8966947796977713196
+  - rid: 8966947796977713197
+  - rid: 8966947796977713198
+  - rid: 8966947796977713199
+  - rid: 8966947796977713200
+  - rid: 8966947796977713201
+  groups: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8966947796977713194
+      type: {class: DialogueStartNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 03be1a426609400395f35bf73d579de0
+        position: {x: 0, y: 200}
+        next: 4c5cb664e8d74207b7849a616d3084eb
+    - rid: 8966947796977713195
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 4c5cb664e8d74207b7849a616d3084eb
+        position: {x: 380, y: 200}
+        speaker: {fileID: 11400000, guid: be8fee15520f085449acffac6c5ab021, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1709006850
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: 3661bbe8195949e3a4f5bcdf6ed8b07f
+    - rid: 8966947796977713196
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 3661bbe8195949e3a4f5bcdf6ed8b07f
+        position: {x: 760, y: 200}
+        speaker: {fileID: 11400000, guid: 2dbe34af3b81f9a4aa1ff4d97b0451b0, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1709006851
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: 4785437006ea492395b2e6d78994cde8
+    - rid: 8966947796977713197
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 4785437006ea492395b2e6d78994cde8
+        position: {x: 1140, y: 200}
+        speaker: {fileID: 11400000, guid: be8fee15520f085449acffac6c5ab021, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1717395456
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: f28685af9d2844babefac2da72596e97
+    - rid: 8966947796977713198
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: f28685af9d2844babefac2da72596e97
+        position: {x: 1520, y: 200}
+        speaker: {fileID: 11400000, guid: 2dbe34af3b81f9a4aa1ff4d97b0451b0, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1717395457
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: 8308ef273b014e379761d83a13b08849
+    - rid: 8966947796977713199
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 8308ef273b014e379761d83a13b08849
+        position: {x: 1900, y: 200}
+        speaker: {fileID: 11400000, guid: be8fee15520f085449acffac6c5ab021, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1721589760
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: 2b32963f021b47c99baa8a96c8063e1c
+    - rid: 8966947796977713200
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 2b32963f021b47c99baa8a96c8063e1c
+        position: {x: 2280, y: 200}
+        speaker: {fileID: 11400000, guid: 2dbe34af3b81f9a4aa1ff4d97b0451b0, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1721589761
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: a9143c1cd8fb441badf5825d539b0ca6
+    - rid: 8966947796977713201
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: a9143c1cd8fb441badf5825d539b0ca6
+        position: {x: 2660, y: 200}
+        speaker: {fileID: 11400000, guid: be8fee15520f085449acffac6c5ab021, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1721589762
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: 

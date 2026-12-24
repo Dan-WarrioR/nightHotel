@@ -1,0 +1,300 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Dialogues Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Dialogues
+  m_TableCollectionNameGuidString: d18bedc7d7faf5d4ab7b8cbcbc57bb73
+  m_Entries:
+  - m_Id: 1524457472
+    m_Key: DevRoom_DialogueTest/79f4845c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1612537856
+    m_Key: DevRoom_DialogueTest/b3faf9e6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1620926464
+    m_Key: DevRoom_DialogueTest/ab641f39
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1620926465
+    m_Key: DevRoom_DialogueTest/366246b4/primary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1625120768
+    m_Key: DevRoom_DialogueTest/366246b4/option0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1633509376
+    m_Key: DevRoom_DialogueTest/366246b4/option1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1633509377
+    m_Key: DevRoom_DialogueTest/366246b4/option2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1637703680
+    m_Key: DevRoom_DialogueTest/366246b4/option3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1641897984
+    m_Key: DevRoom_DialogueTest/2e812003
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1641897985
+    m_Key: DevRoom_DialogueTest/db2d5abb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1646092288
+    m_Key: DevRoom_DialogueTest/20fbdce3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1650286592
+    m_Key: DevRoom_DialogueTest/2501b054
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1650286593
+    m_Key: DevRoom_DialogueTest/8e54eb43
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1654480896
+    m_Key: DevRoom_DialogueTest/2d26ffdb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658675200
+    m_Key: DevRoom_DialogueTest/a98863a5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1662869504
+    m_Key: Man_Arrival/2d3de43d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667063808
+    m_Key: Man_Arrival/e0446b61
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667063809
+    m_Key: Man_Arrival/694cad54
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667063810
+    m_Key: Man_Arrival/0e3741c3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667063811
+    m_Key: Man_Arrival/5ec8bc5a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1675452416
+    m_Key: Man_BeforePayment/fcaa5a2e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1675452417
+    m_Key: Man_Farewell/bc08eeda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1675452418
+    m_Key: Man_Impatience_1/1de9a423
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1675452419
+    m_Key: Man_Impatience_2/8fd31888
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1675452420
+    m_Key: Man_Impatience_3/fd60d94b
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1679646720
+    m_Key: WifiCall/51aa2595
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1679646721
+    m_Key: WifiCall/1793c453
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1679646722
+    m_Key: WifiCall/d87b405d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1679646723
+    m_Key: Woman_Arrival/2ecaf439
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1688035328
+    m_Key: Woman_Arrival/56104f34
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1688035329
+    m_Key: Woman_Arrival/f76a96c3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1688035330
+    m_Key: Woman_Arrival/716f6443
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1688035331
+    m_Key: Woman_Arrival/7155af56
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1688035332
+    m_Key: Woman_Arrival/ac9078b6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1692229632
+    m_Key: Woman_BeforePayment/fe80adf9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1696423936
+    m_Key: Woman_Farewell/4e9ce416
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1696423937
+    m_Key: Woman_Impatience_1/74777c8c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1704812544
+    m_Key: Woman_Impatience_2/5e306be5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709006848
+    m_Key: Woman_Impatience_3/f6bf0a96
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709006849
+    m_Key: WrongKey/3ad03bb0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709006850
+    m_Key: Yuki_Arrival/4c5cb664
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1709006851
+    m_Key: Yuki_Arrival/3661bbe8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1717395456
+    m_Key: Yuki_Arrival/47854370
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1717395457
+    m_Key: Yuki_Arrival/f28685af
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1721589760
+    m_Key: Yuki_Arrival/8308ef27
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1721589761
+    m_Key: Yuki_Arrival/2b32963f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1721589762
+    m_Key: Yuki_Arrival/a9143c1c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1721589763
+    m_Key: Yuki_Farewell/491a7cb7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1721589764
+    m_Key: Yuki_Farewell/7360bc97
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729978368
+    m_Key: Yuki_Impatience_1/3ab6b3cf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729978369
+    m_Key: Yuki_Impatience_2/5f06eaab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729978370
+    m_Key: Yuki_Impatience_3/0ab113b2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1734172672
+    m_Key: Yuki_Topics/bfddc611/primary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1734172673
+    m_Key: Yuki_Topics/bfddc611/option0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1734172674
+    m_Key: Yuki_Topics/bfddc611/option1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1738366976
+    m_Key: Yuki_Topics/0a6aa0ce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1738366977
+    m_Key: Yuki_Topics/92f9498a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1738366978
+    m_Key: Yuki_Topics/839878a4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1738366979
+    m_Key: Yuki_Topics/e7374bb8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1738366980
+    m_Key: Yuki_WrongFloor/9157f650
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423510065152
+    m_Key: DevRoom_DialogueTest/2b70b8cd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423526842368
+    m_Key: DevRoom_DialogueTest/84c34d87
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423535230976
+    m_Key: DevRoom_DialogueTest/03c3962c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423535230977
+    m_Key: DevRoom_DialogueTest/610cb4a0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423543619584
+    m_Key: DevRoom_DialogueTest/95f0f28e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423543619585
+    m_Key: DevRoom_DialogueTest/7677b860
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423552008192
+    m_Key: DevRoom_DialogueTest/374fd9bd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423556202496
+    m_Key: DevRoom_DialogueTest/174a2391
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 8966947797337636982
+  references:
+    version: 2
+    RefIds:
+    - rid: 8966947797337636982
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798148878253
