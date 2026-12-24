@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="DialogueHistoryView.uss" />
+    <ui:VisualElement name="history" class="history history--hidden" picking-mode="Ignore">
+        <ui:VisualElement name="entries" class="history__entries" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
