@@ -22,6 +22,8 @@
     "Unity.ResourceManager",
     "Unity.Behavior",
     "Unity.Animation.Rigging",
+    "Unity.TextMeshPro",
+    "Unity.Timeline",
     "UniGLTF",
     "UniGLTF.Utils",
     "UniHumanoid",

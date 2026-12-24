@@ -222,6 +222,26 @@ namespace NightHotel.Input
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""AdvanceDialogue"",
+                    ""type"": ""Button"",
+                    ""id"": ""5b7e2c91-3d4a-4f68-a1c2-9e8d7f6b5a43"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""DialogueHistory"",
+                    ""type"": ""Button"",
+                    ""id"": ""c3f9a1d7-8e2b-4c56-9b0a-1d4e7f2a6c85"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -618,6 +638,50 @@ namespace NightHotel.Input
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
                     ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e1c4a7d2-6b3f-4e58-9a0d-2f7c8b5e1a96"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""AdvanceDialogue"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a8d3f6b1-2c7e-4a95-b04f-7e1d9c3a6b28"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""AdvanceDialogue"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7a2e5c9f-1b4d-4e83-a6f0-9c3d8b1e5f27"",
+                    ""path"": ""<Keyboard>/h"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""DialogueHistory"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e6b1d8a3-5f2c-4a97-8d0e-3b7c9f4a2e16"",
+                    ""path"": ""<Gamepad>/select"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""DialogueHistory"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1228,6 +1292,8 @@ namespace NightHotel.Input
             m_Player_Next = m_Player.FindAction("Next", throwIfNotFound: true);
             m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
             m_Player_Pause = m_Player.FindAction("Pause", throwIfNotFound: true);
+            m_Player_AdvanceDialogue = m_Player.FindAction("AdvanceDialogue", throwIfNotFound: true);
+            m_Player_DialogueHistory = m_Player.FindAction("DialogueHistory", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
             m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1428,6 +1494,8 @@ namespace NightHotel.Input
         private readonly InputAction m_Player_Next;
         private readonly InputAction m_Player_Sprint;
         private readonly InputAction m_Player_Pause;
+        private readonly InputAction m_Player_AdvanceDialogue;
+        private readonly InputAction m_Player_DialogueHistory;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
         /// </summary>
@@ -1479,6 +1547,14 @@ namespace NightHotel.Input
             /// Provides access to the underlying input action "Player/Pause".
             /// </summary>
             public InputAction @Pause => m_Wrapper.m_Player_Pause;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/AdvanceDialogue".
+            /// </summary>
+            public InputAction @AdvanceDialogue => m_Wrapper.m_Player_AdvanceDialogue;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/DialogueHistory".
+            /// </summary>
+            public InputAction @DialogueHistory => m_Wrapper.m_Player_DialogueHistory;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -1535,6 +1611,12 @@ namespace NightHotel.Input
                 @Pause.started += instance.OnPause;
                 @Pause.performed += instance.OnPause;
                 @Pause.canceled += instance.OnPause;
+                @AdvanceDialogue.started += instance.OnAdvanceDialogue;
+                @AdvanceDialogue.performed += instance.OnAdvanceDialogue;
+                @AdvanceDialogue.canceled += instance.OnAdvanceDialogue;
+                @DialogueHistory.started += instance.OnDialogueHistory;
+                @DialogueHistory.performed += instance.OnDialogueHistory;
+                @DialogueHistory.canceled += instance.OnDialogueHistory;
             }
 
             /// <summary>
@@ -1576,6 +1658,12 @@ namespace NightHotel.Input
                 @Pause.started -= instance.OnPause;
                 @Pause.performed -= instance.OnPause;
                 @Pause.canceled -= instance.OnPause;
+                @AdvanceDialogue.started -= instance.OnAdvanceDialogue;
+                @AdvanceDialogue.performed -= instance.OnAdvanceDialogue;
+                @AdvanceDialogue.canceled -= instance.OnAdvanceDialogue;
+                @DialogueHistory.started -= instance.OnDialogueHistory;
+                @DialogueHistory.performed -= instance.OnDialogueHistory;
+                @DialogueHistory.canceled -= instance.OnDialogueHistory;
             }
 
             /// <summary>
@@ -1961,6 +2049,20 @@ namespace NightHotel.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnPause(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "AdvanceDialogue" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnAdvanceDialogue(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "DialogueHistory" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnDialogueHistory(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
