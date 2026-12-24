@@ -280,10 +280,10 @@ MonoBehaviour:
   traceRadius: 0.15
   traceLayers:
     serializedVersion: 2
-    m_Bits: 2049
+    m_Bits: 18433
   interactableLayers:
     serializedVersion: 2
-    m_Bits: 2048
+    m_Bits: 18432
 --- !u!114 &6799211005765534692
 MonoBehaviour:
   m_ObjectHideFlags: 0
