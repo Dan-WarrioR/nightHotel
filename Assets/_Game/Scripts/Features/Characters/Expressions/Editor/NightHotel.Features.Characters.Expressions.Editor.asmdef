@@ -2,7 +2,8 @@
   "name": "NightHotel.Features.Characters.Expressions.Editor",
   "rootNamespace": "NightHotel.Features.Characters.Expressions.Editor",
   "references": [
-    "NightHotel.Features"
+    "NightHotel.Features",
+    "NightHotel.GameData"
   ],
   "includePlatforms": [
     "Editor"

@@ -1,0 +1,22 @@
+{
+  "name": "NightHotel.Features.DialogueSystem.Editor",
+  "rootNamespace": "NightHotel.Features.DialogueSystem.Editor",
+  "references": [
+    "NightHotel.Features",
+    "NightHotel.GameData",
+    "HTags",
+    "Unity.Localization",
+    "Unity.Localization.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

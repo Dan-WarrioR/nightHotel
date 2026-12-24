@@ -1,13 +1,14 @@
 using System;
 using System.Collections.Generic;
 using PrimeTween;
+using NightHotel.GameData.Characters;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace NightHotel.Features.Characters.Expressions
 {
     [CreateAssetMenu(fileName = "EmotionPreset", menuName = "Night Hotel/Characters/Emotion Preset")]
-    public sealed class EmotionPreset : ScriptableObject
+    public sealed class EmotionPreset : Emotion
     {
         [Serializable]
         public sealed class ShapeWeight
