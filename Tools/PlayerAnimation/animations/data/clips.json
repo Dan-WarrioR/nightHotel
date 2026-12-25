@@ -1,0 +1,152 @@
+{
+ "Idle_ArmsCrossed": {
+  "frames": 372,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "Idle_Thinking": {
+  "frames": 372,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "Idle_HandsOnHips": {
+  "frames": 372,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "Idle_CrossedToHips": {
+  "frames": 78,
+  "fps": 60,
+  "loop": false,
+  "velocity": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "Idle_HipsToCrossed": {
+  "frames": 78,
+  "fps": 60,
+  "loop": false,
+  "velocity": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "Idle_Relaxed": {
+  "frames": 540,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "Idle_Steady": {
+  "frames": 480,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "Idle_NeckRub": {
+  "frames": 324,
+  "fps": 60,
+  "loop": false,
+  "velocity": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "Idle_VestAdjust": {
+  "frames": 234,
+  "fps": 60,
+  "loop": false,
+  "velocity": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "Walk_Forward": {
+  "frames": 70,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   -0.006,
+   -0.883,
+   -0.0
+  ]
+ },
+ "Walk_Backward": {
+  "frames": 66,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   -0.003,
+   0.726,
+   0.0
+  ]
+ },
+ "Walk_Right": {
+  "frames": 63,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   -0.583,
+   0.004,
+   0.0
+  ]
+ },
+ "Jog_Forward": {
+  "frames": 42,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   0.0,
+   -2.953,
+   -0.0
+  ]
+ },
+ "Run_Forward": {
+  "frames": 36,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   0.0,
+   -4.522,
+   -0.0
+  ]
+ },
+ "Walk_Left": {
+  "frames": 63,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   0.583,
+   0.004,
+   0.0
+  ]
+ }
+}
