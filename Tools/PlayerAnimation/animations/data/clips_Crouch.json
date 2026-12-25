@@ -1,0 +1,52 @@
+{
+ "Crouch_Idle": {
+  "frames": 420,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "Crouch_Walk_Forward": {
+  "frames": 64,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   0.0,
+   -1.0,
+   0.0
+  ]
+ },
+ "Crouch_Walk_Backward": {
+  "frames": 66,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   -0.0,
+   0.75,
+   0.0
+  ]
+ },
+ "Crouch_Walk_Right": {
+  "frames": 64,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   -1.0,
+   -0.0,
+   0.0
+  ]
+ },
+ "Crouch_Walk_Left": {
+  "frames": 64,
+  "fps": 60,
+  "loop": true,
+  "velocity": [
+   1.0,
+   -0.0,
+   0.0
+  ]
+ }
+}

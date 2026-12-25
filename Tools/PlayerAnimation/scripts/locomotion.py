@@ -190,7 +190,7 @@ class FootPlanter:
         velocity = -numpy.mean([sliding[side][contacts[side]].mean(axis=0) for side in states], axis=0) * numpy.array([1.0, 1.0, 0.0])
         targets = {}
         for side, (tracks, ankle) in states.items():
-            correction = self._correction(sliding[side], contacts[side], velocity)
+            correction = self.slip_correction(sliding[side], contacts[side], velocity)
             lifted = floor[side] - ground
             vertical = numpy.where(contacts[side], -lifted, numpy.maximum(0.0, -lifted))
             softened = smooth(vertical, FOOT_BLEND_SIGMA_FRAMES, periodic=True)
@@ -224,7 +224,7 @@ class FootPlanter:
             samples.append(step[low < low.min() + CONTACT_HEIGHT] * self.fps)
         return -numpy.median(numpy.concatenate(samples), axis=0)
 
-    def _correction(self, sliding, contact, velocity):
+    def slip_correction(self, sliding, contact, velocity):
         count = len(contact)
         assert contact.any() and not contact.all(), "A gait cycle needs both stance and swing"
         start = next(i for i in range(count) if contact[i] and not contact[i - 1])
