@@ -24,3 +24,4 @@ MonoBehaviour:
   - shapeName: Fcl_MTH_Surprised
     weight: 0.6
   materialOverrides: []
+  idleGestures: {fileID: 11400000, guid: b6094c348f04ef44592db1645fa750a0, type: 2}

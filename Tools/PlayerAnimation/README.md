@@ -14,7 +14,8 @@ blender -b animations/characters/Yuki.blend --python scripts/build_npc_clips.py 
 - `build_library.py` builds and checks every clip, then writes `animations/fbx/*.fbx`. It stops when a check fails.
 - `build_reference_idle.py` recomputes the crossed-arms contact. Delete `animations/data/arms_crossed_pose.json` first after changing the character.
 - `build_npc_clips.py` builds and checks the clips of one story character: idles, gestures and walk. Solved arm poses are cached in `animations/data/arms_<Name>_<group>.json`; delete the file after changing the character or a placement.
-- `prepare_character.py` applies the cuff, wrist, hand and shoulder corrections to an imported original VRM.
+- `prepare_character.py` applies the cuff, wrist, hand and shoulder corrections to an imported original VRM, and removes the arm skin hidden under the sleeves (`covered_skin.py`).
+- `export_character.py` writes `Assets/_Game/Content/Characters/Administrator/HotelAdministrator_final.vrm` from `Player_Character.blend` with the VRM Add-on for Blender, after removing covered skin if the blend still has it: `blender -b animations/Player_Character.blend --python scripts/export_character.py`.
 - `preview_export.py` and `preview_render.py` draw preview videos on the CPU (`numba`, `opencv-python-headless`, `imageio-ffmpeg`).
 
 In Unity every clip is Humanoid with the avatar copied from the `<Name>_Rig.fbx` of its character, and its root rotation and position are baked into the pose.

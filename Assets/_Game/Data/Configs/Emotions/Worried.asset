@@ -22,3 +22,4 @@ MonoBehaviour:
   - shapeName: Fcl_MTH_Small
     weight: 0.3
   materialOverrides: []
+  idleGestures: {fileID: 11400000, guid: b6094c348f04ef44592db1645fa750a0, type: 2}

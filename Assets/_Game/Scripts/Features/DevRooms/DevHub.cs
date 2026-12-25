@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using NightHotel.Core;
+using NightHotel.Features.Characters;
 using NightHotel.Features.SceneManagement;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -23,10 +24,12 @@ namespace NightHotel.Features.DevRooms
         }
 
         [SerializeField, Required, FoldoutGroup("References")] private CharacterController playerController;
+        [SerializeField, Required, FoldoutGroup("References")] private Character player;
         [SerializeField, Required, FoldoutGroup("References")] private Transform hubSpawn;
         [SerializeField] private List<Room> rooms = new();
 
         public IReadOnlyList<Room> Rooms => rooms;
+        public Character Player => player;
 
         private SceneLoader _sceneLoader;
         private DevHubLink _link;

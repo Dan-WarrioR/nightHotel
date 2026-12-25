@@ -9,6 +9,7 @@ sys.path.insert(0, SCRIPTS)
 
 from arm_proportions import apply_arm_proportions
 from character_geometry import load_rig
+from covered_skin import remove_covered_skin
 from cuff_binding import bind_cuffs_to_forearms
 from shoulder_proportions import apply_shoulder_proportions
 
@@ -21,6 +22,7 @@ def main():
     bind_cuffs_to_forearms(bpy.data.objects["Body"], load_rig(armature))
     apply_arm_proportions(armature)
     apply_shoulder_proportions(armature)
+    remove_covered_skin(bpy.data.objects["Body"], load_rig(armature))
     bpy.ops.wm.save_as_mainfile(filepath=OUTPUT)
     print("SAVED", OUTPUT)
 

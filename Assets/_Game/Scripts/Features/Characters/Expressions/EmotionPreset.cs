@@ -46,10 +46,12 @@ namespace NightHotel.Features.Characters.Expressions
         [SerializeField, BoxGroup("Blend")] private Ease ease = Ease.InOutQuad;
         [SerializeField] private List<ShapeWeight> shapes = new();
         [SerializeField] private List<MaterialOverride> materialOverrides = new();
+        [SerializeField, BoxGroup("Body")] private IdleGestureSet idleGestures;
 
         public float Duration => duration;
         public Ease Ease => ease;
         public IReadOnlyList<ShapeWeight> Shapes => shapes;
         public IReadOnlyList<MaterialOverride> MaterialOverrides => materialOverrides;
+        public IdleGestureSet IdleGestures => idleGestures;
     }
 }
