@@ -9,7 +9,6 @@ namespace NightHotel.Features.Characters
         [SerializeField, Required, FoldoutGroup("References")] private Animator animator;
         [SerializeField, BoxGroup("Limits"), Range(0f, 90f)] private float maxYaw = 65f;
         [SerializeField, BoxGroup("Limits"), Range(0f, 60f)] private float maxPitch = 35f;
-        [SerializeField, BoxGroup("Limits"), Range(90f, 180f)] private float loseSightAngle = 110f;
         [SerializeField, BoxGroup("Blend"), Range(0f, 1f)] private float neckShare = 0.35f;
         [SerializeField, BoxGroup("Blend")] private float blendSpeed = 3f;
         [SerializeField, BoxGroup("Blend")] private float turnSmoothTime = 0.3f;
@@ -95,11 +94,6 @@ namespace NightHotel.Features.Characters
             }
 
             float rawYaw = Mathf.Atan2(localDirection.x, localDirection.z) * Mathf.Rad2Deg;
-            if (Mathf.Abs(rawYaw) > loseSightAngle)
-            {
-                return (0f, 0f);
-            }
-
             float flatLength = new Vector2(localDirection.x, localDirection.z).magnitude;
             float pitch = -Mathf.Atan2(localDirection.y, flatLength) * Mathf.Rad2Deg;
             return (Mathf.Clamp(rawYaw, -maxYaw, maxYaw), Mathf.Clamp(pitch, -maxPitch, maxPitch));
