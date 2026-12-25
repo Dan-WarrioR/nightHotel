@@ -42,14 +42,16 @@ namespace NightHotel.Features.DialogueSystem
             public Transform Anchor => anchor;
         }
 
+        private const string LineAnchorName = "DialogueLineAnchor";
+        private const string ChoiceAnchorName = "DialogueChoiceAnchor";
+
         [SerializeField, Required, FoldoutGroup("References")] private DialogueWindow windowPrefab;
         [SerializeField, Required, FoldoutGroup("References")] private DialogueChoiceGroup choiceGroup;
         [SerializeField, Required, FoldoutGroup("References")] private DialogueLetterPhysics letterPhysics;
-        [SerializeField, Required, FoldoutGroup("References")] private Transform view;
-        [SerializeField, Required, FoldoutGroup("References")] private Transform defaultLineAnchor;
-        [SerializeField, Required, FoldoutGroup("References")] private Transform defaultChoiceAnchor;
         [SerializeField, BoxGroup("Anchors")] private List<Speaker> speakers = new();
         [SerializeField, BoxGroup("Anchors")] private List<NamedAnchor> anchors = new();
+        [SerializeField, BoxGroup("Anchors")] private Vector3 defaultLineOffset = new(0f, -0.32f, 1.5f);
+        [SerializeField, BoxGroup("Anchors")] private Vector3 defaultChoiceOffset = new(0f, 0.12f, 1.2f);
         [SerializeField, BoxGroup("Timing")] private float readSecondsPerCharacter = 0.045f;
         [SerializeField, BoxGroup("Timing")] private float minReadDuration = 1.4f;
         [SerializeField, BoxGroup("Timing")] private float pauseBetweenLines = 0.2f;
@@ -64,12 +66,18 @@ namespace NightHotel.Features.DialogueSystem
         private readonly List<DialogueWindow> _windows = new();
         private readonly HashSet<CharacterHeadLook> _lookingHeads = new();
         private InputService _inputService;
+        private Transform _view;
+        private Transform _defaultLineAnchor;
+        private Transform _defaultChoiceAnchor;
         private bool _isAdvanceRequested;
 
         [Inject]
-        public void Construct(InputService inputService)
+        public void Construct(InputService inputService, Camera viewCamera)
         {
             _inputService = inputService;
+            _view = viewCamera.transform;
+            _defaultLineAnchor = CreateViewAnchor(LineAnchorName, defaultLineOffset);
+            _defaultChoiceAnchor = CreateViewAnchor(ChoiceAnchorName, defaultChoiceOffset);
             _inputService.Actions.Player.AdvanceDialogue.performed += OnAdvanceDialogue;
         }
 
@@ -112,7 +120,7 @@ namespace NightHotel.Features.DialogueSystem
         public DialogueWindow ShowLine(DialogueCharacter speaker, string text, string anchorId, DialogueWindowPlacement placement)
         {
             var window = AcquireWindow();
-            window.Show(speaker, text ?? string.Empty, ResolveAnchor(speaker, anchorId, defaultLineAnchor), placement, view);
+            window.Show(speaker, text ?? string.Empty, ResolveAnchor(speaker, anchorId, _defaultLineAnchor), placement, _view);
             return window;
         }
 
@@ -133,8 +141,8 @@ namespace NightHotel.Features.DialogueSystem
                 optionalTexts.Add(await ResolveAsync(choice.Options[optionIndex].Text, cancellationToken));
             }
 
-            var anchor = ResolveAnchor(null, choice.Anchor, defaultChoiceAnchor);
-            int chosenIndex = await choiceGroup.ChooseAsync(primaryText, optionalTexts, anchor, choice.Placement, view, cancellationToken);
+            var anchor = ResolveAnchor(null, choice.Anchor, _defaultChoiceAnchor);
+            int chosenIndex = await choiceGroup.ChooseAsync(primaryText, optionalTexts, anchor, choice.Placement, _view, cancellationToken);
             bool isPrimary = chosenIndex == DialogueChoiceGroup.PrimaryChoice;
             OptionChosen?.Invoke(isPrimary ? primaryText : optionalTexts[chosenIndex]);
             return isPrimary ? DialogueChoiceGroup.PrimaryChoice : optionIndices[chosenIndex];
@@ -146,6 +154,9 @@ namespace NightHotel.Features.DialogueSystem
             {
                 _inputService.Actions.Player.AdvanceDialogue.performed -= OnAdvanceDialogue;
             }
+
+            DestroyViewAnchor(_defaultLineAnchor);
+            DestroyViewAnchor(_defaultChoiceAnchor);
         }
 
         private async UniTask PresentChunkAsync(DialogueWindow window, Speaker speaker, int visibleCharacterCount, CancellationToken cancellationToken)
@@ -187,7 +198,7 @@ namespace NightHotel.Features.DialogueSystem
                 return true;
             }
 
-            return (speaker.Anchor.position - view.position).sqrMagnitude <= hearingDistance * hearingDistance;
+            return (speaker.Anchor.position - _view.position).sqrMagnitude <= hearingDistance * hearingDistance;
         }
 
         private void PrepareSpeaker(Speaker speaker, Emotion emotion)
@@ -204,7 +215,7 @@ namespace NightHotel.Features.DialogueSystem
 
             if (speaker.HeadLook)
             {
-                speaker.HeadLook.LookAt(view);
+                speaker.HeadLook.LookAt(_view);
                 _lookingHeads.Add(speaker.HeadLook);
             }
         }
@@ -265,6 +276,22 @@ namespace NightHotel.Features.DialogueSystem
             createdWindow.gameObject.SetActive(false);
             _windows.Add(createdWindow);
             return createdWindow;
+        }
+
+        private Transform CreateViewAnchor(string anchorName, Vector3 localPosition)
+        {
+            var anchor = new GameObject(anchorName).transform;
+            anchor.SetParent(_view, false);
+            anchor.localPosition = localPosition;
+            return anchor;
+        }
+
+        private static void DestroyViewAnchor(Transform anchor)
+        {
+            if (anchor)
+            {
+                Destroy(anchor.gameObject);
+            }
         }
 
         private static async UniTask<string> ResolveAsync(LocalizedString localizedString, CancellationToken cancellationToken)

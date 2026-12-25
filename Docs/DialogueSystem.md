@@ -13,7 +13,7 @@ Code lives here:
 | `Scripts/Features/DialogueSystem/Commands/` | `...DialogueSystem.Commands` | console commands |
 | `Scripts/Features/DialogueSystem/Editor/` | `...DialogueSystem.Editor` | graph window, node view, localization, validator, clipboard |
 
-Data lives here: `Data/Dialogues/` (graphs, characters), `Data/Localization/` (string table), `Prefabs/UI/Dialogue/` (window, choice, letter prefabs), `Content/UI/Dialogue*` (sprite, text material, history UI). Test room: `DevRoom`, end of corridor, left door `DIALOGUES`.
+Data lives here: `Data/Dialogues/` (graphs, characters), `Data/Localization/` (string table), `Prefabs/UI/Dialogue/` (window, choice, letter prefabs), `Content/UI/Dialogue*` (sprite, text material, history UI). Test room: `DevHub` scene → **Dialogues** pad (or console `room dialogues`). Room scene: `Scenes/DevRooms/DevRoom_Dialogues`.
 
 ## Big picture
 
@@ -94,7 +94,7 @@ Each level scene has `Dialogue` object. It has `DialogueRunner`, `DialoguePresen
 
 Presenter lists:
 
-- **Speakers**: character asset → anchor Transform, `CharacterExpressions` (face), `CharacterHeadLook` (head). Anchor = where window go. NPC: empty object above head. Kai: empty object under Main Camera.
+- **Speakers**: character asset → anchor Transform, `CharacterExpressions` (face), `CharacterHeadLook` (head). Anchor = where window go. NPC: empty object above head. Kai (player): object under Main Camera, only when Dialogue object sits in same scene as camera (Lobby). No Kai entry → Kai lines use default anchor.
 - **Anchors**: name → Transform. Line node **Anchor** field = this name → window go there instead of speaker.
 
 Where window go:
@@ -113,7 +113,7 @@ Where window go:
 
 New NPC: add `CharacterHeadLook` + `CharacterExpressions` on model (Animator object), empty anchor child above head, add row to presenter **Speakers**. Add `DialogueCharacter` asset (name, color) in `Data/Dialogues/Characters`.
 
-Runner and presenter and history view must be in scene `GameplayLifetimeScope` → **Registered Components**. Else no injection → flags and keys break.
+Runner, presenter, history view must be in scope **Registered Components** (scene `GameplayLifetimeScope`, or room `RoomScope` in dev rooms). Main Camera must be registered too (in the gameplay scope): presenter get camera by injection, make default line and choice anchors in front of it (**Default Line Offset**, **Default Choice Offset**). Else no injection → flags, keys, windows break.
 
 ## What player see
 

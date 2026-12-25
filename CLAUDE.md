@@ -14,7 +14,8 @@ Assets/_Game/
   Content/   Characters, Environment, Nature, Props, UI, UnityAnimations, VFX, Audio, Materials, Shaders, Fonts
   Data/      Settings (URP assets, volume profiles, RainbowFoldersRuleset), Input, Localization, Configs (SO instances)
   Prefabs/   Characters, Environment, Props, UI, VFX, Cameras, Systems
-  Scenes/    Boot (build index 0), Core, MainMenu, DevRoom
+  Scenes/    Boot (build index 0), Core, MainMenu, DevHub
+    DevRooms/DevRoom_<Name>.unity   one small scene per test room, loaded by DevHub
     Levels/<LevelName>/   <LevelName>.unity + Timelines/, Lighting/ ...
   Scripts/   see assemblies below
   Tests/     EditMode/, PlayMode/
@@ -61,6 +62,13 @@ Empty folders are tracked only through their `.meta`; Unity 6.3 recreates a miss
 - PrimeTween comes from the npm scoped registry in `Packages/manifest.json`.
 - Git packages are pinned by tag; Rainbow Folders 2 has no tags (pinned only by `packages-lock.json`). Its icons are CC BY-NC.
 - Planned: FMOD.
+
+## Dev rooms
+
+- `DevHub` scene = player, camera, light and a hub room with one teleport pad per test room. `DevHub` component (`Features/DevRooms`) lists the rooms; it loads one room scene additively and unloads it on return.
+- Every room scene has a `RoomScope` (`DevRoomLifetimeScope`, child of the hub `GameplayLifetimeScope`) that auto-injects the room root, and one return pad (`DevTeleportPad` with an empty room name). Spawning on a pad disarms it until the player steps off.
+- A room scene can be played on its own: its `RoomScope` loads `DevHub` (its **Hub Scene** field) when the hub is missing, and the hub adopts the open room and puts the player on its return pad.
+- New room: new scene in `Scenes/DevRooms`, room root + `RoomScope` (Hub Scene = `DevHub`) + return pad, add it to Build Settings and to the `DevHub` room list, add a hub pad. Console: `rooms`, `room <name>`, `room hub`.
 
 ## Rendering
 

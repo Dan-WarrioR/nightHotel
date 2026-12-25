@@ -23,6 +23,16 @@ namespace NightHotel.Features.SceneManagement
             SceneManager.SetActiveScene(SceneManager.GetSceneByPath(scene.ScenePath));
         }
 
+        public async UniTask LoadAdditiveAsync(SceneReference scene, CancellationToken cancellationToken)
+        {
+            await SceneManager.LoadSceneAsync(scene.ScenePath, LoadSceneMode.Additive).ToUniTask(cancellationToken: cancellationToken);
+        }
+
+        public async UniTask UnloadAsync(SceneReference scene, CancellationToken cancellationToken)
+        {
+            await SceneManager.UnloadSceneAsync(scene.ScenePath).ToUniTask(cancellationToken: cancellationToken);
+        }
+
         public async UniTask UnloadAllExceptCoreAsync(CancellationToken cancellationToken)
         {
             var scenesToUnload = new List<Scene>();
