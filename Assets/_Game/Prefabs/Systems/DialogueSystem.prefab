@@ -1,0 +1,231 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2364529591187739237
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5276704649593923465}
+  - component: {fileID: 5528445835400047098}
+  - component: {fileID: 6832500182004105227}
+  - component: {fileID: 3420397954886124540}
+  m_Layer: 0
+  m_Name: DialogueSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5276704649593923465
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2364529591187739237}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2911055208459102618}
+  - {fileID: 6016427915979889804}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5528445835400047098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2364529591187739237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 998e5a9d7be216b44938a7f3bc84301b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Dialogues.DialogueLetterPhysics
+  letterPrefab: {fileID: 4196370098968887996, guid: 94321efdc791bf1499c69a1eddc1c64f, type: 3}
+  maxLetters: 300
+  lifetime: 4
+  shrinkDuration: 0.5
+  scatterSpeed: 0.25
+  liftSpeed: 0.3
+  spinSpeed: 3
+--- !u!114 &6832500182004105227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2364529591187739237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7182898a6ee10fe45822ad716b5a41ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Dialogues.DialoguePresenter
+  windowPrefab: {fileID: 8889338217530708166, guid: 7d172f6c9dfb37e4fbda07aeb5e62aca, type: 3}
+  choiceGroup: {fileID: 1982265994791439160}
+  letterPhysics: {fileID: 5528445835400047098}
+  speakers: []
+  anchors: []
+  defaultLineOffset: {x: 0, y: -0.32, z: 1.5}
+  defaultChoiceOffset: {x: 0, y: 0.12, z: 1.2}
+  readSecondsPerCharacter: 0.045
+  minReadDuration: 1.4
+  pauseBetweenLines: 0.2
+  hearingDistance: 8
+--- !u!114 &3420397954886124540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2364529591187739237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68cea16dcc9f4934b8c9f03392628f13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Dialogues.DialogueRunner
+  presenter: {fileID: 6832500182004105227}
+  eventBus: {fileID: 11400000, guid: b5ef4122041cee646b6e81bf6eed0449, type: 2}
+--- !u!1 &3611914903164416736
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2911055208459102618}
+  - component: {fileID: 6311865197159472405}
+  - component: {fileID: 1982265994791439160}
+  m_Layer: 14
+  m_Name: ChoiceGroup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &2911055208459102618
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3611914903164416736}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5276704649593923465}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6311865197159472405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3611914903164416736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb05f593ec5a5d04cb177eb92cabab86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Dialogues.DialogueWindowMotion
+  followSmoothTime: 0.18
+  turnSharpness: 12
+  spawnOffset: {x: 0, y: 0.2, z: 0}
+  recenterAngle: 30
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 2049
+  obstacleProbeRadius: 0.08
+--- !u!114 &1982265994791439160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3611914903164416736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d9ff887c025bf74eb7641f0d8e10245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Dialogues.DialogueChoiceGroup
+  motion: {fileID: 6311865197159472405}
+  choicePrefab: {fileID: 8180926565568759362, guid: d959f8ead49bab843ae74a9bddb2cb94, type: 3}
+  spacing: 0.015
+--- !u!1 &7138414247252814701
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6016427915979889804}
+  - component: {fileID: 5341448589615621403}
+  - component: {fileID: 936345405405471168}
+  m_Layer: 0
+  m_Name: DialogueHistory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6016427915979889804
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7138414247252814701}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5276704649593923465}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5341448589615621403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7138414247252814701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: fa660ea827c6c6241a7839125e9a3c50, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: e9bc8b28969162142886e93c0c41053c, type: 3}
+  m_SortingOrder: 10
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &936345405405471168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7138414247252814701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d48f485163067a4990b9ac7a4a56397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Dialogues.DialogueHistoryView
+  document: {fileID: 5341448589615621403}
