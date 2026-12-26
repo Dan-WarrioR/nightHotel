@@ -33,6 +33,7 @@ namespace NightHotel.Features.Doors
         private const float MaxFacingAngle = 90f;
         private const float HoldAngleMargin = 15f;
         private const float HoldArmExtensionMargin = 0.1f;
+        private const float HoldForwardReachMargin = 0.05f;
         private const float PushWeightThreshold = 0.8f;
         private const float GizmoLineThickness = 2f;
         private static readonly Color SlideGizmoColor = Color.cyan;
@@ -47,6 +48,8 @@ namespace NightHotel.Features.Doors
         [SerializeField, Range(0f, 90f)] private float reachMaxAngle = 60f;
         [SerializeField, Range(0.5f, 1f)] private float maxArmExtension = 1f;
         [SerializeField, Range(0.3f, 1f)] private float pushArmExtension = 0.7f;
+        [SerializeField, Range(0f, 0.8f)] private float minForwardReach = 0.35f;
+        [SerializeField, Range(0f, 3f)] private float crossBodyForwardSlope = 1f;
         [SerializeField] private float edgeMargin = 0.15f;
 
         private readonly List<Pusher> _pushers = new();
@@ -70,6 +73,7 @@ namespace NightHotel.Features.Doors
             Debug.Assert(_leafDirection != Vector3.zero, $"{name}: leaf center must be offset from the hinge axis.", this);
             Debug.Assert(_leafStart < _leafEnd, $"{name}: edge margin leaves no room on the leaf.", this);
             Debug.Assert(pushArmExtension < maxArmExtension, $"{name}: the hand must touch the door before it pushes it.", this);
+            Debug.Assert(minForwardReach < pushArmExtension, $"{name}: the hand must stay in front of the shoulder while it pushes.", this);
         }
 
         private void OnDisable()
@@ -149,7 +153,9 @@ namespace NightHotel.Features.Doors
             var sidePose = isFront ? frontPose : backPose;
             var target = GetSlidTarget(sidePose, frame.RootBone.position);
             bool isHolding = pusher.Handle != null && !pusher.IsBlendingOut && pusher.Handle.Pose == sidePose;
-            bool isReaching = IsFacing(characterTransform, isFront ? -leafNormal : leafNormal, isHolding) && IsWithinArmReach(frame, target.Position, isHolding);
+            bool isReaching = IsFacing(characterTransform, isFront ? -leafNormal : leafNormal, isHolding)
+                && IsWithinArmReach(frame, target.Position, isHolding)
+                && IsInFrontOfShoulder(frame, characterTransform, target.Position, isHolding);
             var wantedPose = isReaching && !swing.IsLocked && swing.OpensAwayFrom(characterTransform.position) ? sidePose : null;
 
             if (pusher.Handle == null)
@@ -202,6 +208,15 @@ namespace NightHotel.Features.Doors
         {
             float armExtension = maxArmExtension + (isHolding ? HoldArmExtensionMargin : 0f);
             return frame.CanReach(targetPosition, armExtension);
+        }
+
+        private bool IsInFrontOfShoulder(LimbFrame frame, Transform characterTransform, Vector3 targetPosition, bool isHolding)
+        {
+            float forwardReach = Vector3.Dot(targetPosition - frame.RootBone.position, characterTransform.forward);
+            float handSide = frontPose.Entries[HandEntryIndex].Limb is AvatarIKGoal.LeftHand or AvatarIKGoal.LeftFoot ? -1f : 1f;
+            float acrossBody = Mathf.Max(0f, -handSide * Vector3.Dot(targetPosition - characterTransform.position, characterTransform.right));
+            float minReach = minForwardReach - (isHolding ? HoldForwardReachMargin : 0f);
+            return forwardReach >= frame.Length * minReach + acrossBody * crossBodyForwardSlope;
         }
 
         private void PushWithHand(LimbFrame frame, Vector3 targetPosition)
