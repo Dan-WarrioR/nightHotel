@@ -67,6 +67,11 @@ namespace NightHotel.Features.Characters.IK
             return true;
         }
 
+        public bool IsDriving(AvatarIKGoal limb)
+        {
+            return _owners[(int)limb] != null;
+        }
+
         public LimbFrame GetFrame(AvatarIKGoal limb)
         {
             return _frames[(int)limb];

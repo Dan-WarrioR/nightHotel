@@ -195,6 +195,7 @@ GameObject:
   - component: {fileID: 8498785446696206396}
   - component: {fileID: 6799211005765534692}
   - component: {fileID: 447853676890590042}
+  - component: {fileID: 1752561923851201449}
   m_Layer: 8
   m_Name: PlayerCharacter
   m_TagString: Untagged
@@ -218,6 +219,7 @@ Transform:
   - {fileID: 5591870824340065043}
   - {fileID: 3215837536838679989}
   - {fileID: 3180366479653418693}
+  - {fileID: 2552262120820464445}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &2765764080450509765
@@ -312,6 +314,7 @@ MonoBehaviour:
   heldItem: {fileID: 3114151700181146774}
   actions: {fileID: 1023944588479266249}
   idleGestures: {fileID: 7034112646871720960}
+  flashlight: {fileID: 1752561923851201449}
 --- !u!114 &8498785446696206396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -367,6 +370,103 @@ MonoBehaviour:
   look: {fileID: 4675637527543259109}
   characterController: {fileID: 2765764080450509765}
   initialSeat: {fileID: 0}
+--- !u!114 &1752561923851201449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8356248487664870835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b99cc661730234d47ad10e3c0b7e77cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Characters.CharacterFlashlight
+  character: {fileID: 516208046721537725}
+  animator: {fileID: 2931813519967588292}
+  device: {fileID: 8512412195707443253}
+  requiredItem: {fileID: 11400000, guid: 982f675d079f95f41a667b406810195d, type: 2}
+  raiseDuration: 0.35
+  lowerDuration: 0.3
+  switchMoment: 0.35
+  aimDistance: 4
+  aimSharpness: 12
+  steadiness: 0.7
+  steadySharpness: 4
+  steadyFadeDuration: 0.2
+--- !u!1001 &5914974784682554103
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6825261872728658701}
+    m_Modifications:
+    - target: {fileID: 1258483344591032042, guid: df87896c1d6691241ab1417e7a55798a, type: 3}
+      propertyPath: m_Name
+      value: Smartphone
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177766002668677578, guid: df87896c1d6691241ab1417e7a55798a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177766002668677578, guid: df87896c1d6691241ab1417e7a55798a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177766002668677578, guid: df87896c1d6691241ab1417e7a55798a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177766002668677578, guid: df87896c1d6691241ab1417e7a55798a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177766002668677578, guid: df87896c1d6691241ab1417e7a55798a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177766002668677578, guid: df87896c1d6691241ab1417e7a55798a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177766002668677578, guid: df87896c1d6691241ab1417e7a55798a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177766002668677578, guid: df87896c1d6691241ab1417e7a55798a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177766002668677578, guid: df87896c1d6691241ab1417e7a55798a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8177766002668677578, guid: df87896c1d6691241ab1417e7a55798a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: df87896c1d6691241ab1417e7a55798a, type: 3}
+--- !u!4 &2552262120820464445 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8177766002668677578, guid: df87896c1d6691241ab1417e7a55798a, type: 3}
+  m_PrefabInstance: {fileID: 5914974784682554103}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8512412195707443253 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2608745203074149058, guid: df87896c1d6691241ab1417e7a55798a, type: 3}
+  m_PrefabInstance: {fileID: 5914974784682554103}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a833c032ba44354294d78437207766c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Items.Flashlight
 --- !u!1001 &7726005622049157573
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -375,6 +475,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6825261872728658701}
     m_Modifications:
+    - target: {fileID: -8590061239007496228, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -8590061239007496228, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_UpdateWhenOffscreen
       value: 1
@@ -419,6 +523,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -7225462451005424877, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -7153338816933668698, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -447,9 +555,17 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -5694092435888646316, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -5589644329302871964, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5482014301907235051, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -5435178511213083981, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_Layer
@@ -719,6 +835,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 2953604236389334553, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3006928552751935236, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -934,6 +1054,10 @@ PrefabInstance:
     - target: {fileID: 6781241486036570339, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7140606858727328969, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7145515671107294405, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_Layer

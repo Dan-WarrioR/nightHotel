@@ -10,14 +10,17 @@ namespace NightHotel.Features.Characters.IK
 {
     public static class HandAttachment
     {
+        public static void Attach(LimbFrame hand, Transform grabPoint, Transform heldObject)
+        {
+            GetHeldPose(hand, grabPoint, heldObject, out Vector3 heldPosition, out Quaternion heldRotation);
+            heldObject.SetParent(hand.EndBone, true);
+            heldObject.SetPositionAndRotation(heldPosition, heldRotation);
+        }
+
         public static async UniTask AttachAsync(LimbFrame hand, Transform grabPoint, Transform heldObject, IKBlendSettings settings, CancellationToken cancellationToken)
         {
-            Debug.Assert(hand != null && hand.HasFingers, "Only a hand limb can hold an object.");
+            GetHeldPose(hand, grabPoint, heldObject, out Vector3 heldPosition, out Quaternion heldRotation);
             var handBone = hand.EndBone;
-            Quaternion alignRotation = hand.AnchorRotation * Quaternion.Inverse(grabPoint.rotation);
-            Vector3 heldPosition = hand.AnchorPosition + alignRotation * (heldObject.position - grabPoint.position);
-            Quaternion heldRotation = alignRotation * heldObject.rotation;
-
             heldObject.SetParent(handBone, true);
             Vector3 startPosition = heldObject.localPosition;
             Quaternion startRotation = heldObject.localRotation;
@@ -38,6 +41,15 @@ namespace NightHotel.Features.Characters.IK
 
                 throw;
             }
+        }
+
+        private static void GetHeldPose(LimbFrame hand, Transform grabPoint, Transform heldObject, out Vector3 heldPosition, out Quaternion heldRotation)
+        {
+            Debug.Assert(hand != null && hand.HasFingers, "Only a hand limb can hold an object.");
+            Debug.Assert(grabPoint != null && heldObject != null, "Grab point or held object is missing.");
+            Quaternion alignRotation = hand.AnchorRotation * Quaternion.Inverse(grabPoint.rotation);
+            heldPosition = hand.AnchorPosition + alignRotation * (heldObject.position - grabPoint.position);
+            heldRotation = alignRotation * heldObject.rotation;
         }
     }
 }

@@ -19,6 +19,7 @@ namespace NightHotel.Features.Characters
         [SerializeField, Required, FoldoutGroup("References")] private CharacterHeldItem heldItem;
         [SerializeField, Required, FoldoutGroup("References")] private CharacterActions actions;
         [SerializeField, Required, FoldoutGroup("References")] private CharacterIdleGestures idleGestures;
+        [SerializeField, FoldoutGroup("References")] private CharacterFlashlight flashlight;
 
         public CharacterMovement Movement => movement;
         public CharacterSeating Seating => seating;
@@ -44,7 +45,14 @@ namespace NightHotel.Features.Characters
             heldItem ??= GetComponentInChildren<CharacterHeldItem>();
             actions ??= GetComponentInChildren<CharacterActions>();
             idleGestures ??= GetComponentInChildren<CharacterIdleGestures>();
+            flashlight ??= GetComponentInChildren<CharacterFlashlight>();
         }
 #endif
+
+        public bool TryGetFlashlight(out CharacterFlashlight characterFlashlight)
+        {
+            characterFlashlight = flashlight;
+            return flashlight;
+        }
     }
 }
