@@ -581,6 +581,10 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -5482014301907235051, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -5435178511213083981, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -1165,6 +1169,7 @@ MonoBehaviour:
   backwardSwitchHysteresis: 20
   bodyTurnSmoothTime: 0.15
   turnThreshold: 60
+  maxBodyLag: 90
   turnSettleAngle: 4
   turnDegreesPerSecond: 220
   turnStepSpeed: 0.6
