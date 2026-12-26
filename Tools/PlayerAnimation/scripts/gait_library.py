@@ -24,10 +24,12 @@ class GaitSpec:
     curls: dict
     arm_widening: tuple = (0.0, 0.0)
     arm_swing: locomotion.ArmSwing = None
+    stride_gain: float = None
+    bob_scale: float = 1.0
 
 
 NEUTRAL_GAITS = (
-    GaitSpec("Walk_Forward", "Neutral_FW", (327, 7445), FORWARD, 6, 1.18, locomotion.RELAXED_CURLS, (2.6, 3.0), locomotion.ArmSwing(1.6, -4.0, 17.0, 8.0)),
+    GaitSpec("Walk_Forward", "Neutral_FW", (327, 7445), FORWARD, 6, 1.55, locomotion.RELAXED_CURLS, (2.6, 3.0), locomotion.ArmSwing(1.6, -4.0, 17.0, 8.0), 1.6, 0.5),
     GaitSpec("Walk_Backward", "Neutral_BW", (380, 8235), BACKWARD, 6, 1.1, locomotion.RELAXED_CURLS, (2.4, 3.2), locomotion.ArmSwing(1.2, -4.0, 17.0, 5.0)),
     GaitSpec("Walk_Right", "Neutral_SW", (354, 5730), RIGHT, 6, 1.15, locomotion.RELAXED_CURLS, (0.4, 1.6), locomotion.ArmSwing(1.2, -4.0, 17.0, 4.0)),
 )
@@ -37,7 +39,10 @@ def neutral_gait(rig, planter, downloads, spec):
     path = os.path.join(downloads, "100style", "Neutral", f"{spec.take}.bvh")
     take = HeadingFreeTake(CaptureTake(path, STYLE100_ROLES, *spec.cut))
     cycles = sorted(take.cycles(spec.direction), key=lambda cycle: -cycle["speed"])[:spec.cycle_count]
-    return locomotion.build_gait(rig, planter, spec.name, cycles, spec.direction, spec.tempo, spec.curls, spec.arm_widening, spec.arm_swing)
+    return locomotion.build_gait(
+        rig, planter, spec.name, cycles, spec.direction, spec.tempo, spec.curls, spec.arm_widening, spec.arm_swing,
+        stride_gain=spec.stride_gain, bob_scale=spec.bob_scale,
+    )
 
 
 @dataclasses.dataclass(frozen=True)

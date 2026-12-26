@@ -261,8 +261,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Characters.CharacterMovement
   characterController: {fileID: 2765764080450509765}
-  walkSpeed: 1.45
-  sprintSpeed: 3.3
+  walkSpeed: 2
+  sprintSpeed: 4
   backwardSpeedMultiplier: 0.75
   acceleration: 8
   gravity: -20
@@ -1170,7 +1170,7 @@ MonoBehaviour:
   turnStepSpeed: 0.6
   followSmoothTime: 0.12
   upperBodyFollow: 0.6
-  exertingSpeed: 2
+  exertingSpeed: 3
   exertionRiseTime: 5
   exertionRecoveryTime: 8
   lookWeight: 1

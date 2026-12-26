@@ -34,7 +34,7 @@ namespace NightHotel.Features.Characters
         [SerializeField, BoxGroup("Turn In Place")] private float turnStepSpeed = 0.6f;
         [SerializeField, BoxGroup("Turn In Place")] private float followSmoothTime = 0.12f;
         [SerializeField, BoxGroup("Turn In Place"), Range(0f, 1f)] private float upperBodyFollow = 0.6f;
-        [SerializeField, BoxGroup("Breathing")] private float exertingSpeed = 2f;
+        [SerializeField, BoxGroup("Breathing")] private float exertingSpeed = 3f;
         [SerializeField, BoxGroup("Breathing")] private float exertionRiseTime = 5f;
         [SerializeField, BoxGroup("Breathing")] private float exertionRecoveryTime = 8f;
         [SerializeField, BoxGroup("Look At"), Range(0f, 1f)] private float lookWeight = 1f;

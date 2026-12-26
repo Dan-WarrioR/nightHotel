@@ -283,7 +283,14 @@ def align_travel(pose, hips, velocity, direction):
     hips[:] = hips @ turn.T
 
 
-def build_gait(rig, planter, name, cycles, direction, tempo, curls, arm_widening, arm_swing=None, gaze_pitch=GAZE_PITCH_DEGREES, stride_gain=None, torso_raise=0.0, heel_lift=1.0):
+def damp_bob(hips, scale):
+    """Scales the vertical travel of the pelvis around its average height."""
+    assert 0.0 <= scale <= 1.0, "Bob scale must be between 0 and 1"
+    average = hips[:, 2].mean()
+    hips[:, 2] = average + (hips[:, 2] - average) * scale
+
+
+def build_gait(rig, planter, name, cycles, direction, tempo, curls, arm_widening, arm_swing=None, gaze_pitch=GAZE_PITCH_DEGREES, stride_gain=None, torso_raise=0.0, heel_lift=1.0, bob_scale=1.0):
     duration = numpy.mean([cycle["duration"] for cycle in cycles]) / tempo
     sample_count = int(round(duration * planter.fps))
     if stride_gain:
@@ -297,6 +304,7 @@ def build_gait(rig, planter, name, cycles, direction, tempo, curls, arm_widening
     scale = rig.leg_length / cycles[0]["take"].leg_length
     hips = root * scale
     hips[:, 2] += rig.heads["C_Hips"][2] - hips[:, 2].mean()
+    damp_bob(hips, bob_scale)
     level_gaze(pose, gaze_pitch)
     if arm_swing:
         shape_arm_swing(pose, arm_swing)

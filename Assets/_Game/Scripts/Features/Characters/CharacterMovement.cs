@@ -11,8 +11,8 @@ namespace NightHotel.Features.Characters
         private const float MinHeightGap = 0.1f;
 
         [SerializeField, Required, FoldoutGroup("References")] private CharacterController characterController;
-        [SerializeField, BoxGroup("Movement")] private float walkSpeed = 1.45f;
-        [SerializeField, BoxGroup("Movement")] private float sprintSpeed = 3.3f;
+        [SerializeField, BoxGroup("Movement")] private float walkSpeed = 2f;
+        [SerializeField, BoxGroup("Movement")] private float sprintSpeed = 4f;
         [SerializeField, BoxGroup("Movement"), Range(0.1f, 1f)] private float backwardSpeedMultiplier = 0.75f;
         [SerializeField, BoxGroup("Movement")] private float acceleration = 8f;
         [SerializeField, BoxGroup("Movement")] private float gravity = -20f;

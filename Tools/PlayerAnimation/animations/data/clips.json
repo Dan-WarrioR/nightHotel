@@ -90,12 +90,12 @@
   ]
  },
  "Walk_Forward": {
-  "frames": 70,
+  "frames": 54,
   "fps": 60,
   "loop": true,
   "velocity": [
-   -0.006,
-   -0.883,
+   0.0,
+   -2.043,
    -0.0
   ]
  },
