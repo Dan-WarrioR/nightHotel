@@ -26,12 +26,12 @@ Empty folders are tracked only through their `.meta`; Unity 6.3 recreates a miss
 ## Dependency injection (VContainer)
 
 - All services are registered in VContainer `LifetimeScope`s; no static singletons, no `FindObjectOfType`, no service locator calls in gameplay code.
-- Scope hierarchy: `CoreLifetimeScope` (prefab in `Prefabs/Systems`, placed in the persistent `Core` scene) is the root for global services and the `StateMachine`; VContainerSettings has no root scope. Every other scene's scope derives from `SceneLifetimeScope<TEntryState>`: it sets `CoreLifetimeScope` as parent, loads `Core` additively if missing, and enters `TEntryState` once built. Scene loading goes through `SceneLoader` (Core scope).
+- Scope hierarchy: `CoreLifetimeScope` (prefab in `Prefabs/Systems`, placed in the persistent `Core` scene) is the root for global services and the `StateMachine`; VContainerSettings has no root scope. Every other scene's scope derives from `SceneLifetimeScope<TEntryState>`: it sets `CoreLifetimeScope` as parent, loads `Core` additively if missing, and enters `TEntryState` once built. Scene loading goes through `SceneLoader` (Core scope). Exception: scopes that bootstrap a missing scene in `Awake` (`SceneLifetimeScope` loading `Core`, `DevRoomLifetimeScope` loading `DevHub`) call `SceneManager` directly, because the container is not built yet.
 - Game states (`Features/GameStates`) are registered in the scope of the scene they belong to (Boot, MainMenu, Gameplay; `SceneLoadingState` in Core). Child states derive from `State<TParent>` and get the parent through the constructor. `ChangeState` switches the exclusive chain; a parent adds parallel children with `AddSubState`/`RemoveSubState`. Levels are scenes, not states.
-- Each assembly exposes its registrations through installers (`IInstaller`) so a scope composes them instead of registering types one by one.
+- Scopes register types directly. Add an installer (`IInstaller`) for a feature only when it has several registrations that always go together, or when the same set is registered in more than one scope.
 - Plain C# classes use constructor injection. MonoBehaviours use `[Inject]` methods (never constructors) and are registered via `RegisterComponent*` or spawned with `IObjectResolver.Instantiate` so they get injected.
 - Prefer VContainer entry points (`IStartable`, `ITickable`, `IAsyncStartable`, `IDisposable`) over MonoBehaviour `Update` for non-visual systems.
-- Depend on interfaces declared in `Core`; register implementations with `.As<IInterface>()`. Default lifetime is `Singleton` within its scope; use `Transient` only for stateless or per-use objects.
+- Depend on concrete service classes. Add an interface only when there are several implementations, or when a lower assembly (e.g. `Core`) must call something implemented higher up; then declare it in the lower assembly and register with `.As<IInterface>()`. Default lifetime is `Singleton` within its scope; use `Transient` only for stateless or per-use objects.
 - VContainer overwrites any newly created `*LifetimeScope.cs` with its own template (its `DisableScriptModifier` setting is only read in Play Mode). After creating such a file, write its content again once the `.meta` exists, and force-reimport it.
 - Async startup work uses UniTask (`IAsyncStartable.StartAsync(CancellationToken)`) and honors the cancellation token.
 
@@ -41,7 +41,7 @@ Empty folders are tracked only through their `.meta`; Unity 6.3 recreates a miss
 |---|---|---|
 | `NightHotel.Core.HSM` | `Scripts/Core/HSM` | UniTask only, nothing game-specific |
 | `NightHotel.Core.HSM.Editor` | `Scripts/Core/HSM/Editor` | Editor-only, HSM |
-| `NightHotel.Core` | `Scripts/Core` | HSM, VContainer, UniTask |
+| `NightHotel.Core` | `Scripts/Core` (shared low-level types such as `SceneReference`) | HSM, VContainer, UniTask |
 | `NightHotel.GameData` | `Scripts/GameData` (ScriptableObject definitions) | Core, Localization, Addressables |
 | `NightHotel.Features` | `Scripts/Features/<Feature>/` (AI, Saves, Dialogues...) | Core, HSM, GameData, gameplay packages |
 | `NightHotel.Features.<Feature>.Editor` | `Scripts/Features/<Feature>/Editor` (one small asmdef per feature that needs editor code) | Editor-only, Features, Odin |
