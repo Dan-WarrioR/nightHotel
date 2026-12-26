@@ -1,5 +1,40 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7679878385660317955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3109ec0d5ef96464e9e89bb9d21b2e02, type: 3}
+  m_Name: CreepingDarkness
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Rendering.Darkness.DarknessRendererFeature
+  m_Active: 1
+  shader: {fileID: 4800000, guid: 7b56ed9b0f4c59d4ead6dfd2b73cbeae, type: 3}
+  passEvent: 550
+  darknessColor: {r: 0.004, g: 0.003, b: 0.006, a: 1}
+  edgeWidth: 0.6
+  noiseScale: 1.4
+  tendrilReach: 1.2
+  creepSpeed: 0.15
+--- !u!114 &-6337021878631402382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0df89ebdd16b08946981a4c78ea49073, type: 3}
+  m_Name: ScreenEffects
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Rendering.ScreenEffects.ScreenEffectsRendererFeature
+  m_Active: 1
+  shader: {fileID: 4800000, guid: 65f48a196e265ed438c48dfbce250067, type: 3}
+  passEvent: 600
 --- !u!114 &-2788260935030659965
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44,7 +79,9 @@ MonoBehaviour:
   - {fileID: 7833122117494664109}
   - {fileID: -2788260935030659965}
   - {fileID: 6875280551252637489}
-  m_RendererFeatureMap: ad6b866f10d7b46c832466d2731b4ed931b7900c3ce7695f
+  - {fileID: -6337021878631402382}
+  - {fileID: -7679878385660317955}
+  m_RendererFeatureMap: ad6b866f10d7b46c832466d2731b4ed931b7900c3ce7695f72f44b262d600ea8fd2e84484c976b95
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}

@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6194032322608182840
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1cd9ed6795a64647acce8a709be5ded, type: 3}
+  m_Name: StaticNoise
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Rendering.ScreenEffects.StaticNoise
+  active: 1
+  Intensity:
+    m_OverrideState: 1
+    m_Value: 0.55
+  PixelSize:
+    m_OverrideState: 1
+    m_Value: 2
+  Flicker:
+    m_OverrideState: 1
+    m_Value: 0.3
+--- !u!114 &-5708080574595296923
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a550644439025834a9177cce6a5b835a, type: 3}
+  m_Name: DigitalGlitch
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Rendering.ScreenEffects.DigitalGlitch
+  active: 1
+  Intensity:
+    m_OverrideState: 1
+    m_Value: 1
+  BlockDensity:
+    m_OverrideState: 1
+    m_Value: 16
+  Rate:
+    m_OverrideState: 1
+    m_Value: 30
+  ColorSplit:
+    m_OverrideState: 1
+    m_Value: 0.012
+--- !u!114 &-3523329867527065919
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aca2c57408e4d8438a2896c4a27d759, type: 3}
+  m_Name: TunnelVision
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Rendering.ScreenEffects.TunnelVision
+  active: 1
+  Intensity:
+    m_OverrideState: 1
+    m_Value: 0.6
+  Radius:
+    m_OverrideState: 1
+    m_Value: 0.35
+  HeartRate:
+    m_OverrideState: 1
+    m_Value: 1.3
+  Desaturation:
+    m_OverrideState: 1
+    m_Value: 0.7
+  EdgeColor:
+    m_OverrideState: 1
+    m_Value: {r: 0.35, g: 0.02, b: 0.03, a: 1}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7fd9488000d3734a9e00ee676215985, type: 3}
+  m_Name: Scare
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.VolumeProfile
+  components:
+  - {fileID: -5708080574595296923}
+  - {fileID: -6194032322608182840}
+  - {fileID: -3523329867527065919}

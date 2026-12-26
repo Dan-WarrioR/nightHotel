@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: CrtScreen_Monitor
+  m_Shader: {fileID: 4800000, guid: 3db8ae8be0e77f24f8c7b96bd8757642, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: f2c49a7d3e4694c4fbc2d2e2632b4682, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ChromaticOffset: 0.0015
+    - _Curvature: 0.12
+    - _Flicker: 0.04
+    - _Interference: 0
+    - _NoiseStrength: 0.05
+    - _PowerOn: 1
+    - _ScanlineDensity: 360
+    - _ScanlineStrength: 0.35
+    - _VignetteStrength: 0.8
+    m_Colors:
+    - _OffColor: {r: 0.015, g: 0.018, b: 0.02, a: 1}
+    - _ScreenTint: {r: 1.4, g: 1.4, b: 1.4, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
