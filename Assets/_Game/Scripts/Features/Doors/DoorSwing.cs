@@ -7,6 +7,13 @@ namespace NightHotel.Features.Doors
     [RequireComponent(typeof(BoxCollider))]
     public sealed class DoorSwing : MonoBehaviour
     {
+        public enum OpenDirection
+        {
+            Both,
+            LeafForward,
+            LeafBackward,
+        }
+
         private readonly struct PushSource
         {
             public PushSource(Vector3 point, float clearance, bool canBlockOpening)
@@ -26,6 +33,7 @@ namespace NightHotel.Features.Doors
         private const float MaxBlockedHalfAngle = 90f;
         private const float GizmoLineThickness = 2f;
         private const float GizmoLabelHeight = 0.1f;
+        private const float SideProbeAngle = 1f;
         private static readonly Color SwingRangeGizmoColor = new(1f, 1f, 1f, 0.08f);
         private static readonly Color ClosedGizmoColor = Color.white;
         private static readonly Color LimitGizmoColor = Color.red;
@@ -35,12 +43,14 @@ namespace NightHotel.Features.Doors
         [SerializeField, Required, FoldoutGroup("References")] private BoxCollider presenceTrigger;
         [SerializeField, Required, FoldoutGroup("References")] private Transform hinge;
         [SerializeField, Required, FoldoutGroup("References")] private BoxCollider leafCollider;
+        [SerializeField] private OpenDirection openDirection = OpenDirection.Both;
         [SerializeField, Range(10f, 180f)] private float maxOpenAngle = 100f;
         [SerializeField] private float pushDistance = 0.05f;
         [SerializeField] private float maxAngularSpeed = 300f;
         [SerializeField] private float closeTime = 0.6f;
 
         public bool IsLocked { get; set; }
+        public bool IsClosed => _angle <= 0f;
 
         private readonly List<CharacterController> _pushers = new();
         private readonly List<PushSource> _pushSources = new();
@@ -63,6 +73,11 @@ namespace NightHotel.Features.Doors
         {
             Debug.Assert(clearance > 0f, $"{name}: push clearance must be positive.", this);
             _pushSources.Add(new PushSource(point, clearance + _leafHalfThickness, false));
+        }
+
+        public bool OpensAwayFrom(Vector3 point)
+        {
+            return IsSideAllowed(GetPushSide(point), _leafYaw);
         }
 
         private void Awake()
@@ -159,6 +174,11 @@ namespace NightHotel.Features.Doors
             foreach (var source in _pushSources)
             {
                 float side = GetYaw(source.Point, closedRotation, out _) > 0f ? -1f : 1f;
+                if (!IsSideAllowed(side, _leafYaw))
+                {
+                    continue;
+                }
+
                 float lowerBound = 0f;
                 float upperBound = maxOpenAngle;
                 ApplyClearance(source, closedRotation, side, ref lowerBound, ref upperBound);
@@ -224,6 +244,25 @@ namespace NightHotel.Features.Doors
             return parentRotation * _closedLocalRotation;
         }
 
+        private float GetPushSide(Vector3 point)
+        {
+            return GetYaw(point, GetClosedWorldRotation(), out _) > 0f ? -1f : 1f;
+        }
+
+        private bool IsSideAllowed(float side, float leafYaw)
+        {
+            if (openDirection == OpenDirection.Both)
+            {
+                return true;
+            }
+
+            Vector3 closedDirection = Quaternion.AngleAxis(leafYaw, Vector3.up) * Vector3.forward;
+            Vector3 openingMotion = Quaternion.AngleAxis(side * SideProbeAngle, Vector3.up) * closedDirection - closedDirection;
+            Vector3 leafForward = Quaternion.Inverse(hinge.rotation) * leafCollider.transform.forward;
+            bool opensTowardLeafForward = Vector3.Dot(openingMotion, leafForward) > 0f;
+            return opensTowardLeafForward == (openDirection == OpenDirection.LeafForward);
+        }
+
         private void MeasureLeaf(out float leafYaw, out float leafLength, out float leafHalfThickness)
         {
             var leafTransform = leafCollider.transform;
@@ -248,11 +287,13 @@ namespace NightHotel.Features.Doors
             Vector3 up = closedRotation * Vector3.up;
             Vector3 closedDirection = closedRotation * Quaternion.AngleAxis(leafYaw, Vector3.up) * Vector3.forward;
 
+            float minAngle = IsSideAllowed(-1f, leafYaw) ? -maxOpenAngle : 0f;
+            float maxAngle = IsSideAllowed(1f, leafYaw) ? maxOpenAngle : 0f;
             UnityEditor.Handles.color = SwingRangeGizmoColor;
-            UnityEditor.Handles.DrawSolidArc(origin, up, Quaternion.AngleAxis(-maxOpenAngle, up) * closedDirection, maxOpenAngle * 2f, leafLength);
+            UnityEditor.Handles.DrawSolidArc(origin, up, Quaternion.AngleAxis(minAngle, up) * closedDirection, maxAngle - minAngle, leafLength);
             DrawLeafGizmo(origin, up, closedDirection, 0f, leafLength, ClosedGizmoColor);
-            DrawLeafGizmo(origin, up, closedDirection, maxOpenAngle, leafLength, LimitGizmoColor);
-            DrawLeafGizmo(origin, up, closedDirection, -maxOpenAngle, leafLength, LimitGizmoColor);
+            DrawLeafGizmo(origin, up, closedDirection, maxAngle, leafLength, LimitGizmoColor);
+            DrawLeafGizmo(origin, up, closedDirection, minAngle, leafLength, LimitGizmoColor);
             if (!Application.isPlaying)
             {
                 return;

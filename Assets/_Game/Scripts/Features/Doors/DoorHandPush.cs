@@ -150,7 +150,7 @@ namespace NightHotel.Features.Doors
             var target = GetSlidTarget(sidePose, frame.RootBone.position);
             bool isHolding = pusher.Handle != null && !pusher.IsBlendingOut && pusher.Handle.Pose == sidePose;
             bool isReaching = IsFacing(characterTransform, isFront ? -leafNormal : leafNormal, isHolding) && IsWithinArmReach(frame, target.Position, isHolding);
-            var wantedPose = isReaching ? sidePose : null;
+            var wantedPose = isReaching && !swing.IsLocked && swing.OpensAwayFrom(characterTransform.position) ? sidePose : null;
 
             if (pusher.Handle == null)
             {
@@ -201,13 +201,13 @@ namespace NightHotel.Features.Doors
         private bool IsWithinArmReach(LimbFrame frame, Vector3 targetPosition, bool isHolding)
         {
             float armExtension = maxArmExtension + (isHolding ? HoldArmExtensionMargin : 0f);
-            return Vector3.Distance(frame.RootBone.position, targetPosition) <= GetArmLength(frame) * armExtension;
+            return frame.CanReach(targetPosition, armExtension);
         }
 
         private void PushWithHand(LimbFrame frame, Vector3 targetPosition)
         {
             Vector3 shoulder = frame.RootBone.position;
-            float pushReach = GetArmLength(frame) * pushArmExtension;
+            float pushReach = frame.Length * pushArmExtension;
             float heightOffset = Vector3.Dot(shoulder - targetPosition, hinge.up);
             float planarReach = Mathf.Sqrt(Mathf.Max(0f, pushReach * pushReach - heightOffset * heightOffset));
             if (planarReach > 0f)
@@ -216,20 +216,19 @@ namespace NightHotel.Features.Doors
             }
         }
 
-        private static float GetArmLength(LimbFrame frame)
-        {
-            Vector3 elbow = frame.MiddleBone.position;
-            return Vector3.Distance(frame.RootBone.position, elbow) + Vector3.Distance(elbow, frame.EndBone.position);
-        }
-
         private void MeasureLeaf(out Vector3 leafDirection, out float leafStart, out float leafEnd)
         {
             var leafTransform = leafCollider.transform;
             Vector3 leafCenter = hinge.InverseTransformPoint(leafTransform.TransformPoint(leafCollider.center));
-            var planarLeafCenter = new Vector3(leafCenter.x, 0f, leafCenter.z);
-            leafDirection = planarLeafCenter.normalized;
+            leafDirection = Vector3.ProjectOnPlane(hinge.InverseTransformDirection(leafTransform.right), Vector3.up).normalized;
+            float leafCenterAlong = Vector3.Dot(leafCenter, leafDirection);
+            if (leafCenterAlong < 0f)
+            {
+                leafDirection = -leafDirection;
+                leafCenterAlong = -leafCenterAlong;
+            }
+
             float leafHalfWidth = leafCollider.size.x * leafTransform.lossyScale.x * 0.5f;
-            float leafCenterAlong = planarLeafCenter.magnitude;
             leafStart = leafCenterAlong - leafHalfWidth + edgeMargin;
             leafEnd = leafCenterAlong + leafHalfWidth - edgeMargin;
         }
@@ -259,7 +258,7 @@ namespace NightHotel.Features.Doors
                 }
 
                 Vector3 shoulder = frame.RootBone.position;
-                float armLength = GetArmLength(frame);
+                float armLength = frame.Length;
                 UnityEditor.Handles.color = ReachGizmoColor;
                 UnityEditor.Handles.DrawWireDisc(shoulder, hinge.up, armLength * maxArmExtension, GizmoLineThickness);
                 UnityEditor.Handles.color = PushGizmoColor;

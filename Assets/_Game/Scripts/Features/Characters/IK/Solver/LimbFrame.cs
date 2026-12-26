@@ -24,6 +24,8 @@ namespace NightHotel.Features.Characters.IK.Solver
         public Vector3 Up => EndBone.rotation * _localUp;
         public Vector3 AnchorPosition => EndBone.TransformPoint(_localAnchor);
         public Quaternion AnchorRotation => Quaternion.LookRotation(Forward, Up);
+        public float Length => Vector3.Distance(RootBone.position, MiddleBone.position) + Vector3.Distance(MiddleBone.position, EndBone.position);
+        public float Reach => Length + Vector3.Distance(EndBone.position, AnchorPosition);
 
         private readonly Vector3 _localForward;
         private readonly Vector3 _localUp;
@@ -67,6 +69,11 @@ namespace NightHotel.Features.Characters.IK.Solver
             return goal is AvatarIKGoal.LeftHand or AvatarIKGoal.RightHand
                 ? TryCreateHand(characterRoot, getBone, isLeft, out frame)
                 : TryCreateFoot(characterRoot, getBone, isLeft, out frame);
+        }
+
+        public bool CanReach(Vector3 point, float extension)
+        {
+            return Vector3.Distance(RootBone.position, point) <= Reach * extension;
         }
 
         public Transform GetFingerJoint(int fingerIndex, int jointIndex)

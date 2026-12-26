@@ -181,9 +181,9 @@ namespace NightHotel.Features.Characters
             eventBus.Raise(GameTag.Interaction_Focus_Ended);
         }
 
-        private static bool CanInteractWith(IInteractable interactable)
+        private bool CanInteractWith(IInteractable interactable)
         {
-            return IsAlive(interactable) && interactable.CanInteract;
+            return IsAlive(interactable) && interactable.CanInteractWith(character);
         }
 
         private static bool IsAlive(object target)

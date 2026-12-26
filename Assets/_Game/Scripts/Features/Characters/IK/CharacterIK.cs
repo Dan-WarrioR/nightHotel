@@ -11,8 +11,13 @@ namespace NightHotel.Features.Characters.IK
     public sealed class CharacterIK : MonoBehaviour
     {
         private const int LimbCount = 4;
+        private const int LeanSearchSteps = 10;
+        private const float MinLeanAxisSqrMagnitude = 0.000001f;
+        private const float MinFacingSqrDistance = 0.0001f;
+        private static readonly AvatarIKGoal[] LeanLimbs = { AvatarIKGoal.LeftHand, AvatarIKGoal.RightHand };
 
         [SerializeField, Required, FoldoutGroup("References")] private Animator animator;
+        [SerializeField, BoxGroup("Lean"), Range(0.5f, 1f)] private float leanStartExtension = 0.95f;
         [SerializeField, BoxGroup("Default Hints")] private Vector3 leftHandHint = new(-0.15f, -0.25f, 0f);
         [SerializeField, BoxGroup("Default Hints")] private Vector3 rightHandHint = new(0.15f, -0.25f, 0f);
         [SerializeField, BoxGroup("Default Hints")] private Vector3 leftFootHint = new(0f, 0f, 0.3f);
@@ -23,6 +28,8 @@ namespace NightHotel.Features.Characters.IK
         private readonly LimbFrame[] _frames = new LimbFrame[LimbCount];
         private readonly IKPoseHandle[] _owners = new IKPoseHandle[LimbCount];
         private readonly int[] _entryIndices = new int[LimbCount];
+        private Transform _leanPivot;
+        private Quaternion _appliedLean = Quaternion.identity;
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -77,6 +84,35 @@ namespace NightHotel.Features.Characters.IK
             return _frames[(int)limb];
         }
 
+        public bool CanReach(AvatarIKGoal limb, Vector3 point, float extension, float maxLeanAngle, float maxFacingAngle)
+        {
+            var frame = _frames[(int)limb];
+            if (frame == null)
+            {
+                return false;
+            }
+
+            Vector3 shoulder = frame.RootBone.position;
+            if (_leanPivot != null)
+            {
+                shoulder = RotateAroundPivot(shoulder, Quaternion.Inverse(_appliedLean));
+            }
+
+            var root = Root;
+            Vector3 toPoint = Vector3.ProjectOnPlane(point - shoulder, root.up);
+            if (toPoint.sqrMagnitude >= MinFacingSqrDistance && Vector3.Angle(root.forward, toPoint) > maxFacingAngle)
+            {
+                return false;
+            }
+
+            if (_leanPivot != null && maxLeanAngle > 0f)
+            {
+                shoulder = RotateAroundPivot(shoulder, GetLeanRotation(shoulder, point, maxLeanAngle));
+            }
+
+            return Vector3.Distance(shoulder, point) <= frame.Reach * extension;
+        }
+
         public Vector3 GetHintOffset(AvatarIKGoal limb)
         {
             return limb switch
@@ -113,10 +149,14 @@ namespace NightHotel.Features.Characters.IK
                     Debug.LogError($"{limb} bones are missing, its IK is disabled.", this);
                 }
             }
+
+            _leanPivot = animator.GetBoneTransform(HumanBodyBones.Spine);
+            Debug.Assert(_leanPivot != null, $"{name}: spine bone is missing, poses cannot lean.", this);
         }
 
         private void LateUpdate()
         {
+            LeanTowardTargets();
             for (int limbIndex = 0; limbIndex < LimbCount; limbIndex++)
             {
                 var handle = _owners[limbIndex];
@@ -131,6 +171,90 @@ namespace NightHotel.Features.Characters.IK
                 var entry = handle.Pose.Entries[entryIndex];
                 IKLimbSolver.Solve(frame, goal, entry.HandPose, entry.WrapSurface);
             }
+        }
+
+        private void LeanTowardTargets()
+        {
+            _appliedLean = Quaternion.identity;
+            if (_leanPivot == null)
+            {
+                return;
+            }
+
+            foreach (var limb in LeanLimbs)
+            {
+                int limbIndex = (int)limb;
+                var handle = _owners[limbIndex];
+                if (handle == null || handle.Pose.MaxLeanAngle <= 0f)
+                {
+                    continue;
+                }
+
+                var frame = _frames[limbIndex];
+                var goal = handle.EvaluateGoal(_entryIndices[limbIndex], frame, GetHintOffset(limb));
+                float leanAngle = FindLeanAngle(frame, goal.Position, handle.Pose.MaxLeanAngle) * goal.Weight;
+                if (leanAngle <= 0f)
+                {
+                    continue;
+                }
+
+                Quaternion lean = GetLeanRotation(frame.RootBone.position, goal.Position, leanAngle);
+                _leanPivot.rotation = lean * _leanPivot.rotation;
+                _appliedLean = lean * _appliedLean;
+            }
+        }
+
+        private float FindLeanAngle(LimbFrame frame, Vector3 target, float maxLeanAngle)
+        {
+            Vector3 shoulder = frame.RootBone.position;
+            float comfortableReach = frame.Reach * leanStartExtension;
+            if (Vector3.Distance(shoulder, target) <= comfortableReach)
+            {
+                return 0f;
+            }
+
+            float low = 0f;
+            float high = maxLeanAngle;
+            if (Vector3.Distance(RotateAroundPivot(shoulder, GetLeanRotation(shoulder, target, high)), target) > comfortableReach)
+            {
+                return high;
+            }
+
+            for (int step = 0; step < LeanSearchSteps; step++)
+            {
+                float middle = (low + high) * 0.5f;
+                bool isComfortable = Vector3.Distance(RotateAroundPivot(shoulder, GetLeanRotation(shoulder, target, middle)), target) <= comfortableReach;
+                if (isComfortable)
+                {
+                    high = middle;
+                }
+                else
+                {
+                    low = middle;
+                }
+            }
+
+            return high;
+        }
+
+        private Quaternion GetLeanRotation(Vector3 shoulder, Vector3 target, float maxAngle)
+        {
+            Vector3 pivot = _leanPivot.position;
+            Vector3 toShoulder = shoulder - pivot;
+            Vector3 toTarget = target - pivot;
+            Vector3 axis = Vector3.Cross(toShoulder, toTarget);
+            if (axis.sqrMagnitude < MinLeanAxisSqrMagnitude)
+            {
+                return Quaternion.identity;
+            }
+
+            return Quaternion.AngleAxis(Mathf.Min(maxAngle, Vector3.Angle(toShoulder, toTarget)), axis);
+        }
+
+        private Vector3 RotateAroundPivot(Vector3 point, Quaternion rotation)
+        {
+            Vector3 pivot = _leanPivot.position;
+            return pivot + rotation * (point - pivot);
         }
 
         private void OnDestroy()

@@ -11,9 +11,11 @@ namespace NightHotel.Features.Characters.IK.Poses
         [SerializeField] private Transform standPoint;
         [SerializeField, BoxGroup("Blend")] private IKBlendSettings blendIn = new(0.25f, Ease.InOutQuad);
         [SerializeField, BoxGroup("Blend")] private IKBlendSettings blendOut = new(0.25f, Ease.InOutQuad);
+        [SerializeField, Range(0f, 45f)] private float maxLeanAngle;
         [SerializeField] private List<IKPoseEntry> entries = new();
 
         public Transform StandPoint => standPoint;
+        public float MaxLeanAngle => maxLeanAngle;
         public IKBlendSettings BlendIn => blendIn;
         public IKBlendSettings BlendOut => blendOut;
         public IReadOnlyList<IKPoseEntry> Entries => entries;
