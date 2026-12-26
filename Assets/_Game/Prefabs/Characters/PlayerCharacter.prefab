@@ -261,8 +261,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Characters.CharacterMovement
   characterController: {fileID: 2765764080450509765}
-  walkSpeed: 1.2
-  sprintSpeed: 2.6
+  walkSpeed: 1.45
+  sprintSpeed: 3.3
   backwardSpeedMultiplier: 0.75
   acceleration: 8
   gravity: -20
@@ -286,13 +286,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Characters.CharacterLook
   cameraTarget: {fileID: 5591870824340065043}
-  leftEye: {fileID: 8165007078713236631}
-  rightEye: {fileID: 5633939353352224228}
   pitchLimits: {x: -80, y: 80}
   rotationSharpness: 30
-  eyeForwardOffset: 0
-  eyeSmoothTime: 0.04
-  eyeHeightSmoothTime: 0.2
 --- !u!114 &1466317403037251483
 MonoBehaviour:
   m_ObjectHideFlags: 0
