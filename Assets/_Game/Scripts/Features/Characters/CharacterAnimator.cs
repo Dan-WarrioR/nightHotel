@@ -29,6 +29,7 @@ namespace NightHotel.Features.Characters
         [SerializeField, BoxGroup("Body Turn"), Range(0f, 45f)] private float backwardSwitchHysteresis = 20f;
         [SerializeField, BoxGroup("Body Turn")] private float bodyTurnSmoothTime = 0.15f;
         [SerializeField, BoxGroup("Turn In Place"), Range(10f, 120f)] private float turnThreshold = 60f;
+        [SerializeField, BoxGroup("Turn In Place"), Range(10f, 150f)] private float maxBodyLag = 90f;
         [SerializeField, BoxGroup("Turn In Place"), Range(0f, 30f)] private float turnSettleAngle = 4f;
         [SerializeField, BoxGroup("Turn In Place")] private float turnDegreesPerSecond = 220f;
         [SerializeField, BoxGroup("Turn In Place")] private float turnStepSpeed = 0.6f;
@@ -63,6 +64,7 @@ namespace NightHotel.Features.Characters
             look ??= GetComponentInParent<CharacterLook>();
             seating ??= GetComponentInParent<CharacterSeating>();
             bodyTurnSmoothTime = Mathf.Max(0.01f, bodyTurnSmoothTime);
+            maxBodyLag = Mathf.Max(maxBodyLag, turnThreshold);
             turnSettleAngle = Mathf.Min(turnSettleAngle, turnThreshold);
             turnDegreesPerSecond = Mathf.Max(1f, turnDegreesPerSecond);
             followSmoothTime = Mathf.Max(0.01f, followSmoothTime);
@@ -179,6 +181,12 @@ namespace NightHotel.Features.Characters
             }
 
             _yawOffset = Mathf.DeltaAngle(rootYaw, _bodyYaw);
+            if (Mathf.Abs(_yawOffset) > maxBodyLag)
+            {
+                _yawOffset = Mathf.Sign(_yawOffset) * maxBodyLag;
+                _bodyYaw = rootYaw + _yawOffset;
+            }
+
             transform.localRotation = Quaternion.AngleAxis(_yawOffset, Vector3.up) * _restLocalRotation;
             return stepSpeed;
         }
