@@ -179,6 +179,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8233fa6b642e9f3479b428d33e783970, type: 3}
   m_Name: 
   m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Characters.CharacterHeldItem
+  character: {fileID: 516208046721537725}
+  animator: {fileID: 2931813519967588292}
+  characterAnimator: {fileID: 1214326298476040996}
+  raiseDuration: 0.3
+  lowerDuration: 0.3
+  handAttach:
+    duration: 0.35
+    ease: 6
 --- !u!1 &8356248487664870835
 GameObject:
   m_ObjectHideFlags: 0
@@ -639,11 +647,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -3272571796209538181, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.029549327
+      value: -0.029549323
       objectReference: {fileID: 0}
     - target: {fileID: -3272571796209538181, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.000879793
+      value: -0.0008797929
       objectReference: {fileID: 0}
     - target: {fileID: -3019106556271987672, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_Layer
@@ -731,11 +739,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -1211099048767507481, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.009364157
+      value: -0.009364158
       objectReference: {fileID: 0}
     - target: {fileID: -1211099048767507481, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.014160986
+      value: -0.014160987
       objectReference: {fileID: 0}
     - target: {fileID: -1130052961044189134, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_Layer
@@ -887,11 +895,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3904724563812202279, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.009364172
+      value: -0.009364173
       objectReference: {fileID: 0}
     - target: {fileID: 3904724563812202279, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.014156828
+      value: 0.014156829
       objectReference: {fileID: 0}
     - target: {fileID: 4028606966391486717, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_Layer
@@ -937,6 +945,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: 0.0008799062
       objectReference: {fileID: 0}
+    - target: {fileID: 4870552773557632513, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: 1b40013ad05a51947887c40e3de89d79, type: 2}
     - target: {fileID: 4870552773557632513, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       propertyPath: m_Controller
       value: 
@@ -1175,6 +1187,7 @@ MonoBehaviour:
   turnStepSpeed: 0.6
   followSmoothTime: 0.12
   upperBodyFollow: 0.6
+  upperBodyLockDuration: 0.25
   exertingSpeed: 3
   exertionRiseTime: 5
   exertionRecoveryTime: 8

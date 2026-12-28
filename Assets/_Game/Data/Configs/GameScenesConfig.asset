@@ -18,3 +18,6 @@ MonoBehaviour:
   mainMenuScene:
     sceneAsset: {fileID: 102900000, guid: f710ee030cc1bf449b595444bce41646, type: 3}
     scenePath: Assets/_Game/Scenes/MainMenu.unity
+  devHubScene:
+    sceneAsset: {fileID: 102900000, guid: b60444d96d06aab47b2e1e9f2a83c701, type: 3}
+    scenePath: Assets/_Game/Scenes/DevHub.unity

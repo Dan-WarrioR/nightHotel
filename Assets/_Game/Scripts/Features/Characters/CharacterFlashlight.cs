@@ -1,8 +1,6 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using NightHotel.Features.Characters.IK;
-using NightHotel.Features.Characters.IK.Data;
-using NightHotel.Features.Characters.IK.Solver;
 using NightHotel.Features.Items;
 using NightHotel.GameData.Items;
 using Sirenix.OdinInspector;
@@ -38,9 +36,7 @@ namespace NightHotel.Features.Characters
         private int _layerIndex;
         private bool _isAiming;
         private Vector3 _aimDirection;
-        private float _steadyWeight;
-        private Vector3 _steadyLocalPosition;
-        private Quaternion _steadyLocalRotation;
+        private HandSteadiness _steadiness;
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -79,6 +75,7 @@ namespace NightHotel.Features.Characters
             Debug.Assert(hand != null && hand.HasFingers, $"{name}: the phone hand has no IK frame.", this);
             HandAttachment.Attach(hand, device.GripPoint, device.transform);
             device.gameObject.SetActive(false);
+            _steadiness = new HandSteadiness(character.Look.CameraTarget, hand);
         }
 
         private void Update()
@@ -116,47 +113,12 @@ namespace NightHotel.Features.Characters
         {
             if (IsHandBusy())
             {
-                _steadyWeight = 0f;
+                _steadiness.Reset();
                 return;
             }
 
             bool isFullyRaised = Mathf.Approximately(animator.GetLayerWeight(_layerIndex), 1f);
-            float previousWeight = _steadyWeight;
-            _steadyWeight = Mathf.MoveTowards(_steadyWeight, isFullyRaised ? steadiness : 0f, Time.deltaTime / steadyFadeDuration);
-            if (_steadyWeight <= 0f)
-            {
-                return;
-            }
-
-            var view = character.Look.CameraTarget;
-            var hand = character.IK.GetFrame(PhoneHand);
-            Vector3 handPosition = hand.AnchorPosition;
-            Quaternion handRotation = hand.AnchorRotation;
-            Vector3 localPosition = view.InverseTransformPoint(handPosition);
-            Quaternion localRotation = Quaternion.Inverse(view.rotation) * handRotation;
-            if (previousWeight <= 0f)
-            {
-                _steadyLocalPosition = localPosition;
-                _steadyLocalRotation = localRotation;
-            }
-            else
-            {
-                float blend = 1f - Mathf.Exp(-steadySharpness * Time.deltaTime);
-                _steadyLocalPosition = Vector3.Lerp(_steadyLocalPosition, localPosition, blend);
-                _steadyLocalRotation = Quaternion.Slerp(_steadyLocalRotation, localRotation, blend);
-            }
-
-            float weight = _steadyWeight;
-
-            var goal = new IKGoal
-            {
-                Position = Vector3.Lerp(handPosition, view.TransformPoint(_steadyLocalPosition), weight),
-                Rotation = Quaternion.Slerp(handRotation, view.rotation * _steadyLocalRotation, weight),
-                Hint = hand.MiddleBone.position,
-                Weight = 1f,
-                RotationWeight = 1f,
-            };
-            IKLimbSolver.Solve(hand, goal, null, null);
+            _steadiness.Apply(isFullyRaised, steadiness, steadySharpness, steadyFadeDuration, Time.deltaTime);
         }
 
         private async UniTaskVoid HoldAsync(CancellationToken cancellationToken)

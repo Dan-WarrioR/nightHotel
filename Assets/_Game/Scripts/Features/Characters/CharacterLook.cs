@@ -9,9 +9,11 @@ namespace NightHotel.Features.Characters
         [SerializeField, Required, FoldoutGroup("References")] private Transform cameraTarget;
         [SerializeField, BoxGroup("Rotation"), MinMaxSlider(-89f, 89f, true)] private Vector2 pitchLimits = new(-80f, 80f);
         [SerializeField, BoxGroup("Rotation")] private float rotationSharpness = 30f;
+        [SerializeField, BoxGroup("Rotation")] private float pitchLimitDegreesPerSecond = 150f;
 
         public Quaternion LookRotation => Quaternion.Euler(_pitch, _yaw, 0f);
         public Transform CameraTarget => cameraTarget;
+        public float Pitch => _pitch;
 
         private float _targetYaw;
         private float _yaw;
@@ -20,6 +22,18 @@ namespace NightHotel.Features.Characters
         private bool _isYawLimited;
         private float _yawLimitCenter;
         private float _maxYawOffset;
+        private bool _isPitchLimited;
+        private float _requestedMinPitch;
+        private float _requestedMaxPitch;
+        private float _activeMinPitch;
+        private float _activeMaxPitch;
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            pitchLimitDegreesPerSecond = Mathf.Max(0.01f, pitchLimitDegreesPerSecond);
+        }
+#endif
 
         public void AddRotation(float yawDegrees, float pitchDegrees)
         {
@@ -30,7 +44,25 @@ namespace NightHotel.Features.Characters
                 _targetYaw = _yawLimitCenter + yawOffset;
             }
 
-            _targetPitch = Mathf.Clamp(_targetPitch - pitchDegrees, pitchLimits.x, pitchLimits.y);
+            _targetPitch = Mathf.Clamp(_targetPitch - pitchDegrees, Mathf.Max(pitchLimits.x, _activeMinPitch), Mathf.Min(pitchLimits.y, _activeMaxPitch));
+        }
+
+        public void LimitPitch(float maxUpDegrees, float maxDownDegrees)
+        {
+            _requestedMinPitch = Mathf.Clamp(-maxUpDegrees, pitchLimits.x, pitchLimits.y);
+            _requestedMaxPitch = Mathf.Clamp(maxDownDegrees, _requestedMinPitch, pitchLimits.y);
+            if (!_isPitchLimited)
+            {
+                _activeMinPitch = Mathf.Min(_targetPitch, _requestedMinPitch);
+                _activeMaxPitch = Mathf.Max(_targetPitch, _requestedMaxPitch);
+            }
+
+            _isPitchLimited = true;
+        }
+
+        public void ReleasePitchLimit()
+        {
+            _isPitchLimited = false;
         }
 
         public void FaceWithYawLimit(float centerYaw, float maxYawOffset)
@@ -46,10 +78,16 @@ namespace NightHotel.Features.Characters
         private void Awake()
         {
             _yaw = _targetYaw = transform.eulerAngles.y;
+            _activeMinPitch = pitchLimits.x;
+            _activeMaxPitch = pitchLimits.y;
         }
 
         private void Update()
         {
+            float limitStep = pitchLimitDegreesPerSecond * Time.deltaTime;
+            _activeMinPitch = Mathf.MoveTowards(_activeMinPitch, _isPitchLimited ? _requestedMinPitch : pitchLimits.x, limitStep);
+            _activeMaxPitch = Mathf.MoveTowards(_activeMaxPitch, _isPitchLimited ? _requestedMaxPitch : pitchLimits.y, limitStep);
+            _targetPitch = Mathf.Clamp(_targetPitch, _activeMinPitch, _activeMaxPitch);
             float blend = 1f - Mathf.Exp(-rotationSharpness * Time.deltaTime);
             _yaw = Mathf.Lerp(_yaw, _targetYaw, blend);
             _pitch = Mathf.Lerp(_pitch, _targetPitch, blend);

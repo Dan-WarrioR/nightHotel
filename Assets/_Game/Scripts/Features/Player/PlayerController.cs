@@ -15,18 +15,21 @@ namespace NightHotel.Features.Player
 
         private readonly InputService _inputService;
         private readonly Character _character;
+        private readonly PlayerLink _playerLink;
         private Vector2 _moveInput;
         private Vector2 _lookInput;
         private bool _isLookFromPointer;
 
-        public PlayerController(InputService inputService, Character character)
+        public PlayerController(InputService inputService, Character character, PlayerLink playerLink)
         {
             _inputService = inputService;
             _character = character;
+            _playerLink = playerLink;
         }
 
         public void Start()
         {
+            _playerLink.Attach(_character);
             var playerActions = _inputService.Actions.Player;
             playerActions.Move.performed += OnMove;
             playerActions.Move.canceled += OnMove;
@@ -42,7 +45,7 @@ namespace NightHotel.Features.Player
         public void Tick()
         {
             ApplyLook();
-            if (_inputService.Actions.Player.Move.enabled)
+            if (_inputService.Actions.Player.Move.enabled && !_character.Seating.IsSeated)
             {
                 ApplyMoveDirection();
             }
@@ -50,6 +53,7 @@ namespace NightHotel.Features.Player
 
         public void Dispose()
         {
+            _playerLink.Detach(_character);
             var playerActions = _inputService.Actions.Player;
             playerActions.Move.performed -= OnMove;
             playerActions.Move.canceled -= OnMove;
@@ -80,12 +84,25 @@ namespace NightHotel.Features.Player
 
         private void OnCrouch(InputAction.CallbackContext context)
         {
+            if (_character.Seating.IsSeated)
+            {
+                return;
+            }
+
             _character.Movement.ToggleCrouch();
         }
 
         private void OnInteract(InputAction.CallbackContext context)
         {
-            _character.Interactor.TryInteract();
+            if (_character.HeldItem.IsBusy)
+            {
+                return;
+            }
+
+            if (!_character.Interactor.TryInteract() && !_character.HeldItem.TryUse(_character))
+            {
+                _character.HeldItem.ReturnToRest();
+            }
         }
 
         private void OnFlashlight(InputAction.CallbackContext context)

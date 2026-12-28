@@ -8,8 +8,10 @@ namespace NightHotel.GameData
     {
         [SerializeField] private SceneReference coreScene = new();
         [SerializeField] private SceneReference mainMenuScene = new();
+        [SerializeField] private SceneReference devHubScene = new();
 
         public SceneReference CoreScene => coreScene;
         public SceneReference MainMenuScene => mainMenuScene;
+        public SceneReference DevHubScene => devHubScene;
     }
 }

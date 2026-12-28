@@ -56,6 +56,7 @@ MonoBehaviour:
   - {fileID: 3879610716524104664}
   - {fileID: 7713455794537330532}
   scenesConfig: {fileID: 11400000, guid: 402c71be857119b4ab93d0daec019cbb, type: 2}
+  devConsoleConfig: {fileID: 11400000, guid: 8d62654a8594be64794f648bd3000687, type: 2}
 --- !u!114 &3879610716524104664
 MonoBehaviour:
   m_ObjectHideFlags: 0

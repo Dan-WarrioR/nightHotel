@@ -2,7 +2,17 @@ fileFormatVersion: 2
 guid: 80e2dcdba8b332c4087eb4c73bb1d88a
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: N00_000_00_Body_00_SKIN (Instance)
+    second: {fileID: 2100000, guid: 483b2781abf24fa4181b032de53f83b5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: N00_000_00_Face_00_SKIN (Instance)
+    second: {fileID: 2100000, guid: ede674d704c407f409e17277befec0c7, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

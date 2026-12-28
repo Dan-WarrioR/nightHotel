@@ -21,6 +21,7 @@ Shader "NightHotel/Prop"
         _BrightestLight ("Brightest Light", Float) = 3.2
         _AmbientStrength ("Ambient Strength", Float) = 1
         _LitFillShare ("Fill Kept In Light", Range(0, 1)) = 0.55
+        _ScreenSpaceOcclusion ("Screen Space Occlusion", Range(0, 1)) = 1
 
         [Header(Shine)]
         _ShineEdge ("Shine Edge (start, end)", Vector) = (0.42, 0.46, 0, 0)
@@ -56,6 +57,7 @@ Shader "NightHotel/Prop"
             half _BrightestLight;
             half _AmbientStrength;
             half _LitFillShare;
+            half _ScreenSpaceOcclusion;
             float4 _ShineEdge;
             half _Shine;
             half _GlossShine;
@@ -172,9 +174,11 @@ Shader "NightHotel/Prop"
                 half lightStep = smoothstep(_LightEdge.x - lightBlur, _LightEdge.y + lightBlur, strength);
 
                 AmbientOcclusionFactor occlusion = GetScreenSpaceAmbientOcclusion(inputData.normalizedScreenSpaceUV);
-                half3 ambient = (SampleSH(normalWS) * _AmbientStrength + _PropShadowFill.rgb) * occlusion.indirectAmbientOcclusion;
+                half indirectOcclusion = lerp(1.0, occlusion.indirectAmbientOcclusion, _ScreenSpaceOcclusion);
+                half directOcclusion = lerp(1.0, occlusion.directAmbientOcclusion, _ScreenSpaceOcclusion);
+                half3 ambient = (SampleSH(normalWS) * _AmbientStrength + _PropShadowFill.rgb) * indirectOcclusion;
                 half3 fill = ambient * lerp(1.0, _LitFillShare, lightStep);
-                half3 lit = color * (fill + clearLight * lerp(_PropLightBelowStep, 1.0, lightStep) * occlusion.directAmbientOcclusion);
+                half3 lit = color * (fill + clearLight * lerp(_PropLightBelowStep, 1.0, lightStep) * directOcclusion);
 
                 half shineBlur = fwidth(total.shine);
                 half shineStep = smoothstep(_ShineEdge.x - shineBlur, _ShineEdge.y + shineBlur, total.shine);
