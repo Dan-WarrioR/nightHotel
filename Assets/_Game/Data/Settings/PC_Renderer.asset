@@ -20,6 +20,21 @@ MonoBehaviour:
   noiseScale: 1.4
   tendrilReach: 1.2
   creepSpeed: 0.15
+--- !u!114 &-6843061267717090521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4ecee2ffe734ff45a5cc964926ca62b, type: 3}
+  m_Name: EdgeOutline
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Rendering.EdgeOutline.EdgeOutlineRendererFeature
+  m_Active: 1
+  shader: {fileID: 4800000, guid: 0722b2ee9bcf8a84ba42efb4ce816443, type: 3}
+  passEvent: 550
 --- !u!114 &-6337021878631402382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81,7 +96,8 @@ MonoBehaviour:
   - {fileID: 6875280551252637489}
   - {fileID: -6337021878631402382}
   - {fileID: -7679878385660317955}
-  m_RendererFeatureMap: ad6b866f10d7b46c832466d2731b4ed931b7900c3ce7695f72f44b262d600ea8fd2e84484c976b95
+  - {fileID: -6843061267717090521}
+  m_RendererFeatureMap: ad6b866f10d7b46c832466d2731b4ed931b7900c3ce7695f72f44b262d600ea8fd2e84484c976b9527137d79089008a1
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
