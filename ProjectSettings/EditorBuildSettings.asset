@@ -19,7 +19,7 @@ EditorBuildSettings:
     guid: b60444d96d06aab47b2e1e9f2a83c701
   - enabled: 1
     path: Assets/_Game/Scenes/Levels/Lobby/Lobby.unity
-    guid: c9fcd652b727a3a4cbc2797c578001b1
+    guid: 4d80ac02c84c61e4f92fed35d9086617
   - enabled: 1
     path: Assets/_Game/Scenes/DevRooms/DevRoom_Interaction.unity
     guid: 8612ec78a10d60b4cb23fe865d9d6547
