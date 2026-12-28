@@ -155,3 +155,7 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Python bytecode cache of the tool scripts
+__pycache__/
+*.pyc
