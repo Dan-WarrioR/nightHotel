@@ -33,6 +33,7 @@ Material:
     - _ReflectionStrength: 0.35
     - _Refraction: 0.035
     - _RunColumns: 9
+    - _RunHeight: 1.4
     - _Smoothness: 0.92
     m_Colors:
     - _FogColor: {r: 0.6, g: 0.6399999, b: 0.68, a: 1}

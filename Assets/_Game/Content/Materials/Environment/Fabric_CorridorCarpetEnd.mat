@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Fabric_CorridorCarpetEnd
+  m_Shader: {fileID: 4800000, guid: a21f4b0b0ab70814abab9951ee7b8903, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 0253f611d263f134ba462397f633a3aa, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BumpScale: 1
+    - _EdgeFuzzScale: 150
+    - _EdgeWidth: 0.015
+    - _Metallic: 0
+    - _MottleScale: 5
+    - _MottleStrength: 0.18
+    - _NapStretch: 3
+    - _PileDensity: 140
+    - _PileShade: 0.4
+    - _PileStrength: 0.6
+    - _SheenPower: 3
+    - _SheenStrength: 0.45
+    - _Smoothness: 0.05
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _EdgeExtents: {r: 1, g: 1, b: 0, a: 0}
+    - _EdgeFuzz: {r: 0, g: 0, b: 0, a: 0}
+    - _EdgeSides: {r: 1, g: 0, b: 1, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
+    - _SheenColor: {r: 0.54999995, g: 0.39999998, b: 0.45, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
