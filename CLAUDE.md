@@ -71,7 +71,7 @@ Empty folders are tracked only through their `.meta`; Unity 6.3 recreates a miss
 - New room: new scene in `Scenes/DevRooms`, room root + `RoomScope` (Hub Scene = `DevHub`) + return pad, add it to Build Settings and to the `DevHub` room list, add a hub pad. Console: `rooms`, `room <name>`, `room hub`.
 - Fastest start: `AssetDatabase.CopyAsset` of a small room (`DevRoom_Scale`), rename the `Zone_` root, delete its content, keep floor, walls and return pad; the copied `RoomScope` keeps its auto-inject and Hub Scene references.
 - Rooms sit side by side along +X. The hub `Plane` collider only covers about +-50 m around the origin, and some room floors (e.g. `DevRoom_Scale`) are render-only and rely on it, so a room placed farther away needs its own floor collider (a `BoxCollider` with its top at the floor surface, or `ColliderVolume`) and colliders on every wall.
-- Test stations are `PressButtonStand` prefab instances: set the label text and wire `pressed` to the component methods under test. Do not write a script for a station.
+- Test stations are `PressButtonStand` prefab instances: set the label text and wire `pressed` to the component methods under test. Do not write a script for a station. The stand's front (where the label reads from) is its local +X, so rotate each instance until +X points at the side the player stands on.
 
 ## Building blocks (compose before coding)
 
