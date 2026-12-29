@@ -35,6 +35,10 @@ namespace NightHotel.Features.SceneManagement
 
         public async UniTask UnloadAllExceptCoreAsync(CancellationToken cancellationToken)
         {
+            Scene coreScene = SceneManager.GetSceneByPath(_scenesConfig.CoreScene.ScenePath);
+            Debug.Assert(coreScene.IsValid(), "The Core scene must be loaded or loading before other scenes are unloaded.");
+            await UniTask.WaitUntil(() => coreScene.isLoaded, cancellationToken: cancellationToken);
+
             var scenesToUnload = new List<Scene>();
 
             for (int i = 0; i < SceneManager.sceneCount; i++)
