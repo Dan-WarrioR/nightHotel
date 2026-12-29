@@ -57,6 +57,8 @@ MonoBehaviour:
   - {fileID: 7713455794537330532}
   scenesConfig: {fileID: 11400000, guid: 402c71be857119b4ab93d0daec019cbb, type: 2}
   devConsoleConfig: {fileID: 11400000, guid: 8d62654a8594be64794f648bd3000687, type: 2}
+  audioTagReactions: {fileID: 11400000, guid: d9d4d079cfb901a4083056eca875af50, type: 2}
+  eventBus: {fileID: 11400000, guid: b5ef4122041cee646b6e81bf6eed0449, type: 2}
 --- !u!114 &3879610716524104664
 MonoBehaviour:
   m_ObjectHideFlags: 0

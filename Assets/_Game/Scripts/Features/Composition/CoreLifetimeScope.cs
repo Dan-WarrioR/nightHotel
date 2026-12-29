@@ -1,4 +1,4 @@
-using DanWRTools.Audio.Implementations.Unity;
+using NightHotel.Features.Audio;
 using NightHotel.Features.DevRooms;
 using NightHotel.Features.DialogueSystem;
 using NightHotel.Features.GameStates;
@@ -7,6 +7,8 @@ using NightHotel.Features.Player;
 using NightHotel.Features.Rendering;
 using NightHotel.Features.SceneManagement;
 using NightHotel.GameData;
+using NightHotel.GameData.Audio;
+using NightHotel.GameData.Tags;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using VContainer;
@@ -18,6 +20,8 @@ namespace NightHotel.Features.Composition
     {
         [SerializeField, Required] private GameScenesConfig scenesConfig;
         [SerializeField, Required] private DevConsoleConfig devConsoleConfig;
+        [SerializeField, Required] private AudioTagReactions audioTagReactions;
+        [SerializeField, Required] private GameTagEventBusAsset eventBus;
 
         protected override void ConfigureServices(IContainerBuilder builder)
         {
@@ -30,7 +34,7 @@ namespace NightHotel.Features.Composition
             builder.Register<SceneLoader>(Lifetime.Singleton);
             builder.Register<SceneLoadingState>(Lifetime.Singleton);
             builder.RegisterEntryPoint<DebugVolumeVisibility>().AsSelf();
-            builder.RegisterEntryPoint<UnityAudioService>();
+            new AudioInstaller(audioTagReactions, eventBus).Install(builder);
         }
     }
 }

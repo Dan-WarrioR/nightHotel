@@ -38,6 +38,27 @@ hum.Stop(fadeOutSeconds: 1f);
 - Parameter curves on a `SoundEvent` multiply its volume and pitch by the curve value at the parameter's current value. A value set on the handle wins over the global value.
 - `SetBusVolume` multiplies every sound on that bus and its child buses.
 
+- An `AudioParameter` with a seek speed above zero moves its global value toward the set value at that many units per second; `GetGlobalParameter` returns the set value.
+
+## Music
+
+`MusicTrack` is a list of looping 2D `SoundEvent` layers that start together. Layers fade in and out through their own parameter curves, so one track can blend between calm and tense versions.
+
+```csharp
+MusicHandle handle = audioService.RequestMusic(track, MusicPriority.Cutscene, fadeSeconds: 2f);
+handle.Release(fadeOutSeconds: 2f);
+```
+
+The request with the highest `MusicPriority` plays; among equal priorities the newest wins. When the top request changes, the old track fades out and the new one fades in over the given time. Releasing a request brings back the next one, which starts from its beginning. `MusicRequest` makes a request from a GameObject on enable and releases it on disable.
+
+## Snapshots
+
+`AudioSnapshot` wraps a mixer snapshot other than the mixer's start snapshot. `PushSnapshot` returns a `SnapshotHandle`; while snapshots of one mixer are pushed, the mixer blends them with equal weights, and when the last is released it returns to the start snapshot.
+
+## Listener
+
+The backend owns the only `AudioListener`, on a persistent `[Audio Listener]` object, so there is always exactly one and scene loads never leave a gap. Scenes must not add their own `AudioListener`. `AudioListenerTarget` on a camera moves the listener onto that camera while it is enabled; the most recently enabled target wins, and without a target the listener stays where it was (enough for 2D menu audio). Code can do the same with `AddListenerTarget` / `RemoveListenerTarget`.
+
 ## Sound Emitter
 
 `SoundEmitter` plays one `SoundEvent` from a GameObject without code: on enable, or through `Play` / `Stop` called from events. It needs injection (`[Inject] Construct`), so the object must be injected by a lifetime scope. A `Play` request made before injection runs once the emitter is injected.

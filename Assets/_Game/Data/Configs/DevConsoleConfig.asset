@@ -13,3 +13,10 @@ MonoBehaviour:
   m_Name: DevConsoleConfig
   m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.DevConsoleConfig
   coffeeCupPrefab: {fileID: 4759140584711392380, guid: b08e02a07236f374f9da74b346d936be, type: 3}
+  musicTracks:
+  - {fileID: 11400000, guid: 1180f15015f86694d997aa26bc50c9e9, type: 2}
+  - {fileID: 11400000, guid: 2d83e2701fab0fb40b3c2f8f7ad411e8, type: 2}
+  audioSnapshots:
+  - {fileID: 11400000, guid: 8bd34e7e979e1974f9d06f71e583829e, type: 2}
+  audioParameters:
+  - {fileID: 11400000, guid: 2edfa2fdfa2b6ea4c865b56f50453deb, type: 2}

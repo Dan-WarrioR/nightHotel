@@ -8,6 +8,7 @@ namespace DanWRTools.Audio
         [SerializeField] private float minValue;
         [SerializeField] private float maxValue = 1f;
         [SerializeField] private float defaultValue;
+        [SerializeField] private float seekSpeed;
 
         public float MinValue => minValue;
 
@@ -15,10 +16,13 @@ namespace DanWRTools.Audio
 
         public float DefaultValue => defaultValue;
 
+        public float SeekSpeed => seekSpeed;
+
         private void OnValidate()
         {
             maxValue = Mathf.Max(minValue, maxValue);
             defaultValue = Clamp(defaultValue);
+            seekSpeed = Mathf.Max(0f, seekSpeed);
         }
 
         public float Clamp(float value)

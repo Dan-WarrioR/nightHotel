@@ -7,19 +7,58 @@ namespace DanWRTools.Audio.Implementations.Unity
     {
         private const float FullVolume = 1f;
 
-        private readonly Dictionary<AudioParameter, float> _globalParameters = new();
+        private readonly Dictionary<AudioParameter, float> _parameterTargets = new();
+        private readonly Dictionary<AudioParameter, float> _parameterValues = new();
+        private readonly List<AudioParameter> _seekingParameters = new();
         private readonly Dictionary<AudioBus, float> _busVolumes = new();
 
-        public float GetGlobalParameter(AudioParameter parameter)
+        public float GetParameterTarget(AudioParameter parameter)
         {
             Debug.Assert(parameter, "Cannot read a missing audio parameter.");
-            return _globalParameters.TryGetValue(parameter, out float value) ? value : parameter.DefaultValue;
+            return _parameterTargets.TryGetValue(parameter, out float target) ? target : parameter.DefaultValue;
         }
 
-        public void SetGlobalParameter(AudioParameter parameter, float value)
+        public float GetParameterValue(AudioParameter parameter)
+        {
+            Debug.Assert(parameter, "Cannot read a missing audio parameter.");
+            return _parameterValues.TryGetValue(parameter, out float value) ? value : parameter.DefaultValue;
+        }
+
+        public bool SetGlobalParameter(AudioParameter parameter, float value)
         {
             Debug.Assert(parameter, "Cannot set a missing audio parameter.");
-            _globalParameters[parameter] = parameter.Clamp(value);
+            float target = parameter.Clamp(value);
+            _parameterTargets[parameter] = target;
+            if (parameter.SeekSpeed <= 0f)
+            {
+                _parameterValues[parameter] = target;
+                _seekingParameters.Remove(parameter);
+                return true;
+            }
+
+            if (!_seekingParameters.Contains(parameter))
+            {
+                _seekingParameters.Add(parameter);
+            }
+
+            return false;
+        }
+
+        public void SeekParameters(float deltaTime, List<AudioParameter> changedParameters)
+        {
+            for (int index = _seekingParameters.Count - 1; index >= 0; index--)
+            {
+                var parameter = _seekingParameters[index];
+                float target = GetParameterTarget(parameter);
+                float value = Mathf.MoveTowards(GetParameterValue(parameter), target, parameter.SeekSpeed * deltaTime);
+                _parameterValues[parameter] = value;
+                changedParameters.Add(parameter);
+                if (Mathf.Approximately(value, target))
+                {
+                    _parameterValues[parameter] = target;
+                    _seekingParameters.RemoveAt(index);
+                }
+            }
         }
 
         public float GetBusVolume(AudioBus bus)

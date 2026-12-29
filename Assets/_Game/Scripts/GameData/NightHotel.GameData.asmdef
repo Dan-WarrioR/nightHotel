@@ -5,6 +5,7 @@
     "NightHotel.Core",
     "HTags",
     "Kybernetik.UltEvents",
+    "DanWRTools.Audio",
     "Unity.Localization",
     "Unity.Addressables",
     "Unity.ResourceManager"

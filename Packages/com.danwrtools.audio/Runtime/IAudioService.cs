@@ -25,5 +25,17 @@ namespace DanWRTools.Audio
         public float GetBusVolume(AudioBus bus);
 
         public void SetBusVolume(AudioBus bus, float volume);
+
+        public MusicHandle RequestMusic(MusicTrack track, MusicPriority priority, float fadeSeconds = 0f);
+
+        public void ReleaseMusic(MusicHandle handle, float fadeSeconds = 0f);
+
+        public SnapshotHandle PushSnapshot(AudioSnapshot snapshot, float fadeSeconds = 0f);
+
+        public void ReleaseSnapshot(SnapshotHandle handle, float fadeSeconds = 0f);
+
+        public void AddListenerTarget(Transform target);
+
+        public void RemoveListenerTarget(Transform target);
     }
 }

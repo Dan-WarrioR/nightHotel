@@ -10,6 +10,7 @@ namespace DanWRTools.Audio.Implementations.Unity
         private const float NoSpatialBlend = 0f;
         private const float FullSpatialBlend = 1f;
         private const float NoDoppler = 0f;
+        private const float FullFade = 1f;
 
         private readonly AudioMixState _mix;
         private readonly Transform _target;
@@ -17,7 +18,8 @@ namespace DanWRTools.Audio.Implementations.Unity
         private readonly float _basePitch;
         private bool _followsTarget;
         private float _volume = 1f;
-        private float _fade = 1f;
+        private float _fade = FullFade;
+        private float _fadeTarget = FullFade;
         private float _fadeSpeed;
         private Dictionary<AudioParameter, float> _localParameters;
 
@@ -47,10 +49,23 @@ namespace DanWRTools.Audio.Implementations.Unity
 
         public bool IsStopping { get; private set; }
 
-        public void Play()
+        public void Play(double scheduledDspTime, float fadeInSeconds)
         {
+            if (fadeInSeconds > 0f)
+            {
+                _fade = 0f;
+                _fadeSpeed = FullFade / fadeInSeconds;
+            }
+
             ApplyMix();
-            Source.Play();
+            if (scheduledDspTime > AudioSettings.dspTime)
+            {
+                Source.PlayScheduled(scheduledDspTime);
+            }
+            else
+            {
+                Source.Play();
+            }
         }
 
         public bool TryFadeOut(float fadeOutSeconds)
@@ -61,6 +76,7 @@ namespace DanWRTools.Audio.Implementations.Unity
             }
 
             IsStopping = true;
+            _fadeTarget = 0f;
             _fadeSpeed = _fade / fadeOutSeconds;
             return true;
         }
@@ -104,15 +120,19 @@ namespace DanWRTools.Audio.Implementations.Unity
                 }
             }
 
-            if (IsStopping)
+            if (_fade != _fadeTarget)
             {
-                _fade = Mathf.MoveTowards(_fade, 0f, _fadeSpeed * deltaTime);
-                if (_fade <= 0f)
+                _fade = Mathf.MoveTowards(_fade, _fadeTarget, _fadeSpeed * deltaTime);
+                if (IsStopping && _fade <= 0f)
                 {
                     return true;
                 }
 
                 ApplyMix();
+            }
+
+            if (IsStopping)
+            {
                 return false;
             }
 
@@ -138,7 +158,7 @@ namespace DanWRTools.Audio.Implementations.Unity
 
                 float value = _localParameters != null && _localParameters.TryGetValue(parameter, out float localValue)
                     ? localValue
-                    : _mix.GetGlobalParameter(parameter);
+                    : _mix.GetParameterValue(parameter);
                 volume *= curve.EvaluateVolume(value);
                 pitch *= curve.EvaluatePitch(value);
             }
