@@ -14,6 +14,14 @@
       "dependencies": {},
       "hash": "2e993ff18f28c931602a07292df0b0804eebef99"
     },
+    "com.danwrtools.audio": {
+      "version": "file:com.danwrtools.audio",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.modules.audio": "1.0.0"
+      }
+    },
     "com.danwrtools.devconsole": {
       "version": "file:com.danwrtools.devconsole",
       "depth": 0,

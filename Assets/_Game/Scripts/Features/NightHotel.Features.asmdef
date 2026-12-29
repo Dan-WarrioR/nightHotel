@@ -28,7 +28,9 @@
     "UniGLTF.Utils",
     "UniHumanoid",
     "VRM10",
-    "DanWRTools.DevConsole"
+    "DanWRTools.DevConsole",
+    "DanWRTools.Audio",
+    "DanWRTools.Audio.Implementations.Unity"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

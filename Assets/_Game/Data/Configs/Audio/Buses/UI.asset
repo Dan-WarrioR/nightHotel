@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35c166bd51b0a3a469afb89f099437d5, type: 3}
+  m_Name: UI
+  m_EditorClassIdentifier: DanWRTools.Audio::DanWRTools.Audio.AudioBus
+  parent: {fileID: 11400000, guid: aefce1065c380934fb78558e02467e10, type: 2}
+  mixerGroup: {fileID: -1055822134576784604, guid: 3d3674b0c03369e43a21e037ac68dece, type: 2}

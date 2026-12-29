@@ -1,0 +1,14 @@
+{
+  "name": "com.danwrtools.audio",
+  "displayName": "DanWR Tools - Audio",
+  "version": "1.0.0",
+  "unity": "6000.3",
+  "description": "Audio layer shaped like FMOD: sound events, buses, parameters and handles behind IAudioService, with a Unity AudioSource backend. Requires VContainer.",
+  "author": {
+    "name": "Danylo Norkin"
+  },
+  "dependencies": {
+    "com.unity.modules.audio": "1.0.0"
+  },
+  "hideInEditor": false
+}

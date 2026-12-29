@@ -1,0 +1,17 @@
+{
+  "name": "DanWRTools.Audio.Implementations.Unity",
+  "rootNamespace": "DanWRTools.Audio.Implementations.Unity",
+  "references": [
+    "DanWRTools.Audio",
+    "VContainer"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

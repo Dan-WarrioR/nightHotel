@@ -1,3 +1,4 @@
+using DanWRTools.Audio.Implementations.Unity;
 using NightHotel.Features.DevRooms;
 using NightHotel.Features.DialogueSystem;
 using NightHotel.Features.GameStates;
@@ -29,6 +30,7 @@ namespace NightHotel.Features.Composition
             builder.Register<SceneLoader>(Lifetime.Singleton);
             builder.Register<SceneLoadingState>(Lifetime.Singleton);
             builder.RegisterEntryPoint<DebugVolumeVisibility>().AsSelf();
+            builder.RegisterEntryPoint<UnityAudioService>();
         }
     }
 }
