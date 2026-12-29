@@ -187,6 +187,9 @@ MonoBehaviour:
   handAttach:
     duration: 0.35
     ease: 6
+  steadiness: 0.7
+  steadySharpness: 4
+  steadyFadeDuration: 0.2
 --- !u!1 &8356248487664870835
 GameObject:
   m_ObjectHideFlags: 0
@@ -296,6 +299,7 @@ MonoBehaviour:
   cameraTarget: {fileID: 5591870824340065043}
   pitchLimits: {x: -80, y: 80}
   rotationSharpness: 30
+  pitchLimitDegreesPerSecond: 150
 --- !u!114 &1466317403037251483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1154,6 +1158,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -1728013695380148634, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8548087800149430456}
+    - targetCorrespondingSourceObject: {fileID: -1728013695380148634, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 646984493194760460}
   m_SourcePrefab: {fileID: -3956505258223990651, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
 --- !u!1 &233225790130626467 stripped
 GameObject:
@@ -1320,6 +1327,34 @@ MonoBehaviour:
   pelvisSmoothTime: 0.08
   stepSmoothTime: 0.12
   enableBlendTime: 0.2
+--- !u!114 &646984493194760460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233225790130626467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8d1ea67c4c8f7e4ea579e97a329cf57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Characters.CharacterFootsteps
+  animator: {fileID: 2931813519967588292}
+  surfaces: {fileID: 11400000, guid: 1aad0a5e729a28449942e986f969f263, type: 2}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294901979
+  surfaceMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  liftHeight: 0.05
+  plantHeight: 0.02
+  restDriftSpeed: 0.05
+  minMoveSpeed: 0.3
+  minStepInterval: 0.2
+  quietSpeed: 1
+  loudSpeed: 4
+  quietVolume: 0.4
 --- !u!137 &585680394158882060 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7140606858727328969, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}

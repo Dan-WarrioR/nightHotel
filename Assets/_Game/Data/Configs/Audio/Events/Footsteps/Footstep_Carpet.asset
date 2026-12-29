@@ -15,21 +15,19 @@ MonoBehaviour:
   clips:
   - {fileID: 8300000, guid: 6150c1d6d9b9ae045bc4b3c9b922f0b1, type: 3}
   - {fileID: 8300000, guid: fa90dc3fc706c724084e532168499bc8, type: 3}
-  - {fileID: 8300000, guid: e5618dc681309e943a09484fbbf6b943, type: 3}
   - {fileID: 8300000, guid: a011f9a432c0f484a97d8dd9baf3c010, type: 3}
+  - {fileID: 8300000, guid: 06d4092e72f2d904ea0b00c548513de3, type: 3}
   - {fileID: 8300000, guid: c11b8181490597d4980d556885b9fc22, type: 3}
   - {fileID: 8300000, guid: b5bd544261da6d74a8e39e7258b0cb55, type: 3}
   - {fileID: 8300000, guid: 0baa507b4998ef343be0be65611fd8f5, type: 3}
   - {fileID: 8300000, guid: 53845992a9dbad348afed6427154991b, type: 3}
-  - {fileID: 8300000, guid: dd3886e753d0ea74d82be4a5a4ad5e96, type: 3}
-  - {fileID: 8300000, guid: 11836e7f291cc414999021c0a63c984d, type: 3}
   clipSelection: 0
   loop: 0
   bus: {fileID: 11400000, guid: 1d313abc064cf10479835174f4aec24a, type: 2}
-  volume: 0.45
+  volume: 0.3
   volumeVariation: 0.2
   pitch: 1
-  pitchVariation: 0.06
+  pitchVariation: 0.08
   priority: 128
   is3D: 1
   minDistance: 1

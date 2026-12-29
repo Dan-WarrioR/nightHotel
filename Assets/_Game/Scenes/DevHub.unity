@@ -1738,6 +1738,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 577051808}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &577913222 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8356248487664870835, guid: 9f3a3f79a3060b84085687443c6a0e2b, type: 3}
+  m_PrefabInstance: {fileID: 1944739116}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &679681508
 GameObject:
   m_ObjectHideFlags: 0
@@ -4664,7 +4669,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 516208046721537725, guid: 9f3a3f79a3060b84085687443c6a0e2b, type: 3}
   m_PrefabInstance: {fileID: 1944739116}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 577913222}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c962dc7e58d520b4a840246ff0178261, type: 3}
@@ -5254,7 +5259,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2750164946973661600, guid: c3d1c315ad26ae8408844b17b849c0c0, type: 3}
       propertyPath: autoInjectGameObjects.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2750164946973661600, guid: c3d1c315ad26ae8408844b17b849c0c0, type: 3}
       propertyPath: 'registeredComponents.Array.data[0]'
@@ -5276,6 +5281,10 @@ PrefabInstance:
       propertyPath: 'autoInjectGameObjects.Array.data[0]'
       value: 
       objectReference: {fileID: 2000711126}
+    - target: {fileID: 2750164946973661600, guid: c3d1c315ad26ae8408844b17b849c0c0, type: 3}
+      propertyPath: 'autoInjectGameObjects.Array.data[1]'
+      value: 
+      objectReference: {fileID: 577913222}
     - target: {fileID: 6754518742763084425, guid: c3d1c315ad26ae8408844b17b849c0c0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

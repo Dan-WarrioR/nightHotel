@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e148a733b2e88445a854f94cec1afb7, type: 3}
+  m_Name: Surface_Carpet
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Environment.SurfaceType
+  footstep: {fileID: 11400000, guid: 149b63e9411f0414b80ad6274a79cac8, type: 2}
+  materials:
+  - {fileID: 2100000, guid: ded211c9f2320674e8369b270126c387, type: 2}
+  - {fileID: 2100000, guid: e0be6e3ea7f1d2848b7b48438741840b, type: 2}
+  - {fileID: 2100000, guid: 09302206e3cb1bd41a542b970e462925, type: 2}
+  - {fileID: -1420874079755031372, guid: d37300ecba7fcb043a1dd3614086f393, type: 3}
+  - {fileID: 8198346701607373725, guid: e80602572a9d5f046b98618a125bef99, type: 3}
+  - {fileID: 8198346701607373725, guid: 6cf14df568890b54c8c995a278111008, type: 3}
