@@ -13,6 +13,7 @@ Shader "NightHotel/Prop"
         _EmissionMap ("Emission Map", 2D) = "white" {}
         _WorldTile ("World Tile Size (m, 0 = mesh UV)", Float) = 0
         _WorldTileOffset ("World Tile Offset (m)", Vector) = (0, 0, 0, 0)
+        [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Float) = 2
 
         [Header(Light Steps)]
         _LightEdge ("Light Edge (start, end)", Vector) = (0.20, 0.24, 0, 0)
@@ -94,7 +95,7 @@ Shader "NightHotel/Prop"
         {
             Name "ForwardLit"
             Tags { "LightMode" = "UniversalForward" }
-            Cull Back
+            Cull [_Cull]
 
             Stencil
             {
@@ -198,7 +199,7 @@ Shader "NightHotel/Prop"
             ZWrite On
             ZTest LEqual
             ColorMask 0
-            Cull Back
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex EffectVertex
@@ -213,7 +214,7 @@ Shader "NightHotel/Prop"
             Tags { "LightMode" = "DepthOnly" }
             ZWrite On
             ColorMask R
-            Cull Back
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex EffectVertex
@@ -227,7 +228,7 @@ Shader "NightHotel/Prop"
             Name "DepthNormals"
             Tags { "LightMode" = "DepthNormals" }
             ZWrite On
-            Cull Back
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex EffectVertex

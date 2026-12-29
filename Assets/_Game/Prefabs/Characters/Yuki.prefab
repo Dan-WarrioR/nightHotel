@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7919827059050077336, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -5978774555995168619, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0.008003297
@@ -16,9 +20,33 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: -0.040176064
       objectReference: {fileID: 0}
+    - target: {fileID: -5955987785448949266, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -5694092435888646316, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2594673527624405294, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -1728013695380148634, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
       propertyPath: m_Name
       value: Yuki
+      objectReference: {fileID: 0}
+    - target: {fileID: 288558948343628134, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 903470225544611980, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1302706043078472207, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2034454112573985337, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
       propertyPath: m_LocalRotation.w
@@ -35,6 +63,22 @@ PrefabInstance:
     - target: {fileID: 2034454112573985337, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0.000000015980152
+      objectReference: {fileID: 0}
+    - target: {fileID: 2953604236389334553, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3558909626880661958, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4216079003090012193, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4781302405941868727, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4870552773557632513, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
       propertyPath: m_Controller
@@ -80,8 +124,54 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6719674532330725549, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995391730347556925, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7140606858727328969, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -1728013695380148634, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3409013118046203439}
   m_SourcePrefab: {fileID: -3956505258223990651, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+--- !u!114 &1232690934083643103 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -4297446187249348513, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+  m_PrefabInstance: {fileID: 6144883144601581184}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4414616266016823526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfba4ccd3f854e64f868ce83553071a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VRM10::UniVRM10.Vrm10Instance
+--- !u!1 &4414616266016823526 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -1728013695380148634, guid: 0951b3a127c42d842a4950c53159c8ad, type: 3}
+  m_PrefabInstance: {fileID: 6144883144601581184}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3409013118046203439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4414616266016823526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85b2b458eee8b7c49a8fecd75028cdd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Characters.Expressions.CharacterBlink
+  vrmInstance: {fileID: 1232690934083643103}
+  interval: {x: 2, y: 6}
+  blinkDuration: 0.15

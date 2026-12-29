@@ -1200,6 +1200,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -1728013695380148634, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 646984493194760460}
+    - targetCorrespondingSourceObject: {fileID: -1728013695380148634, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3003331367655319406}
   m_SourcePrefab: {fileID: -3956505258223990651, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}
 --- !u!1 &233225790130626467 stripped
 GameObject:
@@ -1395,6 +1398,21 @@ MonoBehaviour:
   quietSpeed: 1
   loudSpeed: 4
   quietVolume: 0.4
+--- !u!114 &3003331367655319406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233225790130626467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85b2b458eee8b7c49a8fecd75028cdd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Characters.Expressions.CharacterBlink
+  vrmInstance: {fileID: 3414905390080221594}
+  interval: {x: 2, y: 6}
+  blinkDuration: 0.15
 --- !u!137 &585680394158882060 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7140606858727328969, guid: 80e2dcdba8b332c4087eb4c73bb1d88a, type: 3}

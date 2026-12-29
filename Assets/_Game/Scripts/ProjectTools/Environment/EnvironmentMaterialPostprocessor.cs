@@ -1,6 +1,7 @@
 using System;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace NightHotel.ProjectTools.Environment
 {
@@ -17,6 +18,7 @@ namespace NightHotel.ProjectTools.Environment
         private const string LightEdgeProperty = "_LightEdge";
         private const string GlossShineProperty = "_GlossShine";
         private const string WorldTileProperty = "_WorldTile";
+        private const string CullProperty = "_Cull";
         private const string WorldMappedFloor = "FloorTiles";
         private const float FloorTileMeters = 2f;
         private const float MeshMapped = 0f;
@@ -25,7 +27,7 @@ namespace NightHotel.ProjectTools.Environment
         private const float OpaqueSurface = 0f;
         private const float NarrowGlossShine = 1f;
         private const float WideGlossShine = 0f;
-        private const uint ProcessorVersion = 11;
+        private const uint ProcessorVersion = 12;
         private const int AfterPipelineOrder = 100;
 
         private static readonly Vector4 NarrowLightEdge = new(0.20f, 0.24f, 0f, 0f);
@@ -39,6 +41,11 @@ namespace NightHotel.ProjectTools.Environment
         private static readonly string[] NarrowSurfaces =
         {
             "CounterBell", "DeskLamp", "FloorLamp", "CeilingLamp",
+        };
+
+        private static readonly string[] OpenEndedModules =
+        {
+            "CounterStraight", "DeskStraight",
         };
 
         public override uint GetVersion()
@@ -91,6 +98,7 @@ namespace NightHotel.ProjectTools.Environment
             material.SetVector(LightEdgeProperty, isWide ? WideLightEdge : NarrowLightEdge);
             material.SetFloat(GlossShineProperty, isWide ? WideGlossShine : NarrowGlossShine);
             material.SetFloat(WorldTileProperty, material.name == WorldMappedFloor ? FloorTileMeters : MeshMapped);
+            material.SetFloat(CullProperty, (float)(StartsWithAny(material.name, OpenEndedModules) ? CullMode.Off : CullMode.Back));
             if (!isEmissive)
             {
                 material.SetColor(EmissionColorProperty, Color.black);
