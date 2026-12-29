@@ -55,6 +55,15 @@ The request with the highest `MusicPriority` plays; among equal priorities the n
 
 `AudioSnapshot` wraps a mixer snapshot other than the mixer's start snapshot. `PushSnapshot` returns a `SnapshotHandle`; while snapshots of one mixer are pushed, the mixer blends them with equal weights, and when the last is released it returns to the start snapshot.
 
+## Timeline
+
+Assembly `DanWRTools.Audio.Timeline`. Put `TimelineAudio` on the `PlayableDirector` object (it needs injection) and bind both tracks to it.
+
+- **Sound Event Track**: each clip plays its `SoundEvent` when the playhead enters it, 2D or at the clip's emitter (the bound object when the emitter is empty). With **Stop At Clip End** the sound stops, with an optional fade, when the playhead leaves the clip; use it for loops.
+- **Music Track**: each clip holds a music request (default priority `Cutscene`) while the playhead is inside it and releases it on leaving, so the music under the cutscene comes back by itself.
+
+Pausing the director keeps sounds and requests; scrubbing in Edit mode plays nothing.
+
 ## Listener
 
 The backend owns the only `AudioListener`, on a persistent `[Audio Listener]` object, so there is always exactly one and scene loads never leave a gap. Scenes must not add their own `AudioListener`. `AudioListenerTarget` on a camera moves the listener onto that camera while it is enabled; the most recently enabled target wins, and without a target the listener stays where it was (enough for 2D menu audio). Code can do the same with `AddListenerTarget` / `RemoveListenerTarget`.

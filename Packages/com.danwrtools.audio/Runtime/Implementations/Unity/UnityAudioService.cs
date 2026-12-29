@@ -10,7 +10,6 @@ namespace DanWRTools.Audio.Implementations.Unity
         private const int MaxVoices = 128;
         private const float FullVolume = 1f;
         private const double PlayImmediately = 0d;
-        private const float NoFade = 0f;
 
         private readonly AudioSourcePool _pool = new();
         private readonly AudioMixState _mix = new();
@@ -29,22 +28,22 @@ namespace DanWRTools.Audio.Implementations.Unity
             _music = new UnityMusicPlayer(PlayMusicLayer);
         }
 
-        public SoundHandle Play(SoundEvent soundEvent)
+        public SoundHandle Play(SoundEvent soundEvent, float fadeInSeconds = 0f)
         {
             if (soundEvent && soundEvent.Is3D)
             {
                 Debug.LogWarning($"{soundEvent.name} is 3D but was played without a position; it plays at the world origin.", soundEvent);
             }
 
-            return Start(soundEvent, Vector3.zero, null, PlayImmediately, NoFade);
+            return Start(soundEvent, Vector3.zero, null, PlayImmediately, fadeInSeconds);
         }
 
-        public SoundHandle Play(SoundEvent soundEvent, Vector3 position)
+        public SoundHandle Play(SoundEvent soundEvent, Vector3 position, float fadeInSeconds = 0f)
         {
-            return Start(soundEvent, position, null, PlayImmediately, NoFade);
+            return Start(soundEvent, position, null, PlayImmediately, fadeInSeconds);
         }
 
-        public SoundHandle Play(SoundEvent soundEvent, Transform target)
+        public SoundHandle Play(SoundEvent soundEvent, Transform target, float fadeInSeconds = 0f)
         {
             if (!target)
             {
@@ -52,7 +51,7 @@ namespace DanWRTools.Audio.Implementations.Unity
                 return SoundHandle.Invalid;
             }
 
-            return Start(soundEvent, target.position, target, PlayImmediately, NoFade);
+            return Start(soundEvent, target.position, target, PlayImmediately, fadeInSeconds);
         }
 
         public bool IsPlaying(SoundHandle handle)

@@ -4,11 +4,11 @@ namespace DanWRTools.Audio
 {
     public interface IAudioService
     {
-        public SoundHandle Play(SoundEvent soundEvent);
+        public SoundHandle Play(SoundEvent soundEvent, float fadeInSeconds = 0f);
 
-        public SoundHandle Play(SoundEvent soundEvent, Vector3 position);
+        public SoundHandle Play(SoundEvent soundEvent, Vector3 position, float fadeInSeconds = 0f);
 
-        public SoundHandle Play(SoundEvent soundEvent, Transform target);
+        public SoundHandle Play(SoundEvent soundEvent, Transform target, float fadeInSeconds = 0f);
 
         public bool IsPlaying(SoundHandle handle);
 
