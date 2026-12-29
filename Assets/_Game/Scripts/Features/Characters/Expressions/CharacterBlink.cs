@@ -1,6 +1,11 @@
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using PrimeTween;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UniVRM10;
+using Random = UnityEngine.Random;
 
 namespace NightHotel.Features.Characters.Expressions
 {
@@ -12,10 +17,12 @@ namespace NightHotel.Features.Characters.Expressions
         [SerializeField, BoxGroup("Timing"), Range(0.05f, 0.5f)] private float blinkDuration = 0.15f;
         [SerializeField, BoxGroup("Timing"), Range(0.05f, 1f)] private float closeDuration = 0.2f;
 
-        private float _nextBlinkTime;
-        private float _blinkStartTime = float.NegativeInfinity;
-        private bool _isClosed;
+        private CancellationTokenSource _lifetime;
+        private Tween _blinkTween;
+        private Tween _closeTween;
+        private float _blinkWeight;
         private float _closedWeight;
+        private bool _isClosed;
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -26,49 +33,86 @@ namespace NightHotel.Features.Characters.Expressions
 
         public void Blink()
         {
-            _blinkStartTime = Time.time;
-            ScheduleNextBlink();
+            _blinkTween.Stop();
+            _blinkTween = Tween.Custom(this, 0f, 1f, blinkDuration * 0.5f, (blink, weight) => blink.SetBlinkWeight(weight), cycles: 2, cycleMode: CycleMode.Yoyo);
         }
 
         public void CloseEyes()
         {
             _isClosed = true;
+            FadeClosed(1f);
         }
 
         public void OpenEyes()
         {
             _isClosed = false;
-            ScheduleNextBlink();
+            FadeClosed(0f);
         }
 
         private void OnEnable()
         {
-            ScheduleNextBlink();
+            _lifetime = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
+            RunAsync(_lifetime.Token).Forget();
         }
 
         private void OnDisable()
         {
+            _lifetime.Cancel();
+            _lifetime.Dispose();
+            _lifetime = null;
+            _blinkTween.Stop();
+            _closeTween.Stop();
             _isClosed = false;
+            _blinkWeight = 0f;
             _closedWeight = 0f;
-            vrmInstance.Runtime.Expression.SetWeight(ExpressionKey.Blink, 0f);
+            ApplyWeight();
         }
 
-        private void Update()
+        private async UniTaskVoid RunAsync(CancellationToken cancellationToken)
         {
-            if (!_isClosed && Time.time >= _nextBlinkTime)
+            while (true)
             {
-                Blink();
+                var pause = TimeSpan.FromSeconds(Random.Range(interval.x, interval.y));
+                if (await UniTask.Delay(pause, cancellationToken: cancellationToken).SuppressCancellationThrow())
+                {
+                    return;
+                }
+
+                if (!_isClosed)
+                {
+                    Blink();
+                }
+            }
+        }
+
+        private void FadeClosed(float targetWeight)
+        {
+            _closeTween.Stop();
+            float duration = Mathf.Abs(targetWeight - _closedWeight) * closeDuration;
+            if (duration <= 0f)
+            {
+                SetClosedWeight(targetWeight);
+                return;
             }
 
-            _closedWeight = Mathf.MoveTowards(_closedWeight, _isClosed ? 1f : 0f, Time.deltaTime / closeDuration);
-            float progress = (Time.time - _blinkStartTime) / blinkDuration;
-            float blinkWeight = progress is >= 0f and <= 1f ? 1f - Mathf.Abs(progress * 2f - 1f) : 0f;
-            vrmInstance.Runtime.Expression.SetWeight(ExpressionKey.Blink, Mathf.Max(blinkWeight, _closedWeight));
+            _closeTween = Tween.Custom(this, _closedWeight, targetWeight, duration, (blink, weight) => blink.SetClosedWeight(weight));
         }
 
-        private void ScheduleNextBlink()
+        private void SetBlinkWeight(float weight)
         {
-            _nextBlinkTime = Time.time + Random.Range(interval.x, interval.y);
+            _blinkWeight = weight;
+            ApplyWeight();
+        }
+
+        private void SetClosedWeight(float weight)
+        {
+            _closedWeight = weight;
+            ApplyWeight();
+        }
+
+        private void ApplyWeight()
+        {
+            vrmInstance.Runtime.Expression.SetWeight(ExpressionKey.Blink, Mathf.Max(_blinkWeight, _closedWeight));
         }
     }
 }

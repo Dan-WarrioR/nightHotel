@@ -1,6 +1,10 @@
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
 using UltEvents;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace NightHotel.Features.Timing
 {
@@ -9,31 +13,38 @@ namespace NightHotel.Features.Timing
         [SerializeField, MinMaxSlider(0.1f, 60f, true)] private Vector2 interval = new(5f, 12f);
         [SerializeField] private UltEvent triggered = new();
 
-        private float _secondsUntilNext;
+        private CancellationTokenSource _lifetime;
 
         public void TriggerNow()
         {
             triggered.Invoke();
-            ScheduleNext();
         }
 
         private void OnEnable()
         {
-            ScheduleNext();
+            _lifetime = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
+            RunAsync(_lifetime.Token).Forget();
         }
 
-        private void Update()
+        private void OnDisable()
         {
-            _secondsUntilNext -= Time.deltaTime;
-            if (_secondsUntilNext <= 0f)
+            _lifetime.Cancel();
+            _lifetime.Dispose();
+            _lifetime = null;
+        }
+
+        private async UniTaskVoid RunAsync(CancellationToken cancellationToken)
+        {
+            while (true)
             {
+                var pause = TimeSpan.FromSeconds(Random.Range(interval.x, interval.y));
+                if (await UniTask.Delay(pause, cancellationToken: cancellationToken).SuppressCancellationThrow())
+                {
+                    return;
+                }
+
                 TriggerNow();
             }
-        }
-
-        private void ScheduleNext()
-        {
-            _secondsUntilNext = Random.Range(interval.x, interval.y);
         }
     }
 }
