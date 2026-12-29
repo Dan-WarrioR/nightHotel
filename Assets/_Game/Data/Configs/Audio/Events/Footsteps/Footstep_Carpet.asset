@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f1e065fab53ac4896b6c507decaf9d, type: 3}
+  m_Name: Footstep_Carpet
+  m_EditorClassIdentifier: DanWRTools.Audio::DanWRTools.Audio.SoundEvent
+  clips:
+  - {fileID: 8300000, guid: 6150c1d6d9b9ae045bc4b3c9b922f0b1, type: 3}
+  - {fileID: 8300000, guid: fa90dc3fc706c724084e532168499bc8, type: 3}
+  - {fileID: 8300000, guid: e5618dc681309e943a09484fbbf6b943, type: 3}
+  - {fileID: 8300000, guid: a011f9a432c0f484a97d8dd9baf3c010, type: 3}
+  - {fileID: 8300000, guid: c11b8181490597d4980d556885b9fc22, type: 3}
+  - {fileID: 8300000, guid: b5bd544261da6d74a8e39e7258b0cb55, type: 3}
+  - {fileID: 8300000, guid: 0baa507b4998ef343be0be65611fd8f5, type: 3}
+  - {fileID: 8300000, guid: 53845992a9dbad348afed6427154991b, type: 3}
+  - {fileID: 8300000, guid: dd3886e753d0ea74d82be4a5a4ad5e96, type: 3}
+  - {fileID: 8300000, guid: 11836e7f291cc414999021c0a63c984d, type: 3}
+  clipSelection: 0
+  loop: 0
+  bus: {fileID: 11400000, guid: 1d313abc064cf10479835174f4aec24a, type: 2}
+  volume: 0.45
+  volumeVariation: 0.2
+  pitch: 1
+  pitchVariation: 0.06
+  priority: 128
+  is3D: 1
+  minDistance: 1
+  maxDistance: 15
+  rolloff: 1
+  maxInstances: 0
+  cooldown: 0
+  parameterCurves: []
