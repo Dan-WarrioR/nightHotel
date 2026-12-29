@@ -16,6 +16,7 @@ namespace NightHotel.Features.Characters
         private static readonly int IsMovingHash = Animator.StringToHash("IsMoving");
         private static readonly int ExertionHash = Animator.StringToHash("Exertion");
         private static readonly int LookPitchHash = Animator.StringToHash("LookPitch");
+        private static readonly int FeetUpHash = Animator.StringToHash("FeetUp");
         private const float LookTargetDistance = 10f;
         private const float MinMovingSpeed = 0.05f;
         private const float SideAngle = 90f;
@@ -37,6 +38,7 @@ namespace NightHotel.Features.Characters
         [SerializeField, BoxGroup("Turn In Place")] private float followSmoothTime = 0.12f;
         [SerializeField, BoxGroup("Turn In Place"), Range(0f, 1f)] private float upperBodyFollow = 0.6f;
         [SerializeField, BoxGroup("Turn In Place")] private float upperBodyLockDuration = 0.25f;
+        [SerializeField, BoxGroup("Seated")] private float feetUpSmoothTime = 0.4f;
         [SerializeField, BoxGroup("Breathing")] private float exertingSpeed = 3f;
         [SerializeField, BoxGroup("Breathing")] private float exertionRiseTime = 5f;
         [SerializeField, BoxGroup("Breathing")] private float exertionRecoveryTime = 8f;
@@ -46,6 +48,7 @@ namespace NightHotel.Features.Characters
         [SerializeField, BoxGroup("Look At"), Range(0f, 1f)] private float lookClampWeight = 0.5f;
 
         public bool IsUpperBodyLocked { get; set; }
+        public float FeetUpBlend => _feetUp;
 
         private readonly List<Transform> _spineBones = new();
         private Transform _head;
@@ -60,6 +63,8 @@ namespace NightHotel.Features.Characters
         private float _yawOffset;
         private float _exertion;
         private float _upperBodyLock;
+        private float _feetUp;
+        private float _feetUpVelocity;
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -73,6 +78,7 @@ namespace NightHotel.Features.Characters
             turnSettleAngle = Mathf.Min(turnSettleAngle, turnThreshold);
             turnDegreesPerSecond = Mathf.Max(1f, turnDegreesPerSecond);
             followSmoothTime = Mathf.Max(0.01f, followSmoothTime);
+            feetUpSmoothTime = Mathf.Max(0.01f, feetUpSmoothTime);
             exertionRiseTime = Mathf.Max(0.01f, exertionRiseTime);
             exertionRecoveryTime = Mathf.Max(0.01f, exertionRecoveryTime);
         }
@@ -126,6 +132,8 @@ namespace NightHotel.Features.Characters
             _exertion = Mathf.Clamp01(_exertion + exertionRate * deltaTime);
             _upperBodyLock = Mathf.MoveTowards(_upperBodyLock, IsUpperBodyLocked ? 1f : 0f, deltaTime / Mathf.Max(upperBodyLockDuration, Mathf.Epsilon));
             _bodyTurn = Mathf.SmoothDampAngle(_bodyTurn, targetBodyTurn, ref _bodyTurnVelocity, bodyTurnSmoothTime, Mathf.Infinity, deltaTime);
+            float targetFeetUp = seating.IsFeetUp ? 1f : 0f;
+            _feetUp = Mathf.SmoothDamp(_feetUp, targetFeetUp, ref _feetUpVelocity, feetUpSmoothTime, Mathf.Infinity, deltaTime);
             animator.SetFloat(MoveSpeedHash, _isMovingBackward ? -speed : Mathf.Max(speed, stepSpeed), moveDampTime, deltaTime);
             animator.SetFloat(MoveXHash, localVelocity.x, moveDampTime, deltaTime);
             animator.SetFloat(MoveZHash, localVelocity.z, moveDampTime, deltaTime);
@@ -133,6 +141,7 @@ namespace NightHotel.Features.Characters
             animator.SetFloat(LookPitchHash, look.Pitch);
             animator.SetBool(IsCrouchingHash, movement.IsCrouching);
             animator.SetBool(IsSeatedHash, seating.IsSeated);
+            animator.SetFloat(FeetUpHash, _feetUp);
             animator.SetBool(IsMovingHash, isMoving || stepSpeed > 0f);
         }
 
@@ -145,7 +154,7 @@ namespace NightHotel.Features.Characters
 
         private void LateUpdate()
         {
-            float spineTurn = -_bodyTurn - _yawOffset * Mathf.Lerp(upperBodyFollow, 1f, _upperBodyLock);
+            float spineTurn = -_bodyTurn - _yawOffset * Mathf.Lerp(upperBodyFollow, 1f, _upperBodyLock) * (1f - _feetUp);
             if (Mathf.Approximately(_bodyTurn, 0f) && Mathf.Approximately(spineTurn, 0f))
             {
                 return;
@@ -166,8 +175,8 @@ namespace NightHotel.Features.Characters
             float stepSpeed = 0f;
             if (seating.IsSeated)
             {
-                _bodyYaw = rootYaw;
-                _bodyYawVelocity = 0f;
+                float seatedYaw = seating.IsFeetUp ? seating.FacingYaw : rootYaw;
+                _bodyYaw = Mathf.SmoothDampAngle(_bodyYaw, seatedYaw, ref _bodyYawVelocity, followSmoothTime, Mathf.Infinity, deltaTime);
                 _isTurningInPlace = false;
             }
             else if (isMoving)

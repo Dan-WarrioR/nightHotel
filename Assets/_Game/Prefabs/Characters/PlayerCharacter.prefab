@@ -30,7 +30,39 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3923353076230846071}
+  - {fileID: 8763673603133728211}
   m_Father: {fileID: 6825261872728658701}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2738869824288481291
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8763673603133728211}
+  m_Layer: 0
+  m_Name: FeetUpCupPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8763673603133728211
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2738869824288481291}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.03138494, y: 0.026464999, z: -0.70330054, w: 0.70970625}
+  m_LocalPosition: {x: 0.15289667, y: -0.19137695, z: 0.185}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5591870824340065043}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7091066913061167887
 GameObject:
@@ -190,6 +222,10 @@ MonoBehaviour:
   steadiness: 0.7
   steadySharpness: 4
   steadyFadeDuration: 0.2
+  feetUpHoldPoint: {fileID: 8763673603133728211}
+  feetUpHoldBlendDuration: 0.4
+  feetUpHoldPitchRange: {x: -30, y: 15}
+  initialItem: {fileID: 0}
 --- !u!1 &8356248487664870835
 GameObject:
   m_ObjectHideFlags: 0
@@ -395,7 +431,10 @@ MonoBehaviour:
   movement: {fileID: 1509441576921022133}
   look: {fileID: 4675637527543259109}
   characterController: {fileID: 2765764080450509765}
+  body: {fileID: 1214326298476040996}
+  ik: {fileID: 3175776300418950253}
   initialSeat: {fileID: 0}
+  startWithFeetUp: 0
 --- !u!114 &1752561923851201449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1195,6 +1234,7 @@ MonoBehaviour:
   followSmoothTime: 0.12
   upperBodyFollow: 0.6
   upperBodyLockDuration: 0.25
+  feetUpSmoothTime: 0.4
   exertingSpeed: 3
   exertionRiseTime: 5
   exertionRecoveryTime: 8

@@ -2,6 +2,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using NightHotel.Features.Characters.IK;
 using NightHotel.Features.Characters.IK.Data;
+using NightHotel.Features.Characters.IK.Solver;
 using NightHotel.Features.Interaction;
 using PrimeTween;
 using Sirenix.OdinInspector;
@@ -25,6 +26,10 @@ namespace NightHotel.Features.Characters
         [SerializeField, BoxGroup("Steadiness"), Range(0f, 1f)] private float steadiness = 0.7f;
         [SerializeField, BoxGroup("Steadiness")] private float steadySharpness = 4f;
         [SerializeField, BoxGroup("Steadiness")] private float steadyFadeDuration = 0.2f;
+        [SerializeField, BoxGroup("Feet Up")] private Transform feetUpHoldPoint;
+        [SerializeField, BoxGroup("Feet Up")] private float feetUpHoldBlendDuration = 0.4f;
+        [SerializeField, BoxGroup("Feet Up"), MinMaxSlider(-89f, 89f, true)] private Vector2 feetUpHoldPitchRange = new(-30f, 15f);
+        [SerializeField, BoxGroup("Start")] private HoldableItem initialItem;
 
         public HoldableItem Item { get; private set; }
         public bool IsHolding => Item != null;
@@ -36,6 +41,7 @@ namespace NightHotel.Features.Characters
         private bool _isTakingInHand;
         private CancellationTokenSource _handLifetime;
         private HandSteadiness _steadiness;
+        private float _feetUpHoldWeight;
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -47,6 +53,7 @@ namespace NightHotel.Features.Characters
             steadySharpness = Mathf.Max(0.01f, steadySharpness);
             steadyFadeDuration = Mathf.Max(0.01f, steadyFadeDuration);
             lowerDuration = Mathf.Max(0.01f, lowerDuration);
+            feetUpHoldBlendDuration = Mathf.Max(0.01f, feetUpHoldBlendDuration);
         }
 #endif
 
@@ -127,6 +134,10 @@ namespace NightHotel.Features.Characters
             var hand = character.IK.GetFrame(ItemHand);
             Debug.Assert(hand != null, $"{name}: the item hand has no frame.", this);
             _steadiness = new HandSteadiness(character.Look.CameraTarget, hand);
+            if (initialItem)
+            {
+                Hold(initialItem);
+            }
         }
 
         private void LateUpdate()
@@ -139,12 +150,39 @@ namespace NightHotel.Features.Characters
 
             bool isItemInHand = IsHolding && Item.HandGrip && !_isTakingInHand && !IsUsing;
             bool isFullyRaised = Mathf.Approximately(animator.GetLayerWeight(_layerIndex), 1f);
+            bool isHeldAtFeetUpPoint = isItemInHand && isFullyRaised && feetUpHoldPoint && character.Seating.IsFeetUp;
+            _feetUpHoldWeight = Mathf.MoveTowards(_feetUpHoldWeight, isHeldAtFeetUpPoint ? 1f : 0f, Time.deltaTime / feetUpHoldBlendDuration);
+            if (_feetUpHoldWeight > 0f)
+            {
+                _steadiness.Reset();
+                HoldAtFeetUpPoint();
+                return;
+            }
+
             _steadiness.Apply(isItemInHand && isFullyRaised, steadiness, steadySharpness, steadyFadeDuration, Time.deltaTime);
         }
 
         private void OnDestroy()
         {
             CancelHand();
+        }
+
+        private void HoldAtFeetUpPoint()
+        {
+            var hand = character.IK.GetFrame(ItemHand);
+            var view = character.Look.CameraTarget;
+            float pitch = Mathf.Clamp(character.Look.Pitch, feetUpHoldPitchRange.x, feetUpHoldPitchRange.y);
+            var holdRotation = view.parent.rotation * Quaternion.Euler(pitch, 0f, 0f);
+            Vector3 holdPosition = view.position + holdRotation * feetUpHoldPoint.localPosition;
+            var goal = new IKGoal
+            {
+                Position = Vector3.Lerp(hand.AnchorPosition, holdPosition, _feetUpHoldWeight),
+                Rotation = Quaternion.Slerp(hand.AnchorRotation, holdRotation * feetUpHoldPoint.localRotation, _feetUpHoldWeight),
+                Hint = hand.MiddleBone.position,
+                Weight = 1f,
+                RotationWeight = 1f,
+            };
+            IKLimbSolver.Solve(hand, goal, null, null, IKAnchor.Palm);
         }
 
         private async UniTaskVoid TakeInHandAsync(HoldableItem item)
