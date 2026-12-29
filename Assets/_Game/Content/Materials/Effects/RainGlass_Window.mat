@@ -25,14 +25,14 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _BeadDensity: 22
-    - _FogAmount: 0.65
+    - _BeadDensity: 28
+    - _FogAmount: 0.75
     - _FogBlur: 4
     - _RainAmount: 1
     - _RainSpeed: 1
     - _ReflectionStrength: 0.35
     - _Refraction: 0.035
-    - _RunColumns: 9
+    - _RunColumns: 13
     - _RunHeight: 1.4
     - _Smoothness: 0.92
     m_Colors:
