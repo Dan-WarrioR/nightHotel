@@ -69,6 +69,19 @@ Empty folders are tracked only through their `.meta`; Unity 6.3 recreates a miss
 - Every room scene has a `RoomScope` (`DevRoomLifetimeScope`, child of the hub `GameplayLifetimeScope`) that auto-injects the room root, and one return pad (`DevTeleportPad` with an empty room name). Spawning on a pad disarms it until the player steps off.
 - A room scene can be played on its own: its `RoomScope` loads `DevHub` (its **Hub Scene** field) when the hub is missing, and the hub adopts the open room and puts the player on its return pad.
 - New room: new scene in `Scenes/DevRooms`, room root + `RoomScope` (Hub Scene = `DevHub`) + return pad, add it to Build Settings and to the `DevHub` room list, add a hub pad. Console: `rooms`, `room <name>`, `room hub`.
+- Fastest start: `AssetDatabase.CopyAsset` of a small room (`DevRoom_Scale`), rename the `Zone_` root, delete its content, keep floor, walls and return pad; the copied `RoomScope` keeps its auto-inject and Hub Scene references.
+- Rooms sit side by side along +X. The hub `Plane` collider only covers about +-50 m around the origin, and some room floors (e.g. `DevRoom_Scale`) are render-only and rely on it, so a room placed farther away needs its own floor collider (a `BoxCollider` with its top at the floor surface, or `ColliderVolume`) and colliders on every wall.
+- Test stations are `PressButtonStand` prefab instances: set the label text and wire `pressed` to the component methods under test. Do not write a script for a station.
+
+## Building blocks (compose before coding)
+
+Build behaviour by combining existing components and prefabs and wiring them with UltEvents in the inspector, like a puzzle. A new script is only for logic no existing piece covers; then make it a small reusable component with public methods, not a one-off script for one object. Look through this list (and `Prefabs/`) before writing code.
+
+- Prefabs, `Prefabs/Environment/Prototype`: `PressButtonStand` (pedestal button pressed by hand IK, `pressed` UltEvent, outline, label), `ColliderVolume` (invisible solid box), `TriggerVolume` (invisible trigger box). Their `Visual` child is on layer `DebugVisual`.
+- Triggers and input: `PressButton` (`pressed`), `InteractionFocusEvents` (`focusStarted`/`focusEnded`), `GameTagEventBusDispatcher` (HTags tag to UltEvent and `RaiseTag` from UltEvent), `DialogueInteractable`, `PoseInteractable`, `PickableItem`, `HoldableItem`, `DoorLock`.
+- Effects with public `FadeIn`/`FadeOut`/`Toggle`-style methods: `VolumeWeightFader` (post FX volume), `MaterialPropertyFader` (`TurnOn`/`TurnOff`), `AnomalyPropertyFader`, `AnomalyDissolve` (`DissolveOut`/`DissolveIn`/`ToggleDissolve`), `DarknessSource` (`Spread`/`Recede`/`Toggle`), `LookAwaySwap` (`Arm`/`Disarm`/`Toggle`), `InteractionOutline`, `Billboard`.
+- Audio (`Packages/com.danwrtools.audio`, see its README): `SoundEmitter` (`Play`/`Stop`), `MusicRequest` (`Request`/`Release`), `AmbienceZone`, `RandomSoundScheduler` (`PlayNow`), `AudioListenerTarget` (on cameras; scenes never get their own `AudioListener`), `TimelineAudio` with the Sound Event and Music Timeline tracks.
+- Unity built-ins are blocks too: `PlayableDirector.Play`, `GameObject.SetActive`, `Behaviour.enabled`, `Animator` triggers.
 
 ## Rendering
 
