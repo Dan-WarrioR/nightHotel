@@ -7,7 +7,7 @@ namespace NightHotel.Features.Characters.IK.Solver
     public sealed class LimbFrame
     {
         public const int ThumbIndex = 0;
-        private const int IndexFingerIndex = 1;
+        public const int IndexFingerIndex = 1;
         private const int MiddleFingerIndex = 2;
         private const int LittleFingerIndex = 4;
         private const float PalmCenterFraction = 0.5f;
@@ -125,9 +125,27 @@ namespace NightHotel.Features.Characters.IK.Solver
             return targetRotation * _inverseLocalFrame;
         }
 
+        public bool TryGetLocalFingertip(int fingerIndex, out Vector3 localFingertip)
+        {
+            Debug.Assert(HasFingers, "Limb has no fingers.");
+            localFingertip = Vector3.zero;
+            if (!TryGetFingerSegment(fingerIndex, HandPose.JointsPerFinger - 1, out _, out Vector3 fingertip))
+            {
+                return false;
+            }
+
+            localFingertip = EndBone.InverseTransformPoint(fingertip);
+            return true;
+        }
+
         public Vector3 GetBonePosition(Vector3 anchorPosition, Quaternion boneRotation)
         {
-            return anchorPosition - boneRotation * Vector3.Scale(_localAnchor, EndBone.lossyScale);
+            return GetBonePosition(anchorPosition, boneRotation, _localAnchor);
+        }
+
+        public Vector3 GetBonePosition(Vector3 anchorPosition, Quaternion boneRotation, Vector3 localAnchor)
+        {
+            return anchorPosition - boneRotation * Vector3.Scale(localAnchor, EndBone.lossyScale);
         }
 
         public Vector3 GetDefaultHint(Vector3 endPosition, Vector3 hintOffset)

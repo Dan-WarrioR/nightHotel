@@ -54,7 +54,7 @@ namespace NightHotel.ProjectTools.IK
                 }
 
                 var goal = entry.Evaluate(IKTarget.At(entry.Target), new IKGoalContext(frame, pose), _characterIK.GetHintOffset(entry.Limb), FullWeight, FullWeight);
-                IKLimbSolver.Solve(frame, goal, entry.HandPose, entry.WrapSurface);
+                IKLimbSolver.Solve(frame, goal, entry.HandPose, entry.WrapSurface, entry.Anchor);
             }
 
             DrawGhost();

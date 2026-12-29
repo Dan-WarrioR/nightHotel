@@ -13,6 +13,7 @@ namespace NightHotel.Features.Characters.IK.Poses
     {
         [SerializeField] private AvatarIKGoal limb = AvatarIKGoal.RightHand;
         [SerializeField, Required] private Transform target;
+        [SerializeField] private IKAnchor anchor = IKAnchor.Palm;
         [SerializeField] private Transform hint;
         [SerializeField] private HandPose handPose;
         [SerializeField] private Collider wrapSurface;
@@ -20,6 +21,7 @@ namespace NightHotel.Features.Characters.IK.Poses
 
         public AvatarIKGoal Limb => limb;
         public Transform Target => target;
+        public IKAnchor Anchor => anchor;
         public HandPose HandPose => handPose;
         public Collider WrapSurface => wrapSurface;
 

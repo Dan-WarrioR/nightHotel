@@ -169,7 +169,7 @@ namespace NightHotel.Features.Characters.IK
                 var frame = _frames[limbIndex];
                 var goal = handle.EvaluateGoal(entryIndex, frame, GetHintOffset((AvatarIKGoal)limbIndex));
                 var entry = handle.Pose.Entries[entryIndex];
-                IKLimbSolver.Solve(frame, goal, entry.HandPose, entry.WrapSurface);
+                IKLimbSolver.Solve(frame, goal, entry.HandPose, entry.WrapSurface, entry.Anchor);
             }
         }
 

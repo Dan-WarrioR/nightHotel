@@ -10,18 +10,29 @@ namespace NightHotel.Features.Characters.IK.Solver
         private const float MaxReachFraction = 0.9999f;
         private const int WrapSearchSteps = 6;
 
-        public static void Solve(LimbFrame frame, in IKGoal goal, HandPose handPose, Collider wrapSurface)
+        public static void Solve(LimbFrame frame, in IKGoal goal, HandPose handPose, Collider wrapSurface, IKAnchor anchor)
         {
             Debug.Assert(frame != null, "IK limb frame is null.");
+            bool isFingertipAnchor = anchor == IKAnchor.IndexFingertip && frame.HasFingers;
+            Debug.Assert(!isFingertipAnchor || wrapSurface == null, "A fingertip anchor shapes the fingers before the arm moves, so it cannot wrap a surface.");
+            bool hasHandPose = handPose != null && frame.HasFingers && goal.Grip > 0f;
+            if (hasHandPose && isFingertipAnchor)
+            {
+                ApplyHandPose(frame, handPose, Mathf.Clamp01(goal.Grip), null);
+            }
+
             if (goal.Weight > 0f)
             {
                 Quaternion boneRotation = frame.GetBoneRotation(goal.Rotation);
-                SolveChain(frame, frame.GetBonePosition(goal.Position, boneRotation), goal.Hint, Mathf.Clamp01(goal.Weight));
+                Vector3 bonePosition = isFingertipAnchor && frame.TryGetLocalFingertip(LimbFrame.IndexFingerIndex, out Vector3 localFingertip)
+                    ? frame.GetBonePosition(goal.Position, boneRotation, localFingertip)
+                    : frame.GetBonePosition(goal.Position, boneRotation);
+                SolveChain(frame, bonePosition, goal.Hint, Mathf.Clamp01(goal.Weight));
                 var endBone = frame.EndBone;
                 endBone.rotation = Quaternion.Slerp(endBone.rotation, boneRotation, Mathf.Clamp01(goal.RotationWeight));
             }
 
-            if (handPose != null && frame.HasFingers && goal.Grip > 0f)
+            if (hasHandPose && !isFingertipAnchor)
             {
                 ApplyHandPose(frame, handPose, Mathf.Clamp01(goal.Grip), wrapSurface);
             }

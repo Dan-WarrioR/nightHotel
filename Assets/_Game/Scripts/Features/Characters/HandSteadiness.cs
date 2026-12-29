@@ -57,7 +57,7 @@ namespace NightHotel.Features.Characters
                 Weight = 1f,
                 RotationWeight = 1f,
             };
-            IKLimbSolver.Solve(_hand, goal, null, null);
+            IKLimbSolver.Solve(_hand, goal, null, null, IKAnchor.Palm);
         }
     }
 }

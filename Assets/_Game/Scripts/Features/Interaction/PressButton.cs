@@ -15,6 +15,7 @@ namespace NightHotel.Features.Interaction
     public sealed class PressButton : MonoBehaviour, IInteractable
     {
         private const int HandEntryIndex = 0;
+        private const float FullGrip = 1f;
         private const float MinFacingSqrDistance = 0.0001f;
 
         [SerializeField, Required, FoldoutGroup("References")] private IKPose pressPose;
@@ -79,12 +80,12 @@ namespace NightHotel.Features.Interaction
         {
             try
             {
-                await handle.BlendInAsync(cancellationToken);
+                await UniTask.WhenAll(handle.BlendInAsync(cancellationToken), handle.GripAsync(FullGrip, pressPose.BlendIn, cancellationToken));
                 await MoveAsync(handle, hoverHeight, -pressDepth, tap, cancellationToken);
                 pressed.Invoke();
                 await UniTask.Delay(TimeSpan.FromSeconds(holdDuration), cancellationToken: cancellationToken).AttachExternalCancellation(handle.Token);
                 await MoveAsync(handle, -pressDepth, hoverHeight, lift, cancellationToken);
-                await handle.BlendOutAsync(cancellationToken);
+                await UniTask.WhenAll(handle.BlendOutAsync(cancellationToken), handle.GripAsync(0f, pressPose.BlendOut, cancellationToken));
             }
             catch (OperationCanceledException) when (handle.IsReleased && !cancellationToken.IsCancellationRequested)
             {
