@@ -84,6 +84,15 @@ Build behaviour by combining existing components and prefabs and wiring them wit
 - Surfaces: `CharacterFootsteps` (on a humanoid's model, next to `CharacterFootPlacement`) detects foot plants from the foot bones and asks `Data/Configs/Surfaces/SurfaceLibrary` which `SurfaceType` the material under the foot is. Each `SurfaceType` (`Surface_Carpet`, `Surface_Tile`) lists its own materials; the library only lists the surface types and the default one. Walkable floor models are imported with **Generate Colliders** so the ray hits the visible mesh; a new floor material goes into its surface's material list (include the model's embedded material as well as the `.mat` used in scenes). `SurfaceOverride` on a trigger volume or collider forces a surface where the material cannot tell.
 - Unity built-ins are blocks too: `PlayableDirector.Play`, `GameObject.SetActive`, `Behaviour.enabled`, `Animator` triggers.
 
+## Audio
+
+- Embedded package `Packages/com.danwrtools.audio` (README there): game code only uses `IAudioService`, `SoundEvent`/`MusicTrack`/`AudioBus`/`AudioParameter`/`AudioSnapshot` assets and the handles. The backend is registered by `Features/Audio/AudioInstaller` from `CoreLifetimeScope`; switching to FMOD means a new `Implementations/Fmod` backend and one line in that installer.
+- Story and gameplay audio go through HTags: `Data/Configs/Audio/AudioTagReactions` maps a `GameTag` to a music request/release, a snapshot push/release, a 2D sound, or (float tags) a global parameter such as `Tension`. Add tags in `GameTag.asset`, generate code, then add reactions; no audio code in the story scripts.
+- Music: `RequestMusic(track, priority)` returns a handle; the highest `MusicPriority` (`Ambient < Level < Event < Cutscene`) plays and releasing brings back the next one. `Corridors` blends its Calm/Tense layers with the `Tension` parameter.
+- Levels: set `SoundEvent` volumes from the measured RMS of the clip, not by ear in isolation. Current targets: room tone -50 dB, distant traffic -46, rain bed -52, window rain -46, lamp hum -44, clock about -43, thunder -26; Music group -16 dB in `MainMixer`. Quiet, steady beds; loud only for accents.
+- Assets: clips in `Content/Audio` (`Ambience`, `Music`, `SFX/<Category>`), events in `Data/Configs/Audio/Events/<Category>`, mixer in `Data/Settings/Audio`. Pixabay blocks scripted downloads (the user downloads files to `Downloads`); Kenney.nl CC0 packs can be fetched.
+- Dev console: `music <track|off>`, `snapshot <name>`, `audioparam <name> <value>` (assets listed in `DevConsoleConfig`). `DevRoom_Audio` has stands for music, cutscene, bell, loops and storm, two ambience zones and test floors.
+
 ## Rendering
 
 - The player is first person with a visible VRM body (UniVRM first-person setup, run by `CharacterFirstPersonView`): Face/Hair/full Body go on layer 10 `VRMThirdPersonOnly`, a headless body copy on layer 9 `VRMFirstPersonOnly`. The player camera excludes layer 10; every other camera (mirrors, cutscenes, security cams) must exclude layer 9, or it renders the body twice.
