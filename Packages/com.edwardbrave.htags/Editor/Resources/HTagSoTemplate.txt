@@ -9,6 +9,7 @@ $BeginNamespace$
 [Serializable]
 public class $FileName$So : BaseHTagSo
 {
+    [NonSerialized]
     private $FileName$ _tag;
 
     public $FileName$ Tag => _tag.IsValid ? _tag : _tag = $FileName$.RegisteredTags[tagID];
@@ -30,6 +31,7 @@ public class $FileName$SetField : BaseHTagSetField
     [SerializeField]
     private $FileName$So[] tags;
 
+    [NonSerialized]
     private $FileName$Set _tagSet;
 
     public $FileName$Set TagSet => _tagSet.IsValid

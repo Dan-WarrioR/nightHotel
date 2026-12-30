@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using NightHotel.GameData.DialogueSystem;
 using Sirenix.OdinInspector;
 using TMPro;
@@ -22,6 +23,7 @@ namespace NightHotel.Features.DialogueSystem
         [SerializeField, BoxGroup("Style"), Range(0f, 1f)] private float gradientHighlight = 0.6f;
 
         public bool IsRevealing => textAnimator.IsRevealing;
+        public Vector2 MaxTextSize => new(maxTextWidth, text.GetPreferredValues(string.Join("\n", Enumerable.Repeat(LineProbe, maxLines)), maxTextWidth, 0f).y);
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -30,7 +32,7 @@ namespace NightHotel.Features.DialogueSystem
         }
 #endif
 
-        public void Show(DialogueCharacter speaker, string markupText, Transform anchor, DialogueWindowPlacement placement, Transform view)
+        public void Show(DialogueCharacter speaker, string markupText, Transform anchor, DialogueWindowPlacement placement, Transform view, float scale)
         {
             gameObject.SetActive(true);
             Color baseColor = speaker ? speaker.Color : narratorColor;
@@ -42,7 +44,7 @@ namespace NightHotel.Features.DialogueSystem
             text.rectTransform.sizeDelta = textSize;
 
             motion.SetBounds(Vector2.zero, textSize);
-            motion.Attach(anchor, placement, view);
+            motion.Attach(anchor, placement, view, scale);
             textAnimator.Play(markup);
         }
 

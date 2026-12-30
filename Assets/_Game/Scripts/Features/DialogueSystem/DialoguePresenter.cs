@@ -25,11 +25,13 @@ namespace NightHotel.Features.DialogueSystem
             [SerializeField] private Transform anchor;
             [SerializeField] private CharacterExpressions expressions;
             [SerializeField] private CharacterHeadLook headLook;
+            [SerializeField, Range(MinWindowScale, MaxWindowScale)] private float windowScale = 1f;
 
             public DialogueCharacter Character => character;
             public Transform Anchor => anchor;
             public CharacterExpressions Expressions => expressions;
             public CharacterHeadLook HeadLook => headLook;
+            public float WindowScale => windowScale;
         }
 
         [Serializable]
@@ -37,11 +39,16 @@ namespace NightHotel.Features.DialogueSystem
         {
             [SerializeField] private string id;
             [SerializeField] private Transform anchor;
+            [SerializeField, Range(MinWindowScale, MaxWindowScale)] private float windowScale = 1f;
 
             public string Id => id;
             public Transform Anchor => anchor;
+            public float WindowScale => windowScale;
         }
 
+        private const float MinWindowScale = 0.2f;
+        private const float MaxWindowScale = 3f;
+        private const float DefaultWindowScale = 1f;
         private const string LineAnchorName = "DialogueLineAnchor";
         private const string ChoiceAnchorName = "DialogueChoiceAnchor";
 
@@ -117,10 +124,16 @@ namespace NightHotel.Features.DialogueSystem
             }
         }
 
+        public List<string> SplitToFit(string text)
+        {
+            return AcquireWindow().SplitToFit(text ?? string.Empty);
+        }
+
         public DialogueWindow ShowLine(DialogueCharacter speaker, string text, string anchorId, DialogueWindowPlacement placement)
         {
             var window = AcquireWindow();
-            window.Show(speaker, text ?? string.Empty, ResolveAnchor(speaker, anchorId, _defaultLineAnchor), placement, _view);
+            var (anchor, windowScale) = ResolveAnchor(speaker, anchorId, _defaultLineAnchor);
+            window.Show(speaker, text ?? string.Empty, anchor, placement, _view, windowScale);
             return window;
         }
 
@@ -141,7 +154,7 @@ namespace NightHotel.Features.DialogueSystem
                 optionalTexts.Add(await ResolveAsync(choice.Options[optionIndex].Text, cancellationToken));
             }
 
-            var anchor = ResolveAnchor(null, choice.Anchor, _defaultChoiceAnchor);
+            var (anchor, _) = ResolveAnchor(null, choice.Anchor, _defaultChoiceAnchor);
             int chosenIndex = await choiceGroup.ChooseAsync(primaryText, optionalTexts, anchor, choice.Placement, _view, cancellationToken);
             bool isPrimary = chosenIndex == DialogueChoiceGroup.PrimaryChoice;
             OptionChosen?.Invoke(isPrimary ? primaryText : optionalTexts[chosenIndex]);
@@ -158,6 +171,49 @@ namespace NightHotel.Features.DialogueSystem
             DestroyViewAnchor(_defaultLineAnchor);
             DestroyViewAnchor(_defaultChoiceAnchor);
         }
+
+#if UNITY_EDITOR
+        private void OnDrawGizmos()
+        {
+            if (!windowPrefab)
+            {
+                return;
+            }
+
+            var mainCamera = Camera.main;
+            var viewTransform = _view ? _view : mainCamera ? mainCamera.transform : null;
+            Vector2 frameSize = windowPrefab.MaxTextSize;
+            foreach (var speaker in speakers)
+            {
+                if (speaker.Anchor)
+                {
+                    string label = speaker.Character ? speaker.Character.DisplayName : speaker.Anchor.name;
+                    Color color = speaker.Character ? speaker.Character.Color : Color.white;
+                    DrawAnchorGizmo(speaker.Anchor, label, color, frameSize * speaker.WindowScale, viewTransform);
+                }
+            }
+
+            foreach (var namedAnchor in anchors)
+            {
+                if (namedAnchor.Anchor)
+                {
+                    DrawAnchorGizmo(namedAnchor.Anchor, namedAnchor.Id, Color.white, frameSize * namedAnchor.WindowScale, viewTransform);
+                }
+            }
+        }
+
+        private static void DrawAnchorGizmo(Transform anchor, string label, Color color, Vector2 frameSize, Transform viewTransform)
+        {
+            Vector3 frameCenter = anchor.position;
+            Vector3 viewDirection = viewTransform ? frameCenter - viewTransform.position : anchor.forward;
+            Quaternion facing = viewDirection.sqrMagnitude > Mathf.Epsilon ? Quaternion.LookRotation(viewDirection, Vector3.up) : anchor.rotation;
+            Gizmos.color = color;
+            Gizmos.matrix = Matrix4x4.TRS(frameCenter, facing, Vector3.one);
+            Gizmos.DrawWireCube(Vector3.zero, new Vector3(frameSize.x, frameSize.y, 0f));
+            Gizmos.matrix = Matrix4x4.identity;
+            UnityEditor.Handles.Label(frameCenter, label);
+        }
+#endif
 
         private async UniTask PresentChunkAsync(DialogueWindow window, Speaker speaker, int visibleCharacterCount, CancellationToken cancellationToken)
         {
@@ -238,7 +294,7 @@ namespace NightHotel.Features.DialogueSystem
             return null;
         }
 
-        private Transform ResolveAnchor(DialogueCharacter character, string anchorId, Transform fallback)
+        private (Transform Anchor, float WindowScale) ResolveAnchor(DialogueCharacter character, string anchorId, Transform fallback)
         {
             if (!string.IsNullOrWhiteSpace(anchorId))
             {
@@ -246,7 +302,7 @@ namespace NightHotel.Features.DialogueSystem
                 {
                     if (namedAnchor.Id == anchorId && namedAnchor.Anchor)
                     {
-                        return namedAnchor.Anchor;
+                        return (namedAnchor.Anchor, namedAnchor.WindowScale);
                     }
                 }
 
@@ -254,7 +310,7 @@ namespace NightHotel.Features.DialogueSystem
             }
 
             var speaker = FindSpeaker(character);
-            return speaker != null && speaker.Anchor ? speaker.Anchor : fallback;
+            return speaker != null && speaker.Anchor ? (speaker.Anchor, speaker.WindowScale) : (fallback, DefaultWindowScale);
         }
 
         private void OnAdvanceDialogue(InputAction.CallbackContext context)

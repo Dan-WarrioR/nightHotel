@@ -1,0 +1,158 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86ba54a73991dc14192cd16f319964f8, type: 3}
+  m_Name: Mira_Weather
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.DialogueSystem.Dialogue
+  nodes:
+  - rid: 8966947910982565888
+  - rid: 8966947910982565889
+  - rid: 8966947910982565890
+  - rid: 8966947910982565891
+  - rid: 8966947910982565892
+  - rid: 8966947910982565893
+  - rid: 8966947910982565998
+  - rid: 8966947910982565999
+  - rid: 8966947910982566000
+  - rid: 8966947910982566001
+  groups: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8966947910982565888
+      type: {class: DialogueStartNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 96edac49e2b148a7a155666711f0c26a
+        position: {x: 0, y: 0}
+        next: 5e42f85392514e2f96cf622902aea495
+    - rid: 8966947910982565889
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 5c96c7e7802b4d5382120811740553a1
+        position: {x: 640, y: 0}
+        speaker: {fileID: 11400000, guid: c99890d0d65c8d4409fe6219d2cb5d33, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1812297296994304
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: 87b2d79577564665ab061c52e6586d78
+    - rid: 8966947910982565890
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 991cb24cb17d4a7f8f8e55be6b90d5fd
+        position: {x: 1280, y: 0}
+        speaker: {fileID: 11400000, guid: 2dbe34af3b81f9a4aa1ff4d97b0451b0, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1812297380880384
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: cf298d8aae93457c84beed6173ec86d3
+    - rid: 8966947910982565891
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: c1578b9e227f464e9a8899b611682a07
+        position: {x: 1920, y: 0}
+        speaker: {fileID: 11400000, guid: c99890d0d65c8d4409fe6219d2cb5d33, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1812297385074688
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: 7557bd5f183f4ddbabcf9021e8170dd8
+    - rid: 8966947910982565892
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 7557bd5f183f4ddbabcf9021e8170dd8
+        position: {x: 2240, y: 0}
+        speaker: {fileID: 11400000, guid: 2dbe34af3b81f9a4aa1ff4d97b0451b0, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1812297385074689
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: 6ad747718aaf40c78b1490bb38721cb0
+    - rid: 8966947910982565893
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 6ad747718aaf40c78b1490bb38721cb0
+        position: {x: 2560, y: 0}
+        speaker: {fileID: 11400000, guid: c99890d0d65c8d4409fe6219d2cb5d33, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1812297389268992
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: 
+        placement: 0
+        next: 9a361c1becd24d0096f241c205a0867f
+    - rid: 8966947910982565998
+      type: {class: DialogueEventNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 5e42f85392514e2f96cf622902aea495
+        position: {x: 320, y: 0}
+        gameTag: {fileID: -5704003177922338228, guid: 3325e1eff724e9a41a7dbbbb1a1d8743, type: 2}
+        next: 5c96c7e7802b4d5382120811740553a1
+    - rid: 8966947910982565999
+      type: {class: DialogueEventNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 87b2d79577564665ab061c52e6586d78
+        position: {x: 960, y: 0}
+        gameTag: {fileID: -6888882100517233530, guid: 3325e1eff724e9a41a7dbbbb1a1d8743, type: 2}
+        next: 991cb24cb17d4a7f8f8e55be6b90d5fd
+    - rid: 8966947910982566000
+      type: {class: DialogueEventNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: cf298d8aae93457c84beed6173ec86d3
+        position: {x: 1600, y: 0}
+        gameTag: {fileID: 8484614331915298066, guid: 3325e1eff724e9a41a7dbbbb1a1d8743, type: 2}
+        next: c1578b9e227f464e9a8899b611682a07
+    - rid: 8966947910982566001
+      type: {class: DialogueEventNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 9a361c1becd24d0096f241c205a0867f
+        position: {x: 2880, y: 0}
+        gameTag: {fileID: -6888882100517233530, guid: 3325e1eff724e9a41a7dbbbb1a1d8743, type: 2}
+        next: 

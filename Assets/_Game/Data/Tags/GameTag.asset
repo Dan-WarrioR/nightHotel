@@ -26,6 +26,32 @@ MonoBehaviour:
   m_Name: Inventory.Events
   m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Tags.GameTagSo
   tagID: 9
+--- !u!114 &-6888882100517233530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bcb37225faa7ca48a98e136449f9335, type: 3}
+  m_Name: Story.Mira.Sip
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Tags.GameTagSo
+  tagID: 19
+--- !u!114 &-5704003177922338228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bcb37225faa7ca48a98e136449f9335, type: 3}
+  m_Name: Story.Mira.LookAtWindow
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Tags.GameTagSo
+  tagID: 18
 --- !u!114 &-5314330733506775671
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78,6 +104,19 @@ MonoBehaviour:
   m_Name: Inventory.Items.Phone
   m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Tags.GameTagSo
   tagID: 14
+--- !u!114 &-1894262118970818060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bcb37225faa7ca48a98e136449f9335, type: 3}
+  m_Name: Story.Mira
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Tags.GameTagSo
+  tagID: 16
 --- !u!114 &-121132048631589645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124,6 +163,11 @@ MonoBehaviour:
   - {fileID: 2611710154725124845}
   - {fileID: 4171303359845288227}
   - {fileID: -7828916941239746060}
+  - {fileID: 6725473980477112176}
+  - {fileID: -1894262118970818060}
+  - {fileID: -5704003177922338228}
+  - {fileID: 8484614331915298066}
+  - {fileID: -6888882100517233530}
   eventBusAsset: {fileID: 11400000, guid: b5ef4122041cee646b6e81bf6eed0449, type: 2}
 --- !u!114 &1134021391490695395
 MonoBehaviour:
@@ -190,6 +234,19 @@ MonoBehaviour:
   m_Name: Interaction
   m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Tags.GameTagSo
   tagID: 3
+--- !u!114 &6725473980477112176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bcb37225faa7ca48a98e136449f9335, type: 3}
+  m_Name: Story
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Tags.GameTagSo
+  tagID: 15
 --- !u!114 &6769873810739468130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203,6 +260,19 @@ MonoBehaviour:
   m_Name: Interaction.Focus.Started
   m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Tags.GameTagSo
   tagID: 6
+--- !u!114 &8484614331915298066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bcb37225faa7ca48a98e136449f9335, type: 3}
+  m_Name: Story.Mira.LookAtKai
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.Tags.GameTagSo
+  tagID: 17
 --- !u!114 &9095993046827750804
 MonoBehaviour:
   m_ObjectHideFlags: 0

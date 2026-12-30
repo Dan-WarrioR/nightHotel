@@ -50,8 +50,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Dialogues.DialogueLetterPhysics
   letterPrefab: {fileID: 4196370098968887996, guid: 94321efdc791bf1499c69a1eddc1c64f, type: 3}
   maxLetters: 300
-  lifetime: 4
-  shrinkDuration: 0.5
+  lifetime: 2
+  shrinkDuration: 0.25
   scatterSpeed: 0.25
   liftSpeed: 0.3
   spinSpeed: 3

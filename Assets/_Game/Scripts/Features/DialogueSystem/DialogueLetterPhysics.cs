@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace NightHotel.Features.DialogueSystem
 {
@@ -11,7 +12,8 @@ namespace NightHotel.Features.DialogueSystem
 
         [SerializeField, Required, FoldoutGroup("References")] private DialogueLetter letterPrefab;
         [SerializeField, BoxGroup("Pool"), Range(16, 1024)] private int maxLetters = 300;
-        [SerializeField, BoxGroup("Drop")] private float lifetime = 4f;
+        [SerializeField, BoxGroup("Drop")] private float landedLifetime = 1f;
+        [SerializeField, BoxGroup("Drop"), FormerlySerializedAs("lifetime")] private float maxLifetime = 4f;
         [SerializeField, BoxGroup("Drop")] private float shrinkDuration = 0.5f;
         [SerializeField, BoxGroup("Drop")] private float scatterSpeed = 0.25f;
         [SerializeField, BoxGroup("Drop")] private float liftSpeed = 0.3f;
@@ -41,7 +43,7 @@ namespace NightHotel.Features.DialogueSystem
 
                 Vector3 velocity = Random.insideUnitSphere * scatterSpeed + Vector3.up * liftSpeed;
                 Vector3 angularVelocity = Random.insideUnitSphere * spinSpeed;
-                AcquireLetter().Launch(meshInfo, characterInfo.vertexIndex, textTransform, velocity, angularVelocity, lifetime, shrinkDuration);
+                AcquireLetter().Launch(meshInfo, characterInfo.vertexIndex, textTransform, velocity, angularVelocity, landedLifetime, maxLifetime, shrinkDuration);
             }
         }
 

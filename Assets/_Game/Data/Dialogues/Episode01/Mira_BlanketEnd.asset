@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86ba54a73991dc14192cd16f319964f8, type: 3}
+  m_Name: Mira_BlanketEnd
+  m_EditorClassIdentifier: NightHotel.GameData::NightHotel.GameData.DialogueSystem.Dialogue
+  nodes:
+  - rid: 8966947925145157632
+  - rid: 8966947925145157633
+  groups: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8966947925145157632
+      type: {class: DialogueStartNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: 2e7d8d601dc8403b8381fdd4911a981b
+        position: {x: 0, y: 0}
+        next: e20123b298d84d7e9ab4a6f5e3496e3f
+    - rid: 8966947925145157633
+      type: {class: DialogueLineNode, ns: NightHotel.GameData.DialogueSystem.Nodes, asm: NightHotel.GameData}
+      data:
+        id: e20123b298d84d7e9ab4a6f5e3496e3f
+        position: {x: 320, y: 0}
+        speaker: {fileID: 11400000, guid: c99890d0d65c8d4409fe6219d2cb5d33, type: 2}
+        emotion: {fileID: 0}
+        text:
+          m_TableReference:
+            m_TableCollectionName: GUID:d18bedc7d7faf5d4ab7b8cbcbc57bb73
+          m_TableEntryReference:
+            m_KeyId: 1812298983104517
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        anchor: Mira_Phone
+        placement: 0
+        next: 

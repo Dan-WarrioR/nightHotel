@@ -25,6 +25,8 @@ namespace NightHotel.Features.DialogueSystem
         private Vector3 _launchScale;
         private float _shrinkStartTime;
         private float _shrinkDuration;
+        private float _landedLifetime;
+        private bool _hasLanded;
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -36,7 +38,7 @@ namespace NightHotel.Features.DialogueSystem
         }
 #endif
 
-        public void Launch(TMP_MeshInfo meshInfo, int vertexIndex, Transform textTransform, Vector3 velocity, Vector3 angularVelocity, float lifetime, float shrinkDuration)
+        public void Launch(TMP_MeshInfo meshInfo, int vertexIndex, Transform textTransform, Vector3 velocity, Vector3 angularVelocity, float landedLifetime, float maxLifetime, float shrinkDuration)
         {
             gameObject.SetActive(false);
             Vector3 center = (meshInfo.vertices[vertexIndex] + meshInfo.vertices[vertexIndex + 2]) * 0.5f;
@@ -48,8 +50,10 @@ namespace NightHotel.Features.DialogueSystem
             transform.localScale = _launchScale;
             Vector3 meshSize = _mesh.bounds.size;
             boxCollider.size = new Vector3(meshSize.x, meshSize.y, ColliderThickness / Mathf.Max(Mathf.Abs(_launchScale.z), Mathf.Epsilon));
-            _shrinkStartTime = Time.time + lifetime;
+            _shrinkStartTime = Time.time + maxLifetime;
             _shrinkDuration = Mathf.Max(shrinkDuration, Mathf.Epsilon);
+            _landedLifetime = landedLifetime;
+            _hasLanded = false;
 
             gameObject.SetActive(true);
             body.linearVelocity = velocity;
@@ -80,6 +84,17 @@ namespace NightHotel.Features.DialogueSystem
             }
 
             transform.localScale = _launchScale * (1f - shrinkProgress * shrinkProgress);
+        }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            if (_hasLanded || collision.rigidbody)
+            {
+                return;
+            }
+
+            _hasLanded = true;
+            _shrinkStartTime = Mathf.Min(_shrinkStartTime, Time.time + _landedLifetime);
         }
 
         private void OnDestroy()

@@ -27,6 +27,7 @@ namespace NightHotel.Features.DialogueSystem
         private Vector2 _boundsSize;
         private float _scale = 1f;
         private float _scaleVelocity;
+        private float _baseScale = 1f;
 
         public void SetBounds(Vector2 center, Vector2 size)
         {
@@ -34,10 +35,12 @@ namespace NightHotel.Features.DialogueSystem
             _boundsSize = size;
         }
 
-        public void Attach(Transform anchor, DialogueWindowPlacement placement, Transform view)
+        public void Attach(Transform anchor, DialogueWindowPlacement placement, Transform view, float baseScale = 1f)
         {
             Debug.Assert(anchor, "Dialogue window anchor is missing.", this);
             Debug.Assert(view, "Dialogue view is missing.", this);
+            Debug.Assert(baseScale > 0f, "Dialogue window scale must be positive.", this);
+            _baseScale = baseScale;
             _anchor = anchor;
             _view = view;
             _placement = placement;
@@ -45,10 +48,10 @@ namespace NightHotel.Features.DialogueSystem
             _viewOffset = anchor.position - view.position;
             _velocity = Vector3.zero;
             _scaleVelocity = 0f;
-            var (spawnPosition, spawnScale) = FindClearPlacement(anchor.position + spawnOffset);
+            var (spawnPosition, spawnScale) = FindClearPlacement(anchor.position + spawnOffset * _baseScale);
             _scale = spawnScale;
             transform.SetPositionAndRotation(spawnPosition, GetFacingRotation(spawnPosition));
-            transform.localScale = Vector3.one * _scale;
+            transform.localScale = Vector3.one * (_scale * _baseScale);
         }
 
         private void LateUpdate()
@@ -65,7 +68,7 @@ namespace NightHotel.Features.DialogueSystem
             float turnBlend = 1f - Mathf.Exp(-turnSharpness * Time.deltaTime);
             Quaternion rotation = Quaternion.Slerp(transform.rotation, GetFacingRotation(position), turnBlend);
             transform.SetPositionAndRotation(position, rotation);
-            transform.localScale = Vector3.one * _scale;
+            transform.localScale = Vector3.one * (_scale * _baseScale);
         }
 
         private void UpdateTargetPosition()
@@ -136,8 +139,9 @@ namespace NightHotel.Features.DialogueSystem
 
         private bool IsClear(Vector3 position, Quaternion facing, float scale)
         {
-            Vector3 boxCenter = position + facing * (_boundsCenter * scale);
-            Vector3 halfExtents = new(_boundsSize.x * 0.5f * scale, _boundsSize.y * 0.5f * scale, BoxDepth);
+            float worldScale = scale * _baseScale;
+            Vector3 boxCenter = position + facing * (_boundsCenter * worldScale);
+            Vector3 halfExtents = new(_boundsSize.x * 0.5f * worldScale, _boundsSize.y * 0.5f * worldScale, BoxDepth);
             if (Physics.CheckBox(boxCenter, halfExtents, facing, obstacleLayers, QueryTriggerInteraction.Ignore))
             {
                 return false;

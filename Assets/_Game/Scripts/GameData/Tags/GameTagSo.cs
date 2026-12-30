@@ -20,6 +20,7 @@ namespace NightHotel.GameData.Tags
     [Serializable]
     public class GameTagSo : BaseHTagSo
     {
+        [NonSerialized]
         private GameTag _tag;
     
         public GameTag Tag => _tag.IsValid ? _tag : _tag = GameTag.RegisteredTags[tagID];
@@ -41,6 +42,7 @@ namespace NightHotel.GameData.Tags
         [SerializeField]
         private GameTagSo[] tags;
     
+        [NonSerialized]
         private GameTagSet _tagSet;
     
         public GameTagSet TagSet => _tagSet.IsValid
@@ -77,12 +79,17 @@ namespace NightHotel.GameData.Tags
         public static readonly GameTag Inventory_Items = new (12,8);
         public static readonly GameTag Inventory_Items_Key = new (13,12,8);
         public static readonly GameTag Inventory_Items_Phone = new (14,12,8);
+        public static readonly GameTag Story = new (15);
+        public static readonly GameTag Story_Mira = new (16,15);
+        public static readonly GameTag Story_Mira_LookAtKai = new (17,16,15);
+        public static readonly GameTag Story_Mira_LookAtWindow = new (18,16,15);
+        public static readonly GameTag Story_Mira_Sip = new (19,16,15);
     
         public static readonly IReadOnlyList<GameTag> RegisteredTags = new GameTag[]
-            { Door,Door_Locked,Door_Unlocked,Interaction,Interaction_Focus,Interaction_Focus_Ended,Interaction_Focus_Started,Interaction_Interacted,Inventory,Inventory_Events,Inventory_Events_Added,Inventory_Events_Removed,Inventory_Items,Inventory_Items_Key,Inventory_Items_Phone };
+            { Door,Door_Locked,Door_Unlocked,Interaction,Interaction_Focus,Interaction_Focus_Ended,Interaction_Focus_Started,Interaction_Interacted,Inventory,Inventory_Events,Inventory_Events_Added,Inventory_Events_Removed,Inventory_Items,Inventory_Items_Key,Inventory_Items_Phone,Story,Story_Mira,Story_Mira_LookAtKai,Story_Mira_LookAtWindow,Story_Mira_Sip };
     
         public static readonly string[] RegisteredTagsNames = new string[]
-            { "Door","Door.Locked","Door.Unlocked","Interaction","Interaction.Focus","Interaction.Focus.Ended","Interaction.Focus.Started","Interaction.Interacted","Inventory","Inventory.Events","Inventory.Events.Added","Inventory.Events.Removed","Inventory.Items","Inventory.Items.Key","Inventory.Items.Phone" };
+            { "Door","Door.Locked","Door.Unlocked","Interaction","Interaction.Focus","Interaction.Focus.Ended","Interaction.Focus.Started","Interaction.Interacted","Inventory","Inventory.Events","Inventory.Events.Added","Inventory.Events.Removed","Inventory.Items","Inventory.Items.Key","Inventory.Items.Phone","Story","Story.Mira","Story.Mira.LookAtKai","Story.Mira.LookAtWindow","Story.Mira.Sip" };
     
     
         #endregion // Registered Tags
@@ -91,7 +98,7 @@ namespace NightHotel.GameData.Tags
     
         #region Data
     
-        public const int RegisteredTagsCount = 15;
+        public const int RegisteredTagsCount = 20;
         private int _id;
         private int[] _hierarchyIDs;
     

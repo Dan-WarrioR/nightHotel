@@ -287,6 +287,62 @@ MonoBehaviour:
     m_Key: DevRoom_DialogueTest/174a2391
     m_Metadata:
       m_Items: []
+  - m_Id: 1812297296994304
+    m_Key: Mira_Weather/5c96c7e7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812297380880384
+    m_Key: Mira_Weather/991cb24c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812297385074688
+    m_Key: Mira_Weather/c1578b9e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812297385074689
+    m_Key: Mira_Weather/7557bd5f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812297389268992
+    m_Key: Mira_Weather/6ad74771
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812297783533568
+    m_Key: Mira_PhoneRings/410dbf56
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298190381056
+    m_Key: Mira_PhoneAnswer/3abd44a7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298584645632
+    m_Key: Mira_PhoneAccept/94a3d739
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298983104512
+    m_Key: Mira_Blanket/66dc8be7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298983104513
+    m_Key: Mira_Blanket/4f75a476
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298983104514
+    m_Key: Mira_Blanket/c4dbc75d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298983104515
+    m_Key: Mira_Blanket/b1cef9fa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298983104516
+    m_Key: Mira_Blanket/55c4f073
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298983104517
+    m_Key: Mira_Blanket/c0f8e329
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
