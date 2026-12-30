@@ -34,7 +34,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Rendering.EdgeOutline.EdgeOutlineRendererFeature
   m_Active: 1
   shader: {fileID: 4800000, guid: 0722b2ee9bcf8a84ba42efb4ce816443, type: 3}
-  passEvent: 550
+  passEvent: 450
 --- !u!114 &-6337021878631402382
 MonoBehaviour:
   m_ObjectHideFlags: 0
