@@ -5,16 +5,16 @@ namespace DanWRTools.DevConsole
 {
     internal sealed class ConsoleArguments
     {
+        private readonly IReadOnlyList<string> _words;
+        private readonly int _firstArgumentIndex;
+        private readonly ConsoleParsers _parsers;
+
         public ConsoleArguments(IReadOnlyList<string> words, int firstArgumentIndex, ConsoleParsers parsers)
         {
             _words = words;
             _firstArgumentIndex = firstArgumentIndex;
             _parsers = parsers;
         }
-
-        private readonly IReadOnlyList<string> _words;
-        private readonly int _firstArgumentIndex;
-        private readonly ConsoleParsers _parsers;
 
         public T Get<T>(int index)
         {

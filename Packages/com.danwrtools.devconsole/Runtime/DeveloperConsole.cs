@@ -12,6 +12,14 @@ namespace DanWRTools.DevConsole
         private const string ErrorColor = "#F0685C";
         private const string InputColor = "#6EA8FE";
 
+        public event Action<string> LineAdded;
+
+        public IReadOnlyList<ConsoleCommandBase> Commands => _commands;
+
+        private readonly ConsoleParsers _parsers;
+        private readonly List<ConsoleCommandBase> _commands = new();
+        private readonly Dictionary<string, ConsoleCommandBase> _commandsByName = new(StringComparer.OrdinalIgnoreCase);
+
         public DeveloperConsole()
         {
             _parsers = new ConsoleParsers();
@@ -27,14 +35,6 @@ namespace DanWRTools.DevConsole
 
             Application.logMessageReceived += OnLogMessageReceived;
         }
-
-        public event Action<string> LineAdded;
-
-        public IReadOnlyList<ConsoleCommandBase> Commands => _commands;
-
-        private readonly ConsoleParsers _parsers;
-        private readonly List<ConsoleCommandBase> _commands = new();
-        private readonly Dictionary<string, ConsoleCommandBase> _commandsByName = new(StringComparer.OrdinalIgnoreCase);
 
         public void Submit(string input)
         {

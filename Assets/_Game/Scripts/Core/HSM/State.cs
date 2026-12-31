@@ -7,6 +7,10 @@ namespace NightHotel.Core.HSM
 {
     public abstract class State
     {
+        public State ParentState { get; }
+        public bool IsActive { get; private set; }
+        public IReadOnlyList<State> SubStates => _subStates;
+
         private readonly List<State> _subStates = new();
         private StateMachine _stateMachine;
 
@@ -18,10 +22,6 @@ namespace NightHotel.Core.HSM
         {
             ParentState = parentState ?? throw new ArgumentNullException(nameof(parentState));
         }
-
-        public State ParentState { get; }
-        public bool IsActive { get; private set; }
-        public IReadOnlyList<State> SubStates => _subStates;
 
         internal bool HasSubState(State subState)
         {
@@ -146,11 +146,11 @@ namespace NightHotel.Core.HSM
 
     public abstract class State<TParent> : State where TParent : State
     {
+        public TParent Parent { get; }
+
         protected State(TParent parent) : base(parent)
         {
             Parent = parent;
         }
-
-        public TParent Parent { get; }
     }
 }

@@ -4,14 +4,6 @@ namespace DanWRTools.Audio
 {
     public readonly struct SoundHandle : IEquatable<SoundHandle>
     {
-        private readonly IAudioService _service;
-
-        public SoundHandle(IAudioService service, int id)
-        {
-            _service = service;
-            Id = id;
-        }
-
         public static SoundHandle Invalid => default;
 
         public int Id { get; }
@@ -19,6 +11,14 @@ namespace DanWRTools.Audio
         public bool IsValid => _service != null;
 
         public bool IsPlaying => IsValid && _service.IsPlaying(this);
+
+        private readonly IAudioService _service;
+
+        public SoundHandle(IAudioService service, int id)
+        {
+            _service = service;
+            Id = id;
+        }
 
         public void Stop(float fadeOutSeconds = 0f)
         {

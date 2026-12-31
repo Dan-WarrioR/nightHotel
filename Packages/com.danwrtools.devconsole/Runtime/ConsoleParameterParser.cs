@@ -6,13 +6,13 @@ namespace DanWRTools.DevConsole
     [RequireDerived]
     public abstract class ConsoleParameterParser
     {
-        internal ConsoleParameterParser()
-        {
-        }
-
         public abstract Type ParameterType { get; }
 
         public virtual string TypeName => ParameterType.Name;
+
+        internal ConsoleParameterParser()
+        {
+        }
     }
 
     public abstract class ConsoleParameterParser<T> : ConsoleParameterParser

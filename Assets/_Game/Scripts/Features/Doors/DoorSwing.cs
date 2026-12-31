@@ -16,16 +16,16 @@ namespace NightHotel.Features.Doors
 
         private readonly struct PushSource
         {
+            public Vector3 Point { get; }
+            public float Clearance { get; }
+            public bool CanBlockOpening { get; }
+
             public PushSource(Vector3 point, float clearance, bool canBlockOpening)
             {
                 Point = point;
                 Clearance = clearance;
                 CanBlockOpening = canBlockOpening;
             }
-
-            public Vector3 Point { get; }
-            public float Clearance { get; }
-            public bool CanBlockOpening { get; }
         }
 
         private const float SettledAngle = 0.05f;

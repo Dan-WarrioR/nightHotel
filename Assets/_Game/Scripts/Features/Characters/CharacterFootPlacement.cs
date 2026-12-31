@@ -8,6 +8,13 @@ namespace NightHotel.Features.Characters
     {
         private readonly struct FootProbe
         {
+            public Vector3 Position { get; }
+            public Quaternion Rotation { get; }
+            public float Lift { get; }
+            public bool IsGrounded { get; }
+            public float GroundOffset { get; }
+            public Vector3 Normal { get; }
+
             public FootProbe(Vector3 position, Quaternion rotation, float lift, bool isGrounded, float groundOffset, Vector3 normal)
             {
                 Position = position;
@@ -17,13 +24,6 @@ namespace NightHotel.Features.Characters
                 GroundOffset = groundOffset;
                 Normal = normal;
             }
-
-            public Vector3 Position { get; }
-            public Quaternion Rotation { get; }
-            public float Lift { get; }
-            public bool IsGrounded { get; }
-            public float GroundOffset { get; }
-            public Vector3 Normal { get; }
         }
 
         private const int BaseLayerIndex = 0;

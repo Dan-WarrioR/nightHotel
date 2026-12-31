@@ -17,28 +17,28 @@ namespace NightHotel.Features.Characters
 #if UNITY_EDITOR
         private readonly struct EditorPreviewRenderer
         {
+            public Renderer Renderer { get; }
+            public int RuntimeLayer { get; }
+            public bool HasShadowCopy { get; }
+
             public EditorPreviewRenderer(Renderer renderer, int runtimeLayer, bool hasShadowCopy)
             {
                 Renderer = renderer;
                 RuntimeLayer = runtimeLayer;
                 HasShadowCopy = hasShadowCopy;
             }
-
-            public Renderer Renderer { get; }
-            public int RuntimeLayer { get; }
-            public bool HasShadowCopy { get; }
         }
 
         private readonly struct HiddenRenderer
         {
+            public Renderer Renderer { get; }
+            public ShadowCastingMode ShadowCastingMode { get; }
+
             public HiddenRenderer(Renderer renderer)
             {
                 Renderer = renderer;
                 ShadowCastingMode = renderer.shadowCastingMode;
             }
-
-            public Renderer Renderer { get; }
-            public ShadowCastingMode ShadowCastingMode { get; }
         }
 #endif
 

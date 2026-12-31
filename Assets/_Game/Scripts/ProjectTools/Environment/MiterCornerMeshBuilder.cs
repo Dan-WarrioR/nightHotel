@@ -14,6 +14,12 @@ namespace NightHotel.ProjectTools.Environment
 
         private readonly struct CornerSpec
         {
+            public string ModelPath { get; }
+            public CornerKind Kind { get; }
+            public float DepthScale { get; }
+            public float StripLength { get; }
+            public string AssetName { get; }
+
             public CornerSpec(string modelPath, CornerKind kind, float depthScale, float stripLength, string assetName)
             {
                 ModelPath = modelPath;
@@ -22,12 +28,6 @@ namespace NightHotel.ProjectTools.Environment
                 StripLength = stripLength;
                 AssetName = assetName;
             }
-
-            public string ModelPath { get; }
-            public CornerKind Kind { get; }
-            public float DepthScale { get; }
-            public float StripLength { get; }
-            public string AssetName { get; }
         }
 
         private struct CornerVertex

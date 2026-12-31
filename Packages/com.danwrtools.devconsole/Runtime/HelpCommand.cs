@@ -5,16 +5,16 @@ namespace DanWRTools.DevConsole
 {
     internal sealed class HelpCommand : ConsoleCommand
     {
-        public HelpCommand(DeveloperConsole console)
-        {
-            _console = console;
-        }
-
         public override string Name => "help";
 
         public override string Description => "Lists all commands.";
 
         private readonly DeveloperConsole _console;
+
+        public HelpCommand(DeveloperConsole console)
+        {
+            _console = console;
+        }
 
         protected override void Execute()
         {

@@ -17,14 +17,14 @@ namespace NightHotel.Features.Doors
     {
         private sealed class Pusher
         {
+            public Character Character { get; }
+            public IKPoseHandle Handle { get; set; }
+            public bool IsBlendingOut { get; set; }
+
             public Pusher(Character character)
             {
                 Character = character;
             }
-
-            public Character Character { get; }
-            public IKPoseHandle Handle { get; set; }
-            public bool IsBlendingOut { get; set; }
         }
 
         private const int ExecutionOrder = -50;

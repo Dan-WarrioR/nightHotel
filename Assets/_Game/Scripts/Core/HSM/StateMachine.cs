@@ -17,14 +17,14 @@ namespace NightHotel.Core.HSM
 
         private readonly struct PendingOperation
         {
+            public OperationType Type { get; }
+            public State State { get; }
+
             public PendingOperation(OperationType type, State state)
             {
                 Type = type;
                 State = state;
             }
-
-            public OperationType Type { get; }
-            public State State { get; }
         }
 
         private readonly Queue<PendingOperation> _pendingOperations = new();

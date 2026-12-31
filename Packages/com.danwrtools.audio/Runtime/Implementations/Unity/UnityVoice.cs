@@ -12,6 +12,16 @@ namespace DanWRTools.Audio.Implementations.Unity
         private const float NoDoppler = 0f;
         private const float FullFade = 1f;
 
+        public int Id { get; }
+
+        public SoundEvent Event { get; }
+
+        public SoundEventState State { get; }
+
+        public AudioSource Source { get; }
+
+        public bool IsStopping { get; private set; }
+
         private readonly AudioMixState _mix;
         private readonly Transform _target;
         private readonly float _baseVolume;
@@ -38,16 +48,6 @@ namespace DanWRTools.Audio.Implementations.Unity
             _basePitch = soundEvent.Pitch * (1f + Random.Range(-soundEvent.PitchVariation, soundEvent.PitchVariation));
             Configure(clip, position);
         }
-
-        public int Id { get; }
-
-        public SoundEvent Event { get; }
-
-        public SoundEventState State { get; }
-
-        public AudioSource Source { get; }
-
-        public bool IsStopping { get; private set; }
 
         public void Play(double scheduledDspTime, float fadeInSeconds)
         {

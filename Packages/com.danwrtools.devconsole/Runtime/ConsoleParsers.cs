@@ -7,6 +7,8 @@ namespace DanWRTools.DevConsole
 {
     internal sealed class ConsoleParsers
     {
+        private readonly Dictionary<Type, ConsoleParameterParser> _parsers = new();
+
         public ConsoleParsers()
         {
             Assembly packageAssembly = typeof(ConsoleParsers).Assembly;
@@ -37,8 +39,6 @@ namespace DanWRTools.DevConsole
                 _parsers[parser.ParameterType] = parser;
             }
         }
-
-        private readonly Dictionary<Type, ConsoleParameterParser> _parsers = new();
 
         public bool TryGet(Type parameterType, out ConsoleParameterParser parser)
         {

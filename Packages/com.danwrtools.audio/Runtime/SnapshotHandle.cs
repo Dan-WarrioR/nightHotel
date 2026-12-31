@@ -4,6 +4,12 @@ namespace DanWRTools.Audio
 {
     public readonly struct SnapshotHandle : IEquatable<SnapshotHandle>
     {
+        public static SnapshotHandle Invalid => default;
+
+        public int Id { get; }
+
+        public bool IsValid => _service != null;
+
         private readonly IAudioService _service;
 
         public SnapshotHandle(IAudioService service, int id)
@@ -11,12 +17,6 @@ namespace DanWRTools.Audio
             _service = service;
             Id = id;
         }
-
-        public static SnapshotHandle Invalid => default;
-
-        public int Id { get; }
-
-        public bool IsValid => _service != null;
 
         public void Release(float fadeSeconds = 0f)
         {

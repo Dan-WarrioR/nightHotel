@@ -5,13 +5,13 @@ namespace NightHotel.Features.Characters.IK.Data
 {
     public readonly struct IKGoalContext
     {
+        public LimbFrame Frame { get; }
+        public IKPose Pose { get; }
+
         public IKGoalContext(LimbFrame frame, IKPose pose)
         {
             Frame = frame;
             Pose = pose;
         }
-
-        public LimbFrame Frame { get; }
-        public IKPose Pose { get; }
     }
 }
