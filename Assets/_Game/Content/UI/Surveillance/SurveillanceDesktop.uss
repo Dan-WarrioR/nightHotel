@@ -1,0 +1,226 @@
+.desktop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgb(20, 34, 50);
+  -unity-font: url("../../Fonts/TextMesh Pro/Fonts/LiberationSans.ttf");
+  color: rgb(214, 220, 228);
+}
+
+.window {
+  position: absolute;
+  background-color: rgb(28, 30, 34);
+}
+
+.window--maximized {
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 34px;
+}
+
+.window__titlebar {
+  height: 26px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 8px;
+  padding-right: 4px;
+  background-color: rgb(46, 52, 62);
+}
+
+.window__title {
+  font-size: 13px;
+  -unity-font-style: bold;
+  padding: 0;
+}
+
+.window__buttons {
+  flex-direction: row;
+  align-items: center;
+  height: 100%;
+}
+
+.window__button {
+  width: 30px;
+  height: 100%;
+}
+
+.window__icon-minimize {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  width: 10px;
+  height: 1.5px;
+  background-color: rgb(190, 196, 204);
+}
+
+.window__icon-restore-back {
+  position: absolute;
+  left: 12px;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  border-width: 1.5px;
+  border-color: rgb(190, 196, 204);
+}
+
+.window__icon-restore-front {
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  width: 8px;
+  height: 8px;
+  border-width: 1.5px;
+  border-color: rgb(190, 196, 204);
+  background-color: rgb(46, 52, 62);
+}
+
+.window__icon-close {
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  width: 14px;
+  height: 1.5px;
+  background-color: rgb(190, 196, 204);
+}
+
+.window__icon-close--forward {
+  rotate: 45deg;
+}
+
+.window__icon-close--backward {
+  rotate: -45deg;
+}
+
+.window__content {
+  flex-grow: 1;
+}
+
+.feed-grid {
+  flex-grow: 1;
+}
+
+.feed {
+  overflow: hidden;
+  background-color: rgb(0, 0, 0);
+}
+
+.feed--main {
+  flex-grow: 1;
+}
+
+.feed-row {
+  flex-direction: row;
+  height: 190px;
+  margin-top: 4px;
+}
+
+.feed--small {
+  flex-grow: 1;
+  flex-basis: 0;
+  margin-left: 4px;
+}
+
+.feed--small:first-child {
+  margin-left: 0;
+}
+
+.feed__image {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  -unity-background-scale-mode: stretch-to-fill;
+}
+
+.feed__name {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  font-size: 20px;
+  color: rgb(240, 240, 240);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.9);
+  padding: 0;
+}
+
+.feed__time {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  font-size: 20px;
+  color: rgb(240, 240, 240);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.9);
+  padding: 0;
+}
+
+.feed--small .feed__name {
+  left: 5px;
+  top: 4px;
+  font-size: 13px;
+}
+
+.feed--small .feed__time {
+  right: 5px;
+  top: 4px;
+  font-size: 13px;
+}
+
+.feed__rec {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  flex-direction: row;
+  align-items: center;
+}
+
+.feed__rec-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  background-color: rgb(220, 40, 40);
+  margin-right: 6px;
+}
+
+.feed__rec-text {
+  font-size: 16px;
+  -unity-font-style: bold;
+  color: rgb(240, 240, 240);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.9);
+  padding: 0;
+}
+
+.taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 8px;
+  padding-right: 12px;
+  background-color: rgb(14, 16, 20);
+  border-top-width: 1px;
+  border-color: rgb(52, 58, 66);
+}
+
+.taskbar__task {
+  height: 26px;
+  padding-left: 10px;
+  padding-right: 10px;
+  -unity-text-align: middle-left;
+  font-size: 13px;
+  background-color: rgb(44, 52, 64);
+  border-bottom-width: 2px;
+  border-color: rgb(96, 150, 210);
+}
+
+.taskbar__clock {
+  font-size: 14px;
+  padding: 0;
+}

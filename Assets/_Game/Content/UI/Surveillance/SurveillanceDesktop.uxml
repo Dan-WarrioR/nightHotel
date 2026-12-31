@@ -1,0 +1,57 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <Style src="SurveillanceDesktop.uss" />
+  <ui:VisualElement name="desktop" class="desktop" picking-mode="Ignore">
+    <ui:VisualElement name="cctv-window" class="window window--maximized" picking-mode="Ignore">
+      <ui:VisualElement class="window__titlebar" picking-mode="Ignore">
+        <ui:Label text="NVR · Спостереження" class="window__title" picking-mode="Ignore" />
+        <ui:VisualElement class="window__buttons" picking-mode="Ignore">
+          <ui:VisualElement class="window__button" picking-mode="Ignore">
+            <ui:VisualElement class="window__icon-minimize" picking-mode="Ignore" />
+          </ui:VisualElement>
+          <ui:VisualElement class="window__button" picking-mode="Ignore">
+            <ui:VisualElement class="window__icon-restore-back" picking-mode="Ignore" />
+            <ui:VisualElement class="window__icon-restore-front" picking-mode="Ignore" />
+          </ui:VisualElement>
+          <ui:VisualElement class="window__button" picking-mode="Ignore">
+            <ui:VisualElement class="window__icon-close window__icon-close--forward" picking-mode="Ignore" />
+            <ui:VisualElement class="window__icon-close window__icon-close--backward" picking-mode="Ignore" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:VisualElement>
+      <ui:VisualElement class="window__content" picking-mode="Ignore">
+        <ui:VisualElement class="feed-grid" picking-mode="Ignore">
+          <ui:VisualElement name="feed-main" class="feed feed--main" picking-mode="Ignore">
+            <ui:VisualElement class="feed__image" picking-mode="Ignore" />
+            <ui:Label class="feed__name" picking-mode="Ignore" />
+            <ui:Label class="feed__time" picking-mode="Ignore" />
+            <ui:VisualElement class="feed__rec" picking-mode="Ignore">
+              <ui:VisualElement class="feed__rec-dot" picking-mode="Ignore" />
+              <ui:Label text="REC" class="feed__rec-text" picking-mode="Ignore" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+          <ui:VisualElement class="feed-row" picking-mode="Ignore">
+            <ui:VisualElement name="feed-1" class="feed feed--small" picking-mode="Ignore">
+              <ui:VisualElement class="feed__image" picking-mode="Ignore" />
+              <ui:Label class="feed__name" picking-mode="Ignore" />
+              <ui:Label class="feed__time" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="feed-2" class="feed feed--small" picking-mode="Ignore">
+              <ui:VisualElement class="feed__image" picking-mode="Ignore" />
+              <ui:Label class="feed__name" picking-mode="Ignore" />
+              <ui:Label class="feed__time" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="feed-3" class="feed feed--small" picking-mode="Ignore">
+              <ui:VisualElement class="feed__image" picking-mode="Ignore" />
+              <ui:Label class="feed__name" picking-mode="Ignore" />
+              <ui:Label class="feed__time" picking-mode="Ignore" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement class="taskbar" picking-mode="Ignore">
+      <ui:Label text="NVR · Спостереження" class="taskbar__task" picking-mode="Ignore" />
+      <ui:Label name="taskbar-clock" text="23:47" class="taskbar__clock" picking-mode="Ignore" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>
