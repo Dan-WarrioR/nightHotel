@@ -104,6 +104,11 @@ namespace NightHotel.Features.Characters
             return true;
         }
 
+        public void UseHeldItem()
+        {
+            TryUse(character);
+        }
+
         public async UniTask PlayHandStateAsync(string stateName, CancellationToken cancellationToken)
         {
             Debug.Assert(IsHolding && Item.HandGrip, "Hand states need an item held in the hand.", this);

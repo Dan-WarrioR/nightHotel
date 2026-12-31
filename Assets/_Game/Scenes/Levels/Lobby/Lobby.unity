@@ -65621,6 +65621,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4af2424cdc91c9b4dafe9cda7aeef937, type: 3}
   m_PrefabInstance: {fileID: 1752047027}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1753394632 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3114151700181146774, guid: 9f3a3f79a3060b84085687443c6a0e2b, type: 3}
+  m_PrefabInstance: {fileID: 1813291126}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8233fa6b642e9f3479b428d33e783970, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.Characters.CharacterHeldItem
 --- !u!1001 &1755092782
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -67446,6 +67457,7 @@ MonoBehaviour:
   m_Events:
     m_Signals:
     - {fileID: 11400000, guid: 7e934108027f9c64d858ad6280ff2225, type: 2}
+    - {fileID: 11400000, guid: 4b54b1abb79d42547958fe35404af878, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
@@ -67457,6 +67469,21 @@ MonoBehaviour:
           m_Arguments:
             m_ObjectArgument: {fileID: 1333876905}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Transform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1753394632}
+          m_TargetAssemblyTypeName: NightHotel.Features.Characters.CharacterHeldItem,
+            NightHotel.Features
+          m_MethodName: UseHeldItem
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 

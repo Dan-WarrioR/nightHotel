@@ -1391,6 +1391,22 @@ MonoBehaviour:
   m_Name: DialoguePlayClip
   m_EditorClassIdentifier: NightHotel.Features::NightHotel.Features.DialogueSystem.Clips.DialoguePlayClip
   dialogue: {fileID: 11400000, guid: 34cc832cf739b88458bf53cc90ced595, type: 2}
+--- !u!114 &-543365346059874728
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
+  m_Time: 84.3
+  m_Retroactive: 0
+  m_EmitOnce: 0
+  m_Asset: {fileID: 11400000, guid: 4b54b1abb79d42547958fe35404af878, type: 2}
 --- !u!114 &-339760197823694074
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1652,6 +1668,7 @@ MonoBehaviour:
   m_Markers:
     m_Objects:
     - {fileID: 264807903610062566}
+    - {fileID: -543365346059874728}
 --- !u!114 &117181551106410688
 MonoBehaviour:
   m_ObjectHideFlags: 1
