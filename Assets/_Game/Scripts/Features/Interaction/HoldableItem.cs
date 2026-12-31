@@ -1,5 +1,6 @@
 using System;
 using Cysharp.Threading.Tasks;
+using NightHotel.Core;
 using NightHotel.Features.Characters;
 using PrimeTween;
 using Sirenix.OdinInspector;
@@ -10,6 +11,7 @@ namespace NightHotel.Features.Interaction
     public sealed class HoldableItem : MonoBehaviour, IInteractable
     {
         private const float RotationToleranceDegrees = 0.01f;
+        private const float PositionToleranceMeters = 0.0005f;
 
         [SerializeField, Required, FoldoutGroup("References")] private Collider[] colliders = Array.Empty<Collider>();
         [SerializeField, FoldoutGroup("References")] private Transform handGrip;
@@ -21,9 +23,7 @@ namespace NightHotel.Features.Interaction
         public Transform HandGrip => handGrip;
         public string HandHoldState => handHoldState;
 
-        private Transform _restParent;
-        private Vector3 _restLocalPosition;
-        private Quaternion _restLocalRotation;
+        private TransformRest _rest;
         private bool _isAwayFromRest;
 
 #if UNITY_EDITOR
@@ -73,7 +73,7 @@ namespace NightHotel.Features.Interaction
             IsMoving = true;
             try
             {
-                await TweenToAsync(_restParent, _restLocalPosition, _restLocalRotation);
+                await TweenToAsync(_rest.Parent, _rest.LocalPosition, _rest.LocalRotation);
             }
             finally
             {
@@ -86,18 +86,26 @@ namespace NightHotel.Features.Interaction
 
         private void Awake()
         {
-            _restParent = transform.parent;
-            _restLocalPosition = transform.localPosition;
-            _restLocalRotation = transform.localRotation;
+            _rest = new TransformRest(transform);
         }
 
         private UniTask TweenToAsync(Transform parent, Vector3 localPosition, Quaternion localRotation)
         {
             Tween.StopAll(transform);
             transform.SetParent(parent, true);
-            UniTask move = Tween.LocalPosition(transform, localPosition, moveDuration, Ease.OutQuad).ToUniTask();
+            UniTask move = UniTask.CompletedTask;
+            if ((transform.localPosition - localPosition).sqrMagnitude < PositionToleranceMeters * PositionToleranceMeters)
+            {
+                transform.localPosition = localPosition;
+            }
+            else
+            {
+                move = Tween.LocalPosition(transform, localPosition, moveDuration, Ease.OutQuad).ToUniTask();
+            }
+
             if (Quaternion.Angle(transform.localRotation, localRotation) < RotationToleranceDegrees)
             {
+                transform.localRotation = localRotation;
                 return move;
             }
 

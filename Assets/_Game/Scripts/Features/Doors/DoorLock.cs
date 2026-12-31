@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using NightHotel.Core;
 using NightHotel.Features.Characters;
 using NightHotel.Features.Characters.IK;
 using NightHotel.Features.Characters.IK.Data;
@@ -57,9 +58,7 @@ namespace NightHotel.Features.Doors
         private bool _isBusy;
         private bool _isLockPending;
         private Tween _keyTween;
-        private Transform _keyRestParent;
-        private Vector3 _keyRestPosition;
-        private Quaternion _keyRestRotation;
+        private TransformRest _keyRest;
         private Vector3 _keyTipLocalPosition;
         private Quaternion _keyTipLocalRotation;
 
@@ -133,8 +132,7 @@ namespace NightHotel.Features.Doors
             }
 
             Debug.Assert(keyRightGripPoint.IsChildOf(keyModel) && keyLeftGripPoint.IsChildOf(keyModel) && keyTip.IsChildOf(keyModel), $"{name}: key grip points and tip must belong to the key model.", this);
-            _keyRestParent = keyModel.parent;
-            keyModel.GetLocalPositionAndRotation(out _keyRestPosition, out _keyRestRotation);
+            _keyRest = new TransformRest(keyModel);
             _keyTipLocalPosition = keyModel.InverseTransformPoint(keyTip.position);
             _keyTipLocalRotation = Quaternion.Inverse(keyModel.rotation) * keyTip.rotation;
             keyModel.gameObject.SetActive(false);
@@ -248,8 +246,7 @@ namespace NightHotel.Features.Doors
                 }
                 else if (keyModel)
                 {
-                    keyModel.SetParent(_keyRestParent, false);
-                    keyModel.SetLocalPositionAndRotation(_keyRestPosition, _keyRestRotation);
+                    _keyRest.Restore(keyModel);
                     keyModel.gameObject.SetActive(false);
                 }
 
