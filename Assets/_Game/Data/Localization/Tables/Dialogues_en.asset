@@ -17,7 +17,166 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: d18bedc7d7faf5d4ab7b8cbcbc57bb73, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 1524457472
+    m_Localized: Hi! This is the room for testing dialogues.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1612537856
+    m_Localized: So what can I test here?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1620926464
+    m_Localized: Pick any option. The extra ones bring you back, the main one moves
+      on.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1620926465
+    m_Localized: Enough, let's move on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1625120768
+    m_Localized: A window floating above the pedestal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1633509376
+    m_Localized: A window that stays in place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1633509377
+    m_Localized: Set the flag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1637703680
+    m_Localized: Effects, emotions and long text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1641897984
+    m_Localized: This line is pinned to a point above the pedestal, not to me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1641897985
+    m_Localized: This line stays where it appeared. Turn away and it won't follow
+      you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1646092288
+    m_Localized: The flag is set. Pick the main option to see the branch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1650286592
+    m_Localized: 'This is a long line to test text wrapping and window size: the
+      night shift at the hotel is always quiet until someone rings the bell at the
+      desk.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1650286593
+    m_Localized: The flag is set, so the branch worked.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1654480896
+    m_Localized: There's no flag. Next time pick "Set the flag".
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658675200
+    m_Localized: Bye! Watch the letters fall.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423510065152
+    m_Localized: "<wave>Wave</wave> \u2014 when it's fun."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423526842368
+    m_Localized: "<shake>Shake</shake> \u2014 when angry or scared."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423535230976
+    m_Localized: "<float>Floating text</float> \u2014 a sleepy mood."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423535230977
+    m_Localized: "<glitch>Glitch</glitch> \u2014 something's wrong here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423543619584
+    m_Localized: "<blink>Blink</blink> \u2014 this is important!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423543619585
+    m_Localized: <whisper>And this is a whisper...</whisper>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423552008192
+    m_Localized: <shout>AND THIS IS A SHOUT!</shout>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10423556202496
+    m_Localized: Pauses:<pause=0.6> one,<pause=0.6> two,<pause=0.6> and <color=#F2C46D>color</color>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812297296994304
+    m_Localized: Three days of rain now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812297380880384
+    m_Localized: Mm-hm. Perfect weather for a hot coffee.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812297385074688
+    m_Localized: True, but it's still cold. I was about to get my coat out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812297385074689
+    m_Localized: At least it's quiet. Nobody's checking in in this weather. Everyone's
+      staying home or in their rooms.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812297389268992
+    m_Localized: Don't jinx it, or someone will show up and you'll actually have
+      to work.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812297783533568
+    m_Localized: Well, there you go. Told you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298190381056
+    m_Localized: Front desk, how can I help?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298584645632
+    m_Localized: Yes, okay, I'll take care of it right away.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298983104512
+    m_Localized: Three thirty-nine. They say the room is chilly and they're asking
+      for a blanket.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298983104513
+    m_Localized: Cold? There are radiators in there.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298983104514
+    m_Localized: Then go up and tell them that.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298983104515
+    m_Localized: Can't, I'm working here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298983104516
+    m_Localized: I can see how hard you're working. So busy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1812298983104517
+    m_Localized: Fine, I'll be right back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2428235952250880
+    m_Localized: Very mature.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
