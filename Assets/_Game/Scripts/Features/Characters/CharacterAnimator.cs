@@ -65,6 +65,8 @@ namespace NightHotel.Features.Characters
         private float _upperBodyLock;
         private float _feetUp;
         private float _feetUpVelocity;
+        private float _seatFacing;
+        private float _swivelLock;
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -134,6 +136,8 @@ namespace NightHotel.Features.Characters
             _bodyTurn = Mathf.SmoothDampAngle(_bodyTurn, targetBodyTurn, ref _bodyTurnVelocity, bodyTurnSmoothTime, Mathf.Infinity, deltaTime);
             float targetFeetUp = seating.IsFeetUp ? 1f : 0f;
             _feetUp = Mathf.SmoothDamp(_feetUp, targetFeetUp, ref _feetUpVelocity, feetUpSmoothTime, Mathf.Infinity, deltaTime);
+            _seatFacing = Mathf.MoveTowards(_seatFacing, seating.IsBodyFacingSeat ? 1f : 0f, deltaTime / Mathf.Max(upperBodyLockDuration, Mathf.Epsilon));
+            _swivelLock = Mathf.MoveTowards(_swivelLock, seating.IsSwivelLocked ? 1f : 0f, deltaTime / Mathf.Max(upperBodyLockDuration, Mathf.Epsilon));
             animator.SetFloat(MoveSpeedHash, _isMovingBackward ? -speed : Mathf.Max(speed, stepSpeed), moveDampTime, deltaTime);
             animator.SetFloat(MoveXHash, localVelocity.x, moveDampTime, deltaTime);
             animator.SetFloat(MoveZHash, localVelocity.z, moveDampTime, deltaTime);
@@ -148,13 +152,14 @@ namespace NightHotel.Features.Characters
         private void OnAnimatorIK(int layerIndex)
         {
             Vector3 lookTarget = _head.position + look.LookRotation * Vector3.forward * LookTargetDistance;
-            animator.SetLookAtWeight(lookWeight, lookBodyWeight, lookHeadWeight, 0f, lookClampWeight);
+            animator.SetLookAtWeight(lookWeight, lookBodyWeight * (1f - _swivelLock), lookHeadWeight, 0f, lookClampWeight);
             animator.SetLookAtPosition(lookTarget);
         }
 
         private void LateUpdate()
         {
-            float spineTurn = -_bodyTurn - _yawOffset * Mathf.Lerp(upperBodyFollow, 1f, _upperBodyLock) * (1f - _feetUp);
+            ApplyFacing();
+            float spineTurn = -_bodyTurn - _yawOffset * Mathf.Lerp(upperBodyFollow, 1f, _upperBodyLock) * (1f - Mathf.Max(_feetUp, _seatFacing, seating.ArmrestGrip));
             if (Mathf.Approximately(_bodyTurn, 0f) && Mathf.Approximately(spineTurn, 0f))
             {
                 return;
@@ -169,13 +174,18 @@ namespace NightHotel.Features.Characters
             }
         }
 
+        private void ApplyFacing()
+        {
+            transform.localRotation = Quaternion.AngleAxis(_yawOffset, Vector3.up) * _restLocalRotation;
+        }
+
         private float UpdateFacing(bool isMoving, float deltaTime)
         {
             float rootYaw = movement.transform.eulerAngles.y;
             float stepSpeed = 0f;
             if (seating.IsSeated)
             {
-                float seatedYaw = seating.IsFeetUp ? seating.FacingYaw : rootYaw;
+                float seatedYaw = seating.IsBodyFacingSeat ? seating.FacingYaw : rootYaw;
                 _bodyYaw = Mathf.SmoothDampAngle(_bodyYaw, seatedYaw, ref _bodyYawVelocity, followSmoothTime, Mathf.Infinity, deltaTime);
                 _isTurningInPlace = false;
             }
@@ -203,7 +213,7 @@ namespace NightHotel.Features.Characters
                 _bodyYaw = rootYaw + _yawOffset;
             }
 
-            transform.localRotation = Quaternion.AngleAxis(_yawOffset, Vector3.up) * _restLocalRotation;
+            ApplyFacing();
             return stepSpeed;
         }
     }

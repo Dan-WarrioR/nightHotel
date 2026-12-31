@@ -89,7 +89,7 @@ namespace NightHotel.Features.Characters
         {
             if (IsHolding && !IsBusy)
             {
-                Release().ReturnToRestAsync().Forget();
+                ReturnToRestAfterPoseAsync(destroyCancellationToken).Forget();
             }
         }
 
@@ -167,6 +167,12 @@ namespace NightHotel.Features.Characters
             _steadiness.Apply(isItemInHand && isFullyRaised, steadiness, steadySharpness, steadyFadeDuration, Time.deltaTime);
         }
 
+        private void OnDisable()
+        {
+            _feetUpHoldWeight = 0f;
+            _steadiness.Reset();
+        }
+
         private void OnDestroy()
         {
             CancelHand();
@@ -215,6 +221,15 @@ namespace NightHotel.Features.Characters
             finally
             {
                 _isTakingInHand = false;
+            }
+        }
+
+        private async UniTaskVoid ReturnToRestAfterPoseAsync(CancellationToken cancellationToken)
+        {
+            await UniTask.Yield(PlayerLoopTiming.PostLateUpdate, cancellationToken);
+            if (IsHolding && !IsBusy)
+            {
+                await Release().ReturnToRestAsync();
             }
         }
 

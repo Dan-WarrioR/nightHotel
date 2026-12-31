@@ -11,6 +11,8 @@ namespace NightHotel.Features.Seating
         [SerializeField, BoxGroup("Feet Up"), Range(0f, 90f)] private float feetUpMaxLookRight = 55f;
         [SerializeField, BoxGroup("Feet Up"), Range(0f, 89f)] private float feetUpMaxLookUp = 30f;
         [SerializeField, BoxGroup("Feet Up"), Range(0f, 89f)] private float feetUpMaxLookDown = 80f;
+        [SerializeField, BoxGroup("Armrests")] private Transform leftArmrest;
+        [SerializeField, BoxGroup("Armrests")] private Transform rightArmrest;
 
         public float FacingYaw => transform.eulerAngles.y;
         public float MaxYawOffset => maxYawOffset;
@@ -18,6 +20,8 @@ namespace NightHotel.Features.Seating
         public float FeetUpMaxYawOffset => (feetUpMaxLookLeft + feetUpMaxLookRight) * 0.5f;
         public float FeetUpMaxLookUp => feetUpMaxLookUp;
         public float FeetUpMaxLookDown => feetUpMaxLookDown;
+        public Transform LeftArmrest => leftArmrest;
+        public Transform RightArmrest => rightArmrest;
 
         private Transform _occupant;
         private Quaternion _swivelOffset;

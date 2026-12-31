@@ -49,11 +49,14 @@ namespace NightHotel.Features.Characters
 
         public void AddRotation(float yawDegrees, float pitchDegrees)
         {
-            _targetYaw += yawDegrees;
-            if (_isYawLimited)
+            if (!_turnTween.isAlive)
             {
-                float yawOffset = Mathf.Clamp(Mathf.DeltaAngle(_yawLimitCenter, _targetYaw), -_maxYawOffset, _maxYawOffset);
-                _targetYaw = _yawLimitCenter + yawOffset;
+                _targetYaw += yawDegrees;
+                if (_isYawLimited)
+                {
+                    float yawOffset = Mathf.Clamp(Mathf.DeltaAngle(_yawLimitCenter, _targetYaw), -_maxYawOffset, _maxYawOffset);
+                    _targetYaw = _yawLimitCenter + yawOffset;
+                }
             }
 
             _targetPitch = Mathf.Clamp(_targetPitch - pitchDegrees, Mathf.Max(_baseMinPitch, _activeMinPitch), Mathf.Min(_baseMaxPitch, _activeMaxPitch));
@@ -105,6 +108,11 @@ namespace NightHotel.Features.Characters
             _targetYaw = centerYaw + Mathf.Clamp(Mathf.DeltaAngle(centerYaw, _targetYaw), -maxYawOffset, maxYawOffset);
         }
 
+        public void ReleaseYawLimit()
+        {
+            _isYawLimited = false;
+        }
+
         public void TurnTowards(Transform target)
         {
             if (!target)
@@ -127,12 +135,17 @@ namespace NightHotel.Features.Characters
             }
 
             float goalPitch = -Mathf.Atan2(direction.y, horizontalDistance) * Mathf.Rad2Deg;
-            _turnStartYaw = _targetYaw;
-            _turnYawDelta = Mathf.DeltaAngle(_targetYaw, goalYaw);
-            _turnStartPitch = _targetPitch;
-            _turnGoalPitch = Mathf.Clamp(goalPitch, Mathf.Max(_baseMinPitch, _activeMinPitch), Mathf.Min(_baseMaxPitch, _activeMaxPitch));
-            _turnTween.Stop();
-            _turnTween = Tween.Custom(this, 0f, 1f, turnDuration, (look, progress) => look.ApplyTurn(progress), turnEase);
+            StartTurn(goalYaw, goalPitch);
+        }
+
+        public void TurnToYaw(float goalYaw)
+        {
+            if (_isYawLimited)
+            {
+                goalYaw = _yawLimitCenter + Mathf.Clamp(Mathf.DeltaAngle(_yawLimitCenter, goalYaw), -_maxYawOffset, _maxYawOffset);
+            }
+
+            StartTurn(goalYaw, _targetPitch);
         }
 
         private void Awake()
@@ -159,6 +172,16 @@ namespace NightHotel.Features.Characters
         private void OnDisable()
         {
             _turnTween.Stop();
+        }
+
+        private void StartTurn(float goalYaw, float goalPitch)
+        {
+            _turnStartYaw = _targetYaw;
+            _turnYawDelta = Mathf.DeltaAngle(_targetYaw, goalYaw);
+            _turnStartPitch = _targetPitch;
+            _turnGoalPitch = Mathf.Clamp(goalPitch, Mathf.Max(_baseMinPitch, _activeMinPitch), Mathf.Min(_baseMaxPitch, _activeMaxPitch));
+            _turnTween.Stop();
+            _turnTween = Tween.Custom(this, 0f, 1f, turnDuration, (look, progress) => look.ApplyTurn(progress), turnEase);
         }
 
         private void ApplyTurn(float progress)
