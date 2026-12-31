@@ -177,6 +177,88 @@ MonoBehaviour:
     m_Localized: Very mature.
     m_Metadata:
       m_Items: []
+  - m_Id: 2446560107257856
+    m_Localized: Hello?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560245669888
+    m_Localized: Hey, Kai. Not sleeping on the job in this weather? Busy?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560245669889
+    m_Localized: Sleeping with my eyes open. In case someone calls, heh.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560245669890
+    m_Localized: Don't worry, this won't take long. I was going through the hotel
+      report and something doesn't add up. Can you check the keys and tell me which
+      rooms are taken and which are free?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560249864192
+    m_Localized: Sure, let me check.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560249864193
+    m_Localized: 212 is on its hook. Free.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560249864194
+    m_Localized: Okay, that's right.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560249864195
+    m_Localized: 305. Also free.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560249864196
+    m_Localized: Okay, that matches.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560249864197
+    m_Localized: "339\u2026 Hm. It says it's taken, but the key is hanging on the
+      board."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560249864198
+    m_Localized: Well, it happens. Maybe the guest went out and left the key?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560249864199
+    m_Localized: "No\u2026 Nobody walked past me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560249864200
+    m_Localized: Hm, strange. Maybe she was in a hurry and you didn't notice?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560254058496
+    m_Localized: "No\u2026 They just called from there. Said the room is cold and
+      asked for a blanket. Mira just went up with it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560254058497
+    m_Localized: How long ago?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560254058498
+    m_Localized: She should be back soon.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560254058499
+    m_Localized: Hm, strange. Listen, go up and check on her. Maybe she just mixed
+      up the rooms?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560254058500
+    m_Localized: Hm, okay, I'll go. Maybe she really mixed it up with the room next
+      door.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2446560254058501
+    m_Localized: Sure. Call me back once you know.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
