@@ -136,7 +136,7 @@ namespace DanWRTools.Audio.Implementations.Unity
                 return false;
             }
 
-            return !Source.isPlaying && !AudioListener.pause;
+            return !Event.Loop && !Source.isPlaying && !AudioListener.pause;
         }
 
         public void ApplyMix()

@@ -44,6 +44,7 @@ namespace NightHotel.Features.GameStates
             _inputService.EnableUI();
             _inputService.Actions.UI.Cancel.performed += OnCancelPerformed;
             Time.timeScale = PausedTimeScale;
+            AudioListener.pause = true;
             return UniTask.CompletedTask;
         }
 
@@ -51,6 +52,7 @@ namespace NightHotel.Features.GameStates
         {
             _inputService.Actions.UI.Cancel.performed -= OnCancelPerformed;
             Time.timeScale = NormalTimeScale;
+            AudioListener.pause = false;
             _resumeState = null;
             return UniTask.CompletedTask;
         }
