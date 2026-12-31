@@ -1,4 +1,5 @@
-﻿using Sirenix.OdinInspector;
+﻿using PrimeTween;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace NightHotel.Features.Characters
@@ -6,10 +7,14 @@ namespace NightHotel.Features.Characters
     [DefaultExecutionOrder(-100)]
     public sealed class CharacterLook : MonoBehaviour
     {
+        private const float MinTurnDistance = 0.01f;
+
         [SerializeField, Required, FoldoutGroup("References")] private Transform cameraTarget;
         [SerializeField, BoxGroup("Rotation"), MinMaxSlider(-89f, 89f, true)] private Vector2 pitchLimits = new(-80f, 80f);
         [SerializeField, BoxGroup("Rotation")] private float rotationSharpness = 30f;
         [SerializeField, BoxGroup("Rotation")] private float pitchLimitDegreesPerSecond = 150f;
+        [SerializeField, BoxGroup("Turn"), Range(0.05f, 3f)] private float turnDuration = 0.8f;
+        [SerializeField, BoxGroup("Turn")] private Ease turnEase = Ease.InOutSine;
 
         public Quaternion LookRotation => Quaternion.Euler(_pitch, _yaw, 0f);
         public Transform CameraTarget => cameraTarget;
@@ -29,6 +34,11 @@ namespace NightHotel.Features.Characters
         private float _activeMaxPitch;
         private float _baseMinPitch;
         private float _baseMaxPitch;
+        private Tween _turnTween;
+        private float _turnStartYaw;
+        private float _turnYawDelta;
+        private float _turnStartPitch;
+        private float _turnGoalPitch;
 
 #if UNITY_EDITOR
         private void OnValidate()
@@ -95,6 +105,36 @@ namespace NightHotel.Features.Characters
             _targetYaw = centerYaw + Mathf.Clamp(Mathf.DeltaAngle(centerYaw, _targetYaw), -maxYawOffset, maxYawOffset);
         }
 
+        public void TurnTowards(Transform target)
+        {
+            if (!target)
+            {
+                Debug.LogError($"{name}: cannot turn towards a missing target.", this);
+                return;
+            }
+
+            Vector3 direction = target.position - cameraTarget.position;
+            float horizontalDistance = new Vector2(direction.x, direction.z).magnitude;
+            if (direction.magnitude < MinTurnDistance)
+            {
+                return;
+            }
+
+            float goalYaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+            if (_isYawLimited)
+            {
+                goalYaw = _yawLimitCenter + Mathf.Clamp(Mathf.DeltaAngle(_yawLimitCenter, goalYaw), -_maxYawOffset, _maxYawOffset);
+            }
+
+            float goalPitch = -Mathf.Atan2(direction.y, horizontalDistance) * Mathf.Rad2Deg;
+            _turnStartYaw = _targetYaw;
+            _turnYawDelta = Mathf.DeltaAngle(_targetYaw, goalYaw);
+            _turnStartPitch = _targetPitch;
+            _turnGoalPitch = Mathf.Clamp(goalPitch, Mathf.Max(_baseMinPitch, _activeMinPitch), Mathf.Min(_baseMaxPitch, _activeMaxPitch));
+            _turnTween.Stop();
+            _turnTween = Tween.Custom(this, 0f, 1f, turnDuration, (look, progress) => look.ApplyTurn(progress), turnEase);
+        }
+
         private void Awake()
         {
             _yaw = _targetYaw = transform.eulerAngles.y;
@@ -114,6 +154,17 @@ namespace NightHotel.Features.Characters
             _pitch = Mathf.Lerp(_pitch, _targetPitch, blend);
             transform.rotation = Quaternion.Euler(0f, _yaw, 0f);
             cameraTarget.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
+        }
+
+        private void OnDisable()
+        {
+            _turnTween.Stop();
+        }
+
+        private void ApplyTurn(float progress)
+        {
+            _targetYaw = _turnStartYaw + _turnYawDelta * progress;
+            _targetPitch = Mathf.Lerp(_turnStartPitch, _turnGoalPitch, progress);
         }
     }
 }
